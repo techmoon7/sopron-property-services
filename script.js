@@ -30,6 +30,7 @@
       hu: "/hu/ingatlankezeles-kulfoldi-tulajdonosoknak-sopron.html",
     },
     impresszum: { de: "/impresszum.html", hu: "/hu/impresszum.html" },
+    privacy: { hu: "/hu/adatkezelesi-tajekoztato.html" },
   };
   const routeLookup = new Map();
   Object.entries(routePairs).forEach(([key, pair]) => {
@@ -1176,7 +1177,13 @@
     // shift); data-nav-static only hides the not-yet-restructured link list until now.
     delete header.dataset.navStatic;
     const brand = header.querySelector(".brand");
-    if (brand) brand.setAttribute("href", `${routeHref("home", navigationLanguage())}#top`);
+    if (brand) {
+      brand.setAttribute("href", `${routeHref("home", navigationLanguage())}#top`);
+      // The link is named by its visible text (WCAG 2.5.3 label in name); the logo
+      // abbreviation is decorative.
+      brand.removeAttribute("aria-label");
+      brand.querySelector(".logo")?.setAttribute("aria-hidden", "true");
+    }
 
     let menuToggle = header.querySelector(".nav-toggle");
     if (!menuToggle) {
@@ -1458,7 +1465,9 @@
     button.type = "button";
     button.classList.add("lang", "language-toggle");
     button.dataset.languageSelectorTrigger = "true";
-    button.setAttribute("aria-label", t("openLanguageMenu", lang));
+    // Contains both visible forms of the current language (full name on wide screens, code on
+    // narrow ones), so speech-input users can say what they see (WCAG 2.5.3).
+    button.setAttribute("aria-label", `${activeLanguage.label}, ${activeLanguage.short} – ${t("openLanguageMenu", lang)}`);
     button.setAttribute("aria-expanded", selector.classList.contains("open") ? "true" : "false");
     menu.setAttribute("aria-label", t("languageBadge", lang));
     const buttonMarkup = `
@@ -5062,7 +5071,7 @@
     routeLanguage,
   };
 
-  if (["property-maintenance", "handyman-services", "painting-wall-repairs", "garden-maintenance", "cleaning-services", "airbnb-property-maintenance", "property-management-foreign-owners", "impresszum"].includes(document.body?.dataset.page)) {
+  if (["property-maintenance", "handyman-services", "painting-wall-repairs", "garden-maintenance", "cleaning-services", "airbnb-property-maintenance", "property-management-foreign-owners", "impresszum", "privacy"].includes(document.body?.dataset.page)) {
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", initStandalonePage, { once: true });
     } else {
