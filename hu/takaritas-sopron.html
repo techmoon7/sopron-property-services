@@ -32,24 +32,33 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "LocalBusiness",
+      "@type": "HomeAndConstructionBusiness",
       "@id": "https://sopronpropertyservices.hu/#localbusiness",
       "name": "Sopron Property Services",
       "url": "https://sopronpropertyservices.hu/",
       "telephone": "+36206671832",
+      "email": "contactcreativefabrication@gmail.com",
+      "description": "Sopron és környéke ingatlanjainak gondozása: apróbb javítások, festés és faljavítás, takarítás, kertápolás és Airbnb-támogatás külföldről irányított lakásoknak, bérleményeknek és irodáknak – egyeztetés magyarul vagy németül, a munkáról fotókkal.",
       "image": "https://sopronpropertyservices.hu/assets/apartment-wall-refresh.jpg",
       "logo": "https://sopronpropertyservices.hu/assets/favicon.svg",
-      "areaServed": {
-        "@type": "City",
-        "name": "Sopron"
-      },
-      "availableLanguage": [
-          "Hungarian",
-          "German"
-        ],
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Sopron"
+        },
+        {
+          "@type": "Place",
+          "name": "Sopron és környéke"
+        }
+      ],
+      "knowsLanguage": [
+        "Hungarian",
+        "German"
+      ],
       "contactPoint": {
         "@type": "ContactPoint",
         "telephone": "+36206671832",
+        "email": "contactcreativefabrication@gmail.com",
         "contactType": "customer service",
         "availableLanguage": [
           "Hungarian",
@@ -99,90 +108,90 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Vállalnak rendszeres lakástakarítást?",
+          "name": "Rendszeres lakástakarítást is vállalnak?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Igen, rendszeresen használt soproni lakásoknál lehet egyeztetni visszatérő takarításról. A gyakoriságot az ingatlan használata, mérete és az elvárt állapot alapján érdemes meghatározni."
+            "text": "Igen, rendszeresen használt soproni lakásokban visszatérő takarítást is megbeszélhetünk. A gyakoriságot a lakás használata, mérete és az elvárt állapot határozza meg."
           }
         },
         {
           "@type": "Question",
-          "name": "Mi a különbség a normál takarítás és a nagytakarítás között?",
+          "name": "Miben több a nagytakarítás a hétköznapi takarításnál?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A normál takarítás a rendszeresen koszolódó felületekre koncentrál. A nagytakarítás részletesebb: több időt igényelhet a konyha, fürdő, vízkő, por, szekrényfelületek és ritkábban takarított részek miatt."
+            "text": "A sima takarítás a rendszeresen koszolódó felületekre figyel. A nagytakarítás részletesebb: több idő mehet el a konyhára, a fürdőre, a vízkőre, a porra, a szekrényfelületekre és a ritkábban takarított zugokra."
           }
         },
         {
           "@type": "Question",
-          "name": "Vállalnak Airbnb vendégváltás előtti takarítást?",
+          "name": "Airbnb-vendégváltás előtt is takarítanak?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Igen, Airbnb-ingatlanoknál a vendégérkezési időpont, hozzáférés és a szükséges feladatlista alapján lehet egyeztetni. Rövid határidőnél már az első üzenetben érdemes jelezni az érkezés idejét."
+            "text": "Igen, Airbnb-szállásoknál az érkezési időponthoz, a bejutáshoz és a szükséges teendőkhöz igazodunk. Szoros határidőnél már az első üzenetben írja meg, mikor jön a vendég."
           }
         },
         {
           "@type": "Question",
-          "name": "Költözés után is tudnak takarítani?",
+          "name": "Kiköltözés után is takarítanak?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Igen, költözés utáni takarításnál különösen fontos, hogy üres-e a lakás, maradt-e bútor, milyen állapotban van a konyha és fürdő, illetve van-e átadási határidő."
+            "text": "Igen. Ehhez jó tudni, teljesen kiürült-e a lakás vagy maradtak bútorok, hogy néz ki a konyha és a fürdő, és mikorra kell átadni."
           }
         },
         {
           "@type": "Question",
-          "name": "Felújítás utáni portakarítást is vállalnak?",
+          "name": "Felújítás utáni portalanítást is vállalnak?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Igen, kisebb felújítás, festés vagy javítás után lehet egyeztetni takarításról. Fontos jelezni, hogy finom porról, törmelékről, festéknyomokról vagy teljes helyiség-előkészítésről van-e szó."
+            "text": "Igen, kisebb felújítás, festés vagy javítás után szívesen egyeztetünk. Jelezze, hogy finom porról, törmelékről, festéknyomokról vagy a helyiség teljes előkészítéséről van-e szó."
           }
         },
         {
           "@type": "Question",
-          "name": "Irodák takarítását is vállalják?",
+          "name": "Irodát is takarítanak?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Igen, kisebb irodák, tárgyalók és képviseleti terek esetében lehet egyeztetni. A feladatot az iroda működése, hozzáférése és a kívánt időpont alapján kell pontosítani."
+            "text": "Igen, kisebb irodák, tárgyalók és reprezentatív terek esetében. A feladatot az iroda működéséhez, a bejutáshoz és a kívánt időponthoz igazítjuk."
           }
         },
         {
           "@type": "Question",
-          "name": "Külföldön élő tulajdonosként is kérhetem?",
+          "name": "Külföldön élő tulajdonosként is megrendelhetem?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Igen, ha a bejutás, a döntési jogosultság és a fizikai hozzáférés tiszta. Kérés szerint fotós visszajelzés segíthet követni, mi történt a helyszínen."
+            "text": "Persze – csak azt kell előre rendezni, ki enged be, ki dönthet, és hol a kulcs. Ha kéri, fotókon mutatjuk meg az eredményt."
           }
         },
         {
           "@type": "Question",
-          "name": "Elég fotókat küldeni az ajánlatkéréshez?",
+          "name": "Elég, ha fotókat küldök az ajánlathoz?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sok esetben igen, főleg ha látszik a konyha, fürdő, padló, bútorozottság és a problémás részek. Nagyobb vagy bizonytalan állapotú ingatlannál helyszíni pontosítás is indokolt lehet."
+            "text": "Többnyire igen, ha a képeken jól látszik a konyha, a fürdő, a padló, a bútorok és a kritikus pontok. Nagy vagy nehezen megítélhető lakásnál inkább megnézzük a helyszínen."
           }
         },
         {
           "@type": "Question",
-          "name": "Hoznak takarítószereket?",
+          "name": "Hoznak tisztítószert?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ezt előre kell egyeztetni, mert a feladat típusa és az ingatlan felszereltsége eltérő lehet. Ha speciális felület, erős vízkő vagy felújítási por van, azt külön jelezni érdemes."
+            "text": "Ezt előre beszéljük meg, mert a feladat jellege és az ingatlan felszereltsége eltérő lehet. Különleges felületet, erős vízkövet vagy felújítási port érdemes külön jelezni."
           }
         },
         {
           "@type": "Question",
-          "name": "Lehet sürgős takarítást kérni?",
+          "name": "Kérhetek sürgős takarítást?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sürgős munkát kapacitás, helyszín, hozzáférés és feladatméret alapján lehet vállalni. Vendégérkezésnél vagy átadásnál az időpontot már az első üzenetben küldje el."
+            "text": "Sürgős munkát a szabad kapacitás, a helyszín, a bejutás és a feladat nagysága alapján tudunk vállalni. Vendégérkezésnél vagy átadásnál már az első üzenetben adja meg az időpontot."
           }
         },
         {
           "@type": "Question",
-          "name": "Hogyan érdemes elindítani a megkeresést?",
+          "name": "Hogyan kezdjem a megkeresést?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Küldjön 3-5 fotót, címet vagy környéket, határidőt, hozzáférési információt és röviden írja le, normál takarításról, nagytakarításról, Airbnb vendégváltásról vagy költözés utáni takarításról van-e szó."
+            "text": "Küldjön 3-5 fotót, a címet vagy a környéket, a határidőt, a bejutás módját, és írja meg röviden, hogy sima takarításról, nagytakarításról, Airbnb-vendégváltásról vagy kiköltözés utáni takarításról van-e szó."
           }
         }
       ]
@@ -223,16 +232,16 @@
     <section class="service-hero section wrap">
       <div class="service-hero-copy" data-reveal>
         <span class="eyebrow">
-          <span data-lang-panel="hu">Takarítás a soproni óvárosban és Airbnb-lakásokban</span>
-          <span data-lang-panel="de" hidden aria-hidden="true">Reinigung für Altstadtwohnungen und Airbnb-Unterkünfte in Sopron</span>
+          <span data-lang-panel="hu">Takarítás soproni belvárosi és Airbnb-lakásokban</span>
+          <span data-lang-panel="de" hidden aria-hidden="true">Reinigung für Altstadt- und Airbnb-Wohnungen in Sopron</span>
         </span>
         <h1>
-          <span data-lang-panel="hu">Takarítás, amely vendégkész állapotban tartja a soproni óváros lakásait és Airbnb-ingatlanait.</span>
-          <span data-lang-panel="de" hidden aria-hidden="true">Reinigung, die Altstadtwohnungen und Airbnb-Gästewechsel in Sopron gästebereit hält.</span>
+          <span data-lang-panel="hu">Takarítás, amellyel a belvárosi lakások és az Airbnb-szállások mindig készen várják a következő vendéget.</span>
+          <span data-lang-panel="de" hidden aria-hidden="true">Reinigung, mit der Altstadtwohnungen und Airbnb-Unterkünfte in Sopron jederzeit für den nächsten Gast bereit sind.</span>
         </h1>
         <p>
-          <span data-lang-panel="hu">A macskaköves óvárostól a Lővér üdülőházakig Sopron műemléki épületei és rövid távú kiadásai nem egy általános takarítási sablont, hanem az ingatlanhoz igazított munkát kívánnak. Rendszeres lakástakarítás, nagytakarítás, Airbnb vendégváltás, irodai takarítás és költözés utáni rendbetétel, magyar és német egyeztetéssel, fotós visszajelzéssel és praktikus feladatlistával tulajdonosoknak, kezelőknek és házigazdáknak.</span>
-          <span data-lang-panel="de" hidden aria-hidden="true">Von Altstadtwohnungen mit Kopfsteinpflaster bis zu Ferienhäusern in den Lővér-Bergen: Soprons Mix aus historischen Gebäuden und Kurzzeitvermietungen verlangt eine Reinigung, die zur Immobilie passt – nicht nach Schema F. Regelmäßige Reinigung, Grundreinigung, Airbnb-Übergaben, Büroreinigung und Endreinigung beim Auszug, organisiert für Eigentümer, Gastgeber und Verwalter, die klare Kommunikation, Fotoupdates und eine zuverlässige Vorbereitung vor der Nutzung brauchen.</span>
+          <span data-lang-panel="hu">A macskaköves belvárostól a lővéri nyaralókig Sopron műemlék házai és rövid távon kiadott lakásai nem sablontakarítást kívánnak, hanem az adott ingatlanhoz szabott munkát. Rendszeres lakástakarítás, nagytakarítás, Airbnb-vendégváltás, irodatakarítás és kiköltözés utáni rendrakás – tulajdonosoknak, kezelőknek és vendéglátóknak, magyar vagy német egyeztetéssel, fotós beszámolóval és praktikus teendőlistával.</span>
+          <span data-lang-panel="de" hidden aria-hidden="true">Vom Kopfsteinpflaster der Altstadt bis zu den Ferienhäusern im Lővér-Viertel: Soprons denkmalgeschützte Häuser und Kurzzeitvermietungen brauchen keine Reinigung nach Schema F, sondern eine, die zur jeweiligen Immobilie passt. Regelmäßige Wohnungsreinigung, Grundreinigung, Airbnb-Gästewechsel, Büroreinigung und Endreinigung nach dem Auszug – für Eigentümer, Verwalter und Gastgeber, mit Absprache auf Deutsch oder Ungarisch, Fotobericht und praktischer Aufgabenliste.</span>
         </p>
         <div class="hero-ctas">
           <a class="btn primary" href="https://wa.me/36206671832">
@@ -247,9 +256,9 @@
         </div>
       </div>
       <div class="service-hero-visual cleaning-compare" data-reveal>
-        <img class="cleaning-compare-after" src="../assets/cleaning-services-move-out-room.jpg" alt="Fényes, tiszta soproni lakásszoba, beköltözésre vagy bérbeadásra előkészítve" loading="eager" decoding="async">
+        <img class="cleaning-compare-after" src="../assets/cleaning-services-move-out-room.jpg" alt="Üres, tiszta szoba parkettával és erkélyajtóval" loading="eager" decoding="async" srcset="../assets/cleaning-services-move-out-room-480w.webp 480w, ../assets/cleaning-services-move-out-room-800w.webp 800w, ../assets/cleaning-services-move-out-room-1200w.webp 1200w, ../assets/cleaning-services-move-out-room-1600w.webp 1600w" sizes="(max-width: 700px) 95vw, (max-width: 1200px) 85vw, 493px" fetchpriority="high">
         <div class="cleaning-compare-before" aria-hidden="true">
-          <img src="../assets/cleaning-services-move-out-room.jpg" alt="" aria-hidden="true" loading="eager" decoding="async">
+          <img src="../assets/cleaning-services-move-out-room.jpg" alt="" aria-hidden="true" loading="eager" decoding="async" srcset="../assets/cleaning-services-move-out-room-480w.webp 480w, ../assets/cleaning-services-move-out-room-800w.webp 800w, ../assets/cleaning-services-move-out-room-1200w.webp 1200w, ../assets/cleaning-services-move-out-room-1600w.webp 1600w" sizes="(max-width: 700px) 95vw, (max-width: 1200px) 85vw, 493px">
         </div>
         <div class="cleaning-compare-divider" aria-hidden="true"></div>
         <span class="cleaning-compare-tag cleaning-compare-tag-before" aria-hidden="true">
@@ -260,17 +269,17 @@
         </span>
         <div class="cleaning-compare-controls">
           <label class="cleaning-compare-control-label" for="cleaning-compare-range">
-            <span data-lang-panel="hu">Húzza a csúszkát: előtte / utána</span>
-            <span data-lang-panel="de" hidden aria-hidden="true">Regler ziehen: Vorher / Nachher</span>
+            <span data-lang-panel="hu">Húzza el a csúszkát: előtte / utána</span>
+            <span data-lang-panel="de" hidden aria-hidden="true">Regler ziehen: vorher / nachher</span>
           </label>
           <input type="range" id="cleaning-compare-range" class="cleaning-compare-range" data-cleaning-compare-input min="0" max="100" value="50" step="1" data-aria-hu="Előtte-utána összehasonlító csúszka" data-aria-de="Vorher-Nachher-Vergleichsregler" aria-label="Előtte-utána összehasonlító csúszka">
         </div>
         <div class="service-hero-panel">
-          <span data-lang-panel="hu">Mire figyelünk?</span>
-          <span data-lang-panel="de" hidden aria-hidden="true">Worauf es ankommt</span>
+          <span data-lang-panel="hu">Mire ügyelünk?</span>
+          <span data-lang-panel="de" hidden aria-hidden="true">Darauf achten wir</span>
           <strong>
-            <span data-lang-panel="hu">Tiszta átadás, követhető feladatlista, fotós visszajelzés.</span>
-            <span data-lang-panel="de" hidden aria-hidden="true">Saubere Übergabe, klare Aufgabenliste und Fotoaktualisierungen.</span>
+            <span data-lang-panel="hu">Tiszta átadás, áttekinthető lista, képes beszámoló.</span>
+            <span data-lang-panel="de" hidden aria-hidden="true">Saubere Übergabe, übersichtliche Liste, Fotobericht.</span>
           </strong>
         </div>
       </div>
@@ -280,22 +289,22 @@
       <article data-reveal>
         <span>DE / HU</span>
         <p>
-          <span data-lang-panel="hu">Magyar és német egyeztetés tulajdonosokkal, Airbnb-házigazdákkal, irodákkal és ingatlankezelőkkel.</span>
-          <span data-lang-panel="de" hidden aria-hidden="true">Koordination auf Ungarisch und Deutsch mit Eigentümern, Airbnb-Gastgebern, Büros und Hausverwaltungen.</span>
+          <span data-lang-panel="hu">Tulajdonosokkal, Airbnb-vendéglátókkal, irodákkal és kezelőkkel magyarul és németül is egyeztetünk.</span>
+          <span data-lang-panel="de" hidden aria-hidden="true">Wir stimmen uns auf Deutsch oder Ungarisch mit Eigentümern, Airbnb-Gastgebern, Büros und Hausverwaltungen ab.</span>
         </p>
       </article>
       <article data-reveal>
         <span>Fotos</span>
         <p>
-          <span data-lang-panel="hu">Kérés szerint fotók a kiinduló állapotról, a fontos részletekről és az átadásra kész eredményről.</span>
-          <span data-lang-panel="de" hidden aria-hidden="true">Foto-Updates können den Ausgangszustand, wichtige Details und das übergabefertige Ergebnis zeigen.</span>
+          <span data-lang-panel="hu">Kérésre fotókon mutatjuk meg a kiindulási állapotot, a fontos részleteket és az átadásra kész eredményt.</span>
+          <span data-lang-panel="de" hidden aria-hidden="true">Auf Wunsch zeigen Fotos den Ausgangszustand, wichtige Details und das übergabefertige Ergebnis.</span>
         </p>
       </article>
       <article data-reveal>
         <span>Sopron</span>
         <p>
-          <span data-lang-panel="hu">Óvárosi lakásokhoz, Lővér üdülőházakhoz, irodákhoz és külföldről kiadott Airbnb-ingatlanokhoz igazítva.</span>
-          <span data-lang-panel="de" hidden aria-hidden="true">Abgestimmt auf Altstadtwohnungen, Ferienhäuser in den Lővér-Bergen, Büros und Airbnb-Vermietungen, die vom Ausland aus verwaltet werden.</span>
+          <span data-lang-panel="hu">Belvárosi lakásokhoz, lővéri nyaralókhoz, irodákhoz és külföldről kiadott Airbnb-szállásokhoz igazítva.</span>
+          <span data-lang-panel="de" hidden aria-hidden="true">Passend für Altstadtwohnungen, Ferienhäuser im Lővér-Viertel, Büros und Airbnb-Unterkünfte, die aus dem Ausland vermietet werden.</span>
         </p>
       </article>
     </section>
@@ -303,8 +312,8 @@
     <div class="illustration-note wrap" data-reveal>
       <span aria-hidden="true">i</span>
       <p>
-        <span data-lang-panel="hu">Az oldalon szereplő képek illusztrációk, amelyek tipikus munkafolyamatokat és várható eredményeket mutatnak.</span>
-        <span data-lang-panel="de" hidden aria-hidden="true">Die Bilder auf dieser Website sind illustrative Beispiele für typische Arbeitsabläufe und erwartbare Ergebnisse.</span>
+        <span data-lang-panel="hu">A honlap fotói szemléltető jellegűek: jellemző munkafolyamatokat és elérhető eredményeket illusztrálnak.</span>
+        <span data-lang-panel="de" hidden aria-hidden="true">Die Fotos auf dieser Website dienen der Veranschaulichung: Sie zeigen typische Arbeitsschritte und Ergebnisse, die man erwarten kann.</span>
       </p>
     </div>
 
@@ -313,29 +322,29 @@
         <div class="section-head" data-reveal>
           <span class="section-index">01</span>
           <h2>
-            <span data-lang-panel="hu">Miért fontos a professzionálisan szervezett takarítás?</span>
-            <span data-lang-panel="de" hidden aria-hidden="true">Warum professionelle Reinigung wichtig ist</span>
+            <span data-lang-panel="hu">Miért számít a jól megszervezett takarítás?</span>
+            <span data-lang-panel="de" hidden aria-hidden="true">Warum gut organisierte Reinigung zählt</span>
           </h2>
           <p>
-            <span data-lang-panel="hu">Egy soproni lakás, iroda vagy Airbnb-ingatlan tisztasága közvetlenül befolyásolja az első benyomást, különösen egy olyan műemléki városban, ahol sok vendég kifejezetten a Tűztorony és az óváros macskaköves utcái miatt foglal szállást. A jó takarítás nem csak felmosás: előre tisztázott hozzáférés, helyiségenkénti feladatlista, higiéniai fókusz, időzítés és használatra kész átadás.</span>
-            <span data-lang-panel="de" hidden aria-hidden="true">Ein gepflegter Eindruck entscheidet maßgeblich darüber, wie eine Wohnung, ein Büro oder eine Airbnb-Immobilie in Sopron wahrgenommen wird – besonders in einer historischen Stadt, in der viele Gäste wegen der Kopfsteinpflasterstraßen der Altstadt und dem Blick auf den Feuerturm buchen. Gute Reinigung bedeutet mehr als Wischen: Sie braucht klaren Zugang, eine raumweise Aufgabenliste, Hygienefokus, das richtige Timing und ein übergabefertiges Ergebnis.</span>
+            <span data-lang-panel="hu">Egy soproni lakás, iroda vagy Airbnb-szállás tisztasága azonnal meghatározza az első benyomást – különösen egy műemlékvárosban, ahová sokan éppen a Tűztorony és a macskaköves belvárosi utcák miatt foglalnak. A jó takarítás több, mint felmosás: kell hozzá tisztázott bejutás, helyiségenkénti teendőlista, a higiéniára figyelő szemlélet, jó időzítés és használatra kész átadás.</span>
+            <span data-lang-panel="de" hidden aria-hidden="true">Wie sauber eine Wohnung, ein Büro oder eine Airbnb-Unterkunft in Sopron ist, bestimmt sofort den ersten Eindruck – gerade in einer historischen Stadt, in die viele Gäste wegen des Feuerturms und der Kopfsteinpflastergassen der Altstadt kommen. Gute Reinigung ist mehr als Wischen: Sie braucht geregelten Zugang, eine Aufgabenliste pro Raum, einen Blick für Hygiene, das richtige Timing und eine Übergabe, nach der alles sofort nutzbar ist.</span>
           </p>
         </div>
         <div class="grid three service-detail-grid">
           <article class="card maintenance-card" data-reveal>
             <span class="card-icon" aria-hidden="true">01</span>
             <h3><span data-lang-panel="hu">Kevesebb félreértés</span><span data-lang-panel="de" hidden aria-hidden="true">Weniger Missverständnisse</span></h3>
-            <p><span data-lang-panel="hu">A feladatokat előre egyeztetjük: mely helyiségek fontosak, van-e extra zsíros konyha, vízköves fürdő, felújítási por vagy vendégérkezési határidő.</span><span data-lang-panel="de" hidden aria-hidden="true">Der Umfang wird im Vorfeld geklärt: Auf welche Räume kommt es an, sei es eine verfettete Küche, Kalkablagerungen, Renovierungsstaub oder eine Anreisefrist für Gäste.</span></p>
+            <p><span data-lang-panel="hu">Előre megbeszéljük, mely helyiségek számítanak a legjobban, és van-e különösen zsíros konyha, vízköves fürdő, felújítás utáni por vagy vendégérkezési határidő.</span><span data-lang-panel="de" hidden aria-hidden="true">Vorab klären wir, welche Räume am wichtigsten sind und ob eine stark verfettete Küche, Kalk im Bad, Baustaub oder eine feste Anreisezeit zu beachten ist.</span></p>
           </article>
           <article class="card maintenance-card" data-reveal>
             <span class="card-icon" aria-hidden="true">02</span>
-            <h3><span data-lang-panel="hu">Jobb átadási állapot</span><span data-lang-panel="de" hidden aria-hidden="true">Besserer Übergabezustand</span></h3>
-            <p><span data-lang-panel="hu">Költözés, vendégváltás vagy megtekintés előtt a tiszta padló, fürdő, konyha, üvegfelület és pormentes bútor sokat javít az összképen.</span><span data-lang-panel="de" hidden aria-hidden="true">Vor dem Einzug, dem Gästewechsel oder der Besichtigung machen saubere Böden, Badezimmer, Küche, Glasoberflächen und staubfreie Möbel einen bedeutenden Unterschied.</span></p>
+            <h3><span data-lang-panel="hu">Szebb átadási állapot</span><span data-lang-panel="de" hidden aria-hidden="true">Ein besserer Übergabezustand</span></h3>
+            <p><span data-lang-panel="hu">Egy beköltözés, vendégváltás vagy bemutató előtt már az is sokat számít, ha csillog a fürdő és a konyha, tiszta a padló meg az üveg, és sehol nincs por.</span><span data-lang-panel="de" hidden aria-hidden="true">Vor Einzug, Gästewechsel oder Besichtigung machen saubere Böden, Bad, Küche, Glasflächen und staubfreie Möbel einen großen Unterschied.</span></p>
           </article>
           <article class="card maintenance-card" data-reveal>
             <span class="card-icon" aria-hidden="true">03</span>
-            <h3><span data-lang-panel="hu">Távolról is követhető</span><span data-lang-panel="de" hidden aria-hidden="true">Auch aus der Ferne gut nachvollziehbar</span></h3>
-            <p><span data-lang-panel="hu">Külföldön élő tulajdonosoknál és ingatlankezelőknél különösen hasznos, ha a kiinduló állapot és a kész eredmény fotókon is látható.</span><span data-lang-panel="de" hidden aria-hidden="true">Für Eigentümer im Ausland und Immobilienverwalter ist es besonders nützlich, wenn Ausgangszustand und Endergebnis anhand von Fotos überprüft werden können.</span></p>
+            <h3><span data-lang-panel="hu">Messziről is nyomon követhető</span><span data-lang-panel="de" hidden aria-hidden="true">Auch aus der Ferne nachvollziehbar</span></h3>
+            <p><span data-lang-panel="hu">Külföldön élő tulajdonosoknak és kezelőknek sokat ér, ha a kiindulási állapotot és a kész eredményt képeken is látják.</span><span data-lang-panel="de" hidden aria-hidden="true">Für Eigentümer im Ausland und Hausverwaltungen ist es viel wert, Ausgangszustand und Ergebnis auf Fotos zu sehen.</span></p>
           </article>
         </div>
       </div>
@@ -345,54 +354,54 @@
       <div class="section-head" data-reveal>
         <span class="section-index">02</span>
         <h2>
-          <span data-lang-panel="hu">Milyen takarítási munkákban segítünk?</span>
-          <span data-lang-panel="de" hidden aria-hidden="true">Reinigungsarbeiten, bei denen wir helfen können</span>
+          <span data-lang-panel="hu">Milyen takarítást vállalunk?</span>
+          <span data-lang-panel="de" hidden aria-hidden="true">Welche Reinigung wir übernehmen</span>
         </h2>
         <p>
-          <span data-lang-panel="hu">A munka tartalmát mindig az ingatlan állapota, a határidő, a hozzáférés és a kívánt átadási szint alapján érdemes pontosítani. A cél a praktikus, tiszta, használatra kész állapot.</span>
-          <span data-lang-panel="de" hidden aria-hidden="true">Der Umfang sollte auf den Zustand der Immobilie, den Termin, die Zufahrt und den gewünschten Übergabestandard abgestimmt sein. Das Ziel ist eine praktische, saubere und gebrauchsfertige Präsentation.</span>
+          <span data-lang-panel="hu">A munka tartalmát az ingatlan állapota, a határidő, a bejutás és az elvárt átadási szint alapján pontosítjuk. A cél: praktikus, tiszta, azonnal használható állapot.</span>
+          <span data-lang-panel="de" hidden aria-hidden="true">Was genau gemacht wird, richtet sich nach Zustand der Immobilie, Termin, Zugang und gewünschtem Übergabestandard. Ziel ist ein praktischer, sauberer und sofort nutzbarer Zustand.</span>
         </p>
       </div>
       <div class="grid three service-detail-grid">
         <article class="card maintenance-card" data-reveal>
           <span class="card-icon" aria-hidden="true">01</span>
           <h3><span data-lang-panel="hu">Rendszeres lakástakarítás</span><span data-lang-panel="de" hidden aria-hidden="true">Regelmäßige Wohnungsreinigung</span></h3>
-          <p><span data-lang-panel="hu">Lakott vagy rendszeresen használt soproni lakások alapvető rendben tartása: padlók, felületek, konyha, fürdő és gyakran használt terek.</span><span data-lang-panel="de" hidden aria-hidden="true">Regelmäßige Wohnungsreinigung in Sopron für bewohnte oder häufig genutzte Häuser: Böden, Oberflächen, Küche, Bad und stark genutzte Bereiche.</span></p>
+          <p><span data-lang-panel="hu">Lakott vagy gyakran használt soproni lakások alapvető rendben tartása: padló, felületek, konyha, fürdő és a sokat használt terek.</span><span data-lang-panel="de" hidden aria-hidden="true">Laufende Reinigung bewohnter oder häufig genutzter Wohnungen in Sopron: Böden, Oberflächen, Küche, Bad und viel genutzte Bereiche.</span></p>
         </article>
         <article class="card maintenance-card" data-reveal>
           <span class="card-icon" aria-hidden="true">02</span>
           <h3><span data-lang-panel="hu">Nagytakarítás</span><span data-lang-panel="de" hidden aria-hidden="true">Grundreinigung</span></h3>
-          <p><span data-lang-panel="hu">Alaposabb takarítás, amikor a normál körnél több figyelmet igényel a konyha, fürdő, por, vízkő, szekrényfelület vagy régóta halogatott részlet.</span><span data-lang-panel="de" hidden aria-hidden="true">Die gründliche Reinigung von Sopron unterstützt Sie, wenn Küche, Bad, Staub, Kalk, Schrankoberflächen oder lange aufgeschobene Details mehr Aufmerksamkeit erfordern.</span></p>
+          <p><span data-lang-panel="hu">Alaposabb munka, amikor a konyha, a fürdő, a por, a vízkő, a szekrényfelületek vagy a régóta halogatott részletek több figyelmet kívánnak a szokásosnál.</span><span data-lang-panel="de" hidden aria-hidden="true">Die gründliche Variante, wenn Küche, Bad, Staub, Kalk, Schrankfronten oder lange aufgeschobene Details mehr Aufmerksamkeit brauchen als sonst.</span></p>
         </article>
         <article class="card maintenance-card" data-reveal>
           <span class="card-icon" aria-hidden="true">03</span>
-          <h3><span data-lang-panel="hu">Költözés előtti és utáni takarítás</span><span data-lang-panel="de" hidden aria-hidden="true">Einzugs- und Auszugsreinigung</span></h3>
-          <p><span data-lang-panel="hu">Üres vagy részben kiürített lakások rendbetétele átadás, beköltözés, bérlőváltás vagy eladás előtti megtekintés előtt.</span><span data-lang-panel="de" hidden aria-hidden="true">Umzugsreinigung in Sopron und Einzugsvorbereitung für leerstehende oder teilentleerte Wohnungen vor Übergabe, Mieterwechsel oder Verkaufsbesichtigung.</span></p>
+          <h3><span data-lang-panel="hu">Takarítás be- és kiköltözéskor</span><span data-lang-panel="de" hidden aria-hidden="true">Reinigung bei Ein- und Auszug</span></h3>
+          <p><span data-lang-panel="hu">Üres vagy félig kiürített lakások rendbetétele átadás, beköltözés, bérlőváltás vagy eladási bemutató előtt.</span><span data-lang-panel="de" hidden aria-hidden="true">Leere oder teilweise geräumte Wohnungen werden vor Übergabe, Einzug, Mieterwechsel oder Verkaufsbesichtigung hergerichtet.</span></p>
         </article>
         <article class="card maintenance-card" data-reveal>
           <span class="card-icon" aria-hidden="true">04</span>
-          <h3><span data-lang-panel="hu">Airbnb vendégváltás</span><span data-lang-panel="de" hidden aria-hidden="true">Airbnb-Wechselreinigung</span></h3>
-          <p><span data-lang-panel="hu">Vendégérkezés előtti takarítás, ágyazás előkészítése, fürdő és konyha ellenőrzése, látható felületek és fotózható állapot.</span><span data-lang-panel="de" hidden aria-hidden="true">Airbnb-Reinigung in Sopron vor der Gästeankunft: Erscheinungsbild, Badezimmer, Küche, sichtbare Oberflächen und ein fotoreifer Zustand.</span></p>
+          <h3><span data-lang-panel="hu">Airbnb-vendégváltás</span><span data-lang-panel="de" hidden aria-hidden="true">Airbnb-Gästewechsel</span></h3>
+          <p><span data-lang-panel="hu">Takarítás a vendég érkezése előtt: ágyazás előkészítése, fürdő és konyha átnézése, látható felületek, fotózható állapot.</span><span data-lang-panel="de" hidden aria-hidden="true">Reinigung vor der Gästeankunft: Betten vorbereiten, Bad und Küche prüfen, sichtbare Flächen pflegen, fotoreifer Zustand.</span></p>
         </article>
         <article class="card maintenance-card" data-reveal>
           <span class="card-icon" aria-hidden="true">05</span>
-          <h3><span data-lang-panel="hu">Irodai takarítás</span><span data-lang-panel="de" hidden aria-hidden="true">Büroreinigung</span></h3>
-          <p><span data-lang-panel="hu">Kisebb irodák, tárgyalók, képviseleti terek és munkaterületek tisztább, rendezettebb állapotának fenntartása vagy látogatás előtti frissítése.</span><span data-lang-panel="de" hidden aria-hidden="true">Büroreinigung Sopron für kleinere Büros, Besprechungsräume, repräsentative Räume und Arbeitsbereiche vor Besuchen oder regelmäßiger Nutzung.</span></p>
+          <h3><span data-lang-panel="hu">Irodatakarítás</span><span data-lang-panel="de" hidden aria-hidden="true">Büroreinigung</span></h3>
+          <p><span data-lang-panel="hu">Kisebb irodák, tárgyalók, reprezentatív terek és munkahelyek tisztán tartása vagy felfrissítése látogatás előtt.</span><span data-lang-panel="de" hidden aria-hidden="true">Kleinere Büros, Besprechungsräume, repräsentative Räume und Arbeitsplätze – laufend gepflegt oder vor einem Besuch aufgefrischt.</span></p>
         </article>
         <article class="card maintenance-card" data-reveal>
           <span class="card-icon" aria-hidden="true">06</span>
-          <h3><span data-lang-panel="hu">Felújítás utáni takarítás</span><span data-lang-panel="de" hidden aria-hidden="true">Reinigung nach Renovierung</span></h3>
-          <p><span data-lang-panel="hu">Festés, javítás vagy kisebb felújítás után keletkező por, apró törmelék és felületi szennyeződés rendezése, mielőtt a helyiség újra használatba kerül.</span><span data-lang-panel="de" hidden aria-hidden="true">Reinigung nach Renovierungs-, Maler- oder kleineren Reparaturarbeiten, mit Schwerpunkt auf Staub, kleinen Ablagerungen und Oberflächenrückständen, bevor der Raum wieder genutzt wird.</span></p>
+          <h3><span data-lang-panel="hu">Takarítás felújítás után</span><span data-lang-panel="de" hidden aria-hidden="true">Reinigung nach Renovierung</span></h3>
+          <p><span data-lang-panel="hu">Festés, javítás vagy kisebb felújítás után a por, az apró törmelék és a felületi szennyeződés eltávolítása, mielőtt újra birtokba veszik a helyiséget.</span><span data-lang-panel="de" hidden aria-hidden="true">Nach Malerarbeiten, Reparaturen oder kleineren Renovierungen entfernen wir Staub, kleine Reste und Verschmutzungen, bevor der Raum wieder genutzt wird.</span></p>
         </article>
         <article class="card maintenance-card" data-reveal>
           <span class="card-icon" aria-hidden="true">07</span>
-          <h3><span data-lang-panel="hu">Üdülő- és ritkán használt lakások</span><span data-lang-panel="de" hidden aria-hidden="true">Reinigung von Ferienhäusern</span></h3>
-          <p><span data-lang-panel="hu">Időszakosan használt soproni lakások frissítése érkezés, hosszabb üres időszak vagy tulajdonosi látogatás előtt.</span><span data-lang-panel="de" hidden aria-hidden="true">Ferienhausreinigung für Soproner Wohnungen, die regelmäßig genutzt werden, vor Eigentümerbesuchen oder nach einer längeren Leerlaufzeit.</span></p>
+          <h3><span data-lang-panel="hu">Nyaralók, ritkán használt lakások</span><span data-lang-panel="de" hidden aria-hidden="true">Ferienwohnungen und selten genutzte Wohnungen</span></h3>
+          <p><span data-lang-panel="hu">Időnként használt soproni lakások felfrissítése érkezés előtt, hosszabb üresen állás után vagy tulajdonosi látogatás előtt.</span><span data-lang-panel="de" hidden aria-hidden="true">Auffrischung zeitweise genutzter Wohnungen in Sopron vor der Ankunft, nach längerem Leerstand oder vor einem Besuch des Eigentümers.</span></p>
         </article>
         <article class="card maintenance-card" data-reveal>
           <span class="card-icon" aria-hidden="true">08</span>
-          <h3><span data-lang-panel="hu">Ingatlan előkészítése vendégek előtt</span><span data-lang-panel="de" hidden aria-hidden="true">Vorbereitung der Immobilie vor Gästen</span></h3>
-          <p><span data-lang-panel="hu">Vendég, bérlő, vevőjelölt vagy irodai látogató érkezése előtt a legfontosabb látható részletek rendezése.</span><span data-lang-panel="de" hidden aria-hidden="true">Unterstützung bei der Immobilienreinigung in Sopron vor Gästen, Mietern, Käuferbesichtigungen oder Bürobesuchern, konzentriert auf die Details, die den Menschen zuerst auffallen.</span></p>
+          <h3><span data-lang-panel="hu">Felkészítés vendégek érkezésére</span><span data-lang-panel="de" hidden aria-hidden="true">Die Immobilie auf Besuch vorbereiten</span></h3>
+          <p><span data-lang-panel="hu">Rendbe tesszük azt, amire belépéskor elsőként esik a pillantás – akár vendég, akár bérlő, vevő vagy üzleti partner érkezik.</span><span data-lang-panel="de" hidden aria-hidden="true">Vor Gästen, Mietern, Kaufinteressenten oder Bürobesuchern kümmern wir uns um die Details, die zuerst ins Auge fallen.</span></p>
         </article>
       </div>
     </section>
@@ -401,53 +410,53 @@
       <div class="maintenance-showcase-copy" data-reveal>
         <span class="section-index">03</span>
         <h2>
-          <span data-lang-panel="hu">Tipikus takarítási helyzetek soproni ingatlanoknál</span>
+          <span data-lang-panel="hu">Jellemző takarítási helyzetek soproni ingatlanokban</span>
           <span data-lang-panel="de" hidden aria-hidden="true">Typische Reinigungssituationen in Soproner Immobilien</span>
         </h2>
         <p>
-          <span data-lang-panel="hu">A takarítási igény ritkán csak egy helyiségről szól. Egy olyan városban, ahol az óvárosi lakások és a Lővér üdülőházak szezonban szinte naponta fogadnak új vendéget, az időzítés gyakran fontosabb, mint maga a takarítás: vendég érkezik, bérlő költözik, irodai látogatás várható, vagy egy felújítás után gyorsan használhatóvá kell tenni a teret.</span>
-          <span data-lang-panel="de" hidden aria-hidden="true">Bei der Reinigung geht es selten nur um einen Raum. In einer Stadt, in der Altstadtwohnungen und Ferienhäuser in den Lővér-Bergen in der Saison fast täglich zwischen Gästen wechseln, zählt das Timing meist genauso viel wie die Aufgabe selbst: Gäste reisen an, ein Mieter zieht um, ein Bürobesuch steht an oder ein Raum muss nach einer Renovierung wieder nutzbar gemacht werden.</span>
+          <span data-lang-panel="hu">A takarítás ritkán szól egyetlen helyiségről. Egy városban, ahol a belvárosi lakások és a lővéri nyaralók szezonban szinte naponta cserélnek vendéget, az időzítés sokszor fontosabb, mint maga a munka: vendég jön, bérlő költözik, irodai látogatás esedékes, vagy egy felújítás után gyorsan használhatóvá kell tenni a teret.</span>
+          <span data-lang-panel="de" hidden aria-hidden="true">Reinigung betrifft selten nur einen Raum. In einer Stadt, in der Altstadtwohnungen und Ferienhäuser im Lővér-Viertel in der Saison fast täglich die Gäste wechseln, zählt das Timing oft mehr als die Arbeit selbst: Gäste kommen, Mieter ziehen um, Besuch im Büro steht an oder ein Raum muss nach einer Renovierung schnell wieder nutzbar sein.</span>
         </p>
         <ul class="maintenance-list story-list">
-          <li><strong><span data-lang-panel="hu">Airbnb és rövid távú kiadás</span><span data-lang-panel="de" hidden aria-hidden="true">Airbnb und Kurzzeitvermietung</span></strong><span data-lang-panel="hu">Gyors, követhető felkészítés vendégérkezés előtt, ahol a fürdő, konyha, ágynemű és látható felületek különösen fontosak.</span><span data-lang-panel="de" hidden aria-hidden="true">Schnelle, nachvollziehbare Vorbereitung vor der Ankunft des Gastes, mit besonderem Augenmerk auf Badezimmer, Küche, Wäsche und sichtbare Oberflächen.</span></li>
-          <li><strong><span data-lang-panel="hu">Bérlőváltás és költözés</span><span data-lang-panel="de" hidden aria-hidden="true">Mieterwechsel und Umzug</span></strong><span data-lang-panel="hu">Üres lakások, szekrények, padlók, fürdők és konyhák rendbetétele, hogy a következő használó tiszta állapotot kapjon.</span><span data-lang-panel="de" hidden aria-hidden="true">Reinigung leerer Wohnungen, Schränke, Böden, Badezimmer und Küchen, damit der nächste Benutzer einen sauberen Raum erhält.</span></li>
-          <li><strong><span data-lang-panel="hu">Felújítás utáni por</span><span data-lang-panel="de" hidden aria-hidden="true">Staub nach der Renovierung</span></strong><span data-lang-panel="hu">Festés, faljavítás vagy kisebb szerelés után a finom por és nyomok eltávolítása gyakran külön munkát igényel.</span><span data-lang-panel="de" hidden aria-hidden="true">Nach Malerarbeiten, Wandreparaturen oder kleinen Installationsarbeiten benötigen Feinstaub und Rückstände oft einen speziellen Reinigungsdurchgang.</span></li>
-          <li><strong><span data-lang-panel="hu">Irodák és képviseleti terek</span><span data-lang-panel="de" hidden aria-hidden="true">Büros und repräsentative Räume</span></strong><span data-lang-panel="hu">Munkaterületek, tárgyalók és vendégfogadó részek frissítése, amikor a rendezett megjelenés üzleti szempontból is fontos.</span><span data-lang-panel="de" hidden aria-hidden="true">Erfrischende Arbeitsbereiche, Besprechungsräume und Bereiche mit Blick auf Besucher, wenn eine saubere Präsentation für Ihr Unternehmen wichtig ist.</span></li>
+          <li><strong><span data-lang-panel="hu">Airbnb, rövid távú kiadás</span><span data-lang-panel="de" hidden aria-hidden="true">Airbnb und Kurzzeitvermietung</span></strong><span data-lang-panel="hu">Gyors, követhető felkészítés a vendég érkezése előtt – a fürdő, a konyha, az ágynemű és a látható felületek kapnak kiemelt figyelmet.</span><span data-lang-panel="de" hidden aria-hidden="true">Schnelle, nachvollziehbare Vorbereitung vor der Anreise – mit besonderem Augenmerk auf Bad, Küche, Bettwäsche und sichtbare Flächen.</span></li>
+          <li><strong><span data-lang-panel="hu">Bérlőváltás, költözés</span><span data-lang-panel="de" hidden aria-hidden="true">Mieterwechsel und Umzug</span></strong><span data-lang-panel="hu">A kiürült lakásban kitakarítjuk a szekrényeket, a padlót, a fürdőt és a konyhát, hogy az új lakó friss, tiszta otthonba érkezzen.</span><span data-lang-panel="de" hidden aria-hidden="true">Leere Wohnungen, Schränke, Böden, Bäder und Küchen werden gereinigt, damit der nächste Bewohner ein sauberes Zuhause vorfindet.</span></li>
+          <li><strong><span data-lang-panel="hu">Por felújítás után</span><span data-lang-panel="de" hidden aria-hidden="true">Staub nach Renovierung</span></strong><span data-lang-panel="hu">Festés, falfoltozás vagy fúrás után a finom por mindenhová leül – eltakarítása gyakran önálló feladat.</span><span data-lang-panel="de" hidden aria-hidden="true">Nach Malerarbeiten, Wandreparaturen oder kleinen Montagen brauchen Feinstaub und Spuren oft einen eigenen Reinigungsdurchgang.</span></li>
+          <li><strong><span data-lang-panel="hu">Irodák és reprezentatív terek</span><span data-lang-panel="de" hidden aria-hidden="true">Büros und repräsentative Räume</span></strong><span data-lang-panel="hu">Munkahelyek, tárgyalók és ügyfélterek felfrissítése, amikor a rendezett megjelenés üzleti szempontból is számít.</span><span data-lang-panel="de" hidden aria-hidden="true">Arbeitsplätze, Besprechungsräume und Kundenbereiche werden aufgefrischt, wenn ein gepflegter Auftritt auch geschäftlich zählt.</span></li>
         </ul>
       </div>
 
       <div class="maintenance-showcase-visuals cleaning-gallery" data-reveal aria-label="Illustrative cleaning service examples">
         <figure class="showcase-photo showcase-photo-large">
-          <img src="../assets/cleaning-services-apartment-counter.jpg" alt="Cleaner preparing an apartment kitchen counter for guest arrival" loading="lazy" decoding="async">
-          <figcaption><strong><span data-lang-panel="hu">Konyha és felületek</span><span data-lang-panel="de" hidden aria-hidden="true">Küche und Oberflächen</span></strong><span data-lang-panel="hu">A konyha állapota gyorsan meghatározza az első benyomást.</span><span data-lang-panel="de" hidden aria-hidden="true">Der Küchenzustand prägt schnell den ersten Eindruck.</span></figcaption>
+          <img src="../assets/cleaning-services-apartment-counter.jpg" alt="Kesztyűs kéz márvány munkalapot töröl" loading="lazy" decoding="async" srcset="../assets/cleaning-services-apartment-counter-480w.webp 480w, ../assets/cleaning-services-apartment-counter-800w.webp 800w, ../assets/cleaning-services-apartment-counter-1200w.webp 1200w, ../assets/cleaning-services-apartment-counter-1600w.webp 1600w" sizes="(max-width: 700px) 95vw, (max-width: 1200px) 95vw, 642px">
+          <figcaption><strong><span data-lang-panel="hu">Konyha, felületek</span><span data-lang-panel="de" hidden aria-hidden="true">Küche und Oberflächen</span></strong><span data-lang-panel="hu">A konyha állapota pillanatok alatt meghatározza az első benyomást.</span><span data-lang-panel="de" hidden aria-hidden="true">Der Zustand der Küche prägt den ersten Eindruck im Handumdrehen.</span></figcaption>
         </figure>
         <div class="showcase-photo-row">
           <figure class="showcase-photo showcase-photo-small">
-            <img src="../assets/cleaning-services-renovation-vacuum.jpg" alt="Industrial vacuum cleaner used for after renovation cleaning in an apartment" loading="lazy" decoding="async">
-            <figcaption><strong><span data-lang-panel="hu">Felújítás után</span><span data-lang-panel="de" hidden aria-hidden="true">Nach der Renovierung</span></strong><span data-lang-panel="hu">Por, nyomok és apró törmelék rendezése használat előtt.</span><span data-lang-panel="de" hidden aria-hidden="true">Staub, Flecken und kleine Rückstände vor der Verwendung entfernen.</span></figcaption>
+            <img src="../assets/cleaning-services-renovation-vacuum.jpg" alt="Ipari porszívó csempézett padlón" loading="lazy" decoding="async" srcset="../assets/cleaning-services-renovation-vacuum-480w.webp 480w, ../assets/cleaning-services-renovation-vacuum-800w.webp 800w, ../assets/cleaning-services-renovation-vacuum-1067w.webp 1067w" sizes="(max-width: 700px) 95vw, (max-width: 1200px) 50vw, 311px">
+            <figcaption><strong><span data-lang-panel="hu">Felújítás után</span><span data-lang-panel="de" hidden aria-hidden="true">Nach der Renovierung</span></strong><span data-lang-panel="hu">Por, nyomok, apró törmelék eltüntetése használat előtt.</span><span data-lang-panel="de" hidden aria-hidden="true">Staub, Spuren und kleine Reste vor der Nutzung beseitigen.</span></figcaption>
           </figure>
           <figure class="showcase-photo showcase-photo-small">
-            <img src="../assets/cleaning-services-office-desk.jpg" alt="Office desk being wiped for clean representative workspace" loading="lazy" decoding="async">
-            <figcaption><strong><span data-lang-panel="hu">Irodai részletek</span><span data-lang-panel="de" hidden aria-hidden="true">Bürodetails</span></strong><span data-lang-panel="hu">Asztalok, tárgyalók és látható felületek frissítése.</span><span data-lang-panel="de" hidden aria-hidden="true">Schreibtische, Besprechungsräume und Sichtflächen aufgefrischt.</span></figcaption>
+            <img src="../assets/cleaning-services-office-desk.jpg" alt="Íróasztal portalanítása" loading="lazy" decoding="async" srcset="../assets/cleaning-services-office-desk-480w.webp 480w, ../assets/cleaning-services-office-desk-800w.webp 800w, ../assets/cleaning-services-office-desk-1200w.webp 1200w, ../assets/cleaning-services-office-desk-1600w.webp 1600w" sizes="(max-width: 700px) 95vw, (max-width: 1200px) 50vw, 311px">
+            <figcaption><strong><span data-lang-panel="hu">Irodai részletek</span><span data-lang-panel="de" hidden aria-hidden="true">Details im Büro</span></strong><span data-lang-panel="hu">Asztalok, tárgyalók, látható felületek felfrissítése.</span><span data-lang-panel="de" hidden aria-hidden="true">Schreibtische, Besprechungsräume und sichtbare Flächen aufgefrischt.</span></figcaption>
           </figure>
         </div>
         <div class="showcase-photo-row">
           <figure class="showcase-photo showcase-photo-small">
-            <img src="../assets/cleaning-services-floor-sweeping.jpg" alt="Vacuum cleaner on light apartment flooring during regular cleaning" loading="lazy" decoding="async">
-            <figcaption><strong><span data-lang-panel="hu">Padló és por</span><span data-lang-panel="de" hidden aria-hidden="true">Böden und Staub</span></strong><span data-lang-panel="hu">Napi használat, költözés vagy munka után fontos alapfeladat.</span><span data-lang-panel="de" hidden aria-hidden="true">Eine Kernaufgabe nach Einsatz, Umzug oder Wartungsarbeiten.</span></figcaption>
+            <img src="../assets/cleaning-services-floor-sweeping.jpg" alt="Porszívózás egy szőnyegen" loading="lazy" decoding="async" srcset="../assets/cleaning-services-floor-sweeping-480w.webp 480w, ../assets/cleaning-services-floor-sweeping-800w.webp 800w, ../assets/cleaning-services-floor-sweeping-1200w.webp 1200w, ../assets/cleaning-services-floor-sweeping-1600w.webp 1600w" sizes="(max-width: 700px) 95vw, (max-width: 1200px) 50vw, 311px">
+            <figcaption><strong><span data-lang-panel="hu">Padló, por</span><span data-lang-panel="de" hidden aria-hidden="true">Böden und Staub</span></strong><span data-lang-panel="hu">Alapfeladat a mindennapi használat, költözés vagy munkák után.</span><span data-lang-panel="de" hidden aria-hidden="true">Eine Grundaufgabe nach Alltag, Umzug oder Handwerkerarbeiten.</span></figcaption>
           </figure>
           <figure class="showcase-photo showcase-photo-small">
-            <img src="../assets/cleaning-services-hero-kitchen.jpg" alt="Realistic Sopron apartment kitchen before organised cleaning" loading="lazy" decoding="async">
-            <figcaption><strong><span data-lang-panel="hu">Valós lakáshelyzetek</span><span data-lang-panel="de" hidden aria-hidden="true">Echte Wohnungssituationen</span></strong><span data-lang-panel="hu">Nem bemutatóterem, hanem praktikus soproni ingatlanhasználat.</span><span data-lang-panel="de" hidden aria-hidden="true">Kein Ausstellungsraum, sondern praktische Immobiliennutzung in Sopron.</span></figcaption>
+            <img src="../assets/cleaning-services-hero-kitchen.jpg" alt="Kis lakáskonyha tűzhellyel és fali polccal" loading="lazy" decoding="async" srcset="../assets/cleaning-services-hero-kitchen-480w.webp 480w, ../assets/cleaning-services-hero-kitchen-800w.webp 800w, ../assets/cleaning-services-hero-kitchen-1200w.webp 1200w, ../assets/cleaning-services-hero-kitchen-1201w.webp 1201w" sizes="(max-width: 700px) 95vw, (max-width: 1200px) 50vw, 311px">
+            <figcaption><strong><span data-lang-panel="hu">Valódi lakáshelyzetek</span><span data-lang-panel="de" hidden aria-hidden="true">Echte Wohnsituationen</span></strong><span data-lang-panel="hu">Nem bemutatóterem, hanem a soproni ingatlanok mindennapi használata.</span><span data-lang-panel="de" hidden aria-hidden="true">Kein Showroom, sondern der Alltag Soproner Immobilien.</span></figcaption>
           </figure>
         </div>
         <figure class="showcase-photo showcase-photo-large">
-          <img src="../assets/cleaning-services-interior.jpg" alt="Clean representative interior prepared before visitors" loading="lazy" decoding="async">
-          <figcaption><strong><span data-lang-panel="hu">Vendégfogadás előtt</span><span data-lang-panel="de" hidden aria-hidden="true">Vor Besuchern</span></strong><span data-lang-panel="hu">Rendezett, tiszta összkép irodáknál és lakásoknál.</span><span data-lang-panel="de" hidden aria-hidden="true">Ein aufgeräumter, sauberer Eindruck für Büros und Wohnungen.</span></figcaption>
+          <img src="../assets/cleaning-services-interior.jpg" alt="Rendezett nappali szürke kanapéval" loading="lazy" decoding="async" srcset="../assets/cleaning-services-interior-480w.webp 480w, ../assets/cleaning-services-interior-800w.webp 800w, ../assets/cleaning-services-interior-1200w.webp 1200w, ../assets/cleaning-services-interior-1600w.webp 1600w" sizes="(max-width: 700px) 95vw, (max-width: 1200px) 95vw, 642px">
+          <figcaption><strong><span data-lang-panel="hu">Látogatók érkezése előtt</span><span data-lang-panel="de" hidden aria-hidden="true">Bevor Besuch kommt</span></strong><span data-lang-panel="hu">Rendezett, tiszta összkép irodában és lakásban.</span><span data-lang-panel="de" hidden aria-hidden="true">Ein ordentlicher, sauberer Eindruck in Büro und Wohnung.</span></figcaption>
         </figure>
         <div class="showcase-note">
-          <span data-lang-panel="hu">A képek illusztratív példák: tipikus takarítási helyzeteket és elvárt állapotot mutatnak, nem konkrét elkészült ügyfélmunkák.</span>
-          <span data-lang-panel="de" hidden aria-hidden="true">Dies sind anschauliche Beispiele, die typische Reinigungssituationen und die erwartete Präsentation zeigen; sie werden nicht als abgeschlossene Kundenprojekte dargestellt.</span>
+          <span data-lang-panel="hu">A fotók szemléltetnek: jellemző takarítási helyzeteket és az elvárható állapotot mutatják, nem konkrét, ügyfélnél végzett munkákat.</span>
+          <span data-lang-panel="de" hidden aria-hidden="true">Die Fotos dienen der Veranschaulichung typischer Reinigungssituationen und des erreichbaren Zustands – es sind keine abgeschlossenen Kundenaufträge.</span>
         </div>
       </div>
     </section>
@@ -456,24 +465,24 @@
       <div class="wrap">
         <div class="section-head" data-reveal>
           <span class="section-index">04</span>
-          <h2><span data-lang-panel="hu">Előtte-utána takarítási helyzetek</span><span data-lang-panel="de" hidden aria-hidden="true">Vorher/Nachher-Reinigungsbeispiele</span></h2>
-          <p><span data-lang-panel="hu">A takarítási eredmény akkor hiteles, ha a változás reális: kevesebb por, tisztább konyha, használható fürdő, rendezett padló és átadásra kész állapot.</span><span data-lang-panel="de" hidden aria-hidden="true">Ein glaubwürdiges Reinigungsergebnis ist realistisch: weniger Staub, eine sauberere Küche, ein nutzbares Badezimmer, ordentliche Böden und eine übergabebereite Immobilie.</span></p>
+          <h2><span data-lang-panel="hu">Takarítás előtte és utána</span><span data-lang-panel="de" hidden aria-hidden="true">Reinigung vorher und nachher</span></h2>
+          <p><span data-lang-panel="hu">Akkor hiteles a takarítás eredménye, ha a változás valós: kevesebb por, tisztább konyha, használható fürdő, rendes padló és átadható állapot.</span><span data-lang-panel="de" hidden aria-hidden="true">Glaubwürdig ist ein Reinigungsergebnis, wenn die Veränderung echt ist: weniger Staub, eine sauberere Küche, ein nutzbares Bad, gepflegte Böden und ein übergabefertiger Zustand.</span></p>
         </div>
         <div class="grid three service-detail-grid">
           <article class="card maintenance-card" data-reveal>
             <span class="card-icon" aria-hidden="true">Előtte</span>
-            <h3><span data-lang-panel="hu">Felújítási por és nyomok</span><span data-lang-panel="de" hidden aria-hidden="true">Renovierungsstaub und Flecken</span></h3>
-            <p><span data-lang-panel="hu">Festés, fúrás vagy kisebb javítás után a finom por gyakran a padlón, szegélyeken, pultokon és kapcsolók körül marad.</span><span data-lang-panel="de" hidden aria-hidden="true">Nach dem Streichen, Bohren oder kleinen Reparaturen bleibt oft Feinstaub auf Böden, Sockelleisten, Theken und um Schalter herum zurück.</span></p>
+            <h3><span data-lang-panel="hu">Felújítás utáni por és nyomok</span><span data-lang-panel="de" hidden aria-hidden="true">Baustaub und Spuren</span></h3>
+            <p><span data-lang-panel="hu">A felújítás pora makacs: a padlón, a szegélyléceken, a munkalapon és a kapcsolók körül még napokkal később is ott ül.</span><span data-lang-panel="de" hidden aria-hidden="true">Nach Streichen, Bohren oder kleinen Reparaturen bleibt Feinstaub oft auf Böden, Sockelleisten, Arbeitsflächen und rund um Schalter liegen.</span></p>
           </article>
           <article class="card maintenance-card" data-reveal>
             <span class="card-icon" aria-hidden="true">Utána</span>
-            <h3><span data-lang-panel="hu">Használatra kész helyiség</span><span data-lang-panel="de" hidden aria-hidden="true">Bezugsfertiger Raum</span></h3>
-            <p><span data-lang-panel="hu">A cél nem steril látvány, hanem tiszta, áttekinthető helyiség, amelybe vissza lehet költözni, vagy amelyet vendégnek át lehet adni.</span><span data-lang-panel="de" hidden aria-hidden="true">Das Ziel ist keine inszenierte Fantasie, sondern ein sauberer, übersichtlicher Raum, der genutzt, gezeigt oder einem Gast übergeben werden kann.</span></p>
+            <h3><span data-lang-panel="hu">Használatra kész helyiség</span><span data-lang-panel="de" hidden aria-hidden="true">Ein Raum, der sofort nutzbar ist</span></h3>
+            <p><span data-lang-panel="hu">Nem steril látványra törekszünk, hanem tiszta, áttekinthető helyiségre, ahová vissza lehet költözni, vagy amelyet át lehet adni a vendégnek.</span><span data-lang-panel="de" hidden aria-hidden="true">Wir zielen nicht auf eine sterile Kulisse, sondern auf einen sauberen, übersichtlichen Raum, in den man wieder einziehen oder den man einem Gast übergeben kann.</span></p>
           </article>
           <article class="card maintenance-card" data-reveal>
             <span class="card-icon" aria-hidden="true">Fotók</span>
-            <h3><span data-lang-panel="hu">Fotós visszajelzés</span><span data-lang-panel="de" hidden aria-hidden="true">Foto-Updates</span></h3>
-            <p><span data-lang-panel="hu">Távolról egyeztetett takarításnál kérés szerint fotók mutathatják, hogy a kritikus részek valóban rendezett állapotba kerültek.</span><span data-lang-panel="de" hidden aria-hidden="true">Bei einer aus der Ferne koordinierten Reinigung können Fotos zeigen, dass die kritischen Bereiche in einen sauberen, vorzeigbaren Zustand gebracht wurden.</span></p>
+            <h3><span data-lang-panel="hu">Képes beszámoló</span><span data-lang-panel="de" hidden aria-hidden="true">Fotobericht</span></h3>
+            <p><span data-lang-panel="hu">Távolról egyeztetett takarításnál kérésre fotók igazolják, hogy a kritikus részek tényleg rendbe kerültek.</span><span data-lang-panel="de" hidden aria-hidden="true">Bei einer aus der Ferne organisierten Reinigung belegen Fotos auf Wunsch, dass die kritischen Stellen wirklich sauber sind.</span></p>
           </article>
         </div>
       </div>
@@ -482,13 +491,13 @@
     <section class="section wrap">
       <div class="section-head" data-reveal>
         <span class="section-index">05</span>
-        <h2><span data-lang-panel="hu">Kinek segítünk?</span><span data-lang-panel="de" hidden aria-hidden="true">Wem wir helfen</span></h2>
-        <p><span data-lang-panel="hu">A takarítás különösen akkor értékes, ha az ingatlan használatban van, vendég érkezik, tulajdonos távol él, vagy az átadásnak konkrét határideje van.</span><span data-lang-panel="de" hidden aria-hidden="true">Reinigungsunterstützung ist am nützlichsten, wenn die Immobilie aktiv genutzt wird, Gäste anreisen, der Eigentümer im Ausland ist oder die Übergabe eine echte Frist hat.</span></p>
+        <h2><span data-lang-panel="hu">Kiknek segítünk?</span><span data-lang-panel="de" hidden aria-hidden="true">Für wen wir da sind</span></h2>
+        <p><span data-lang-panel="hu">A takarítás akkor ér igazán sokat, ha az ingatlant használják, vendég érkezik, a tulajdonos messze él, vagy az átadásnak kötött határideje van.</span><span data-lang-panel="de" hidden aria-hidden="true">Reinigung bringt am meisten, wenn die Immobilie genutzt wird, Gäste anreisen, der Eigentümer weit weg lebt oder die Übergabe eine feste Frist hat.</span></p>
       </div>
       <div class="why-panel" data-reveal>
-        <div><h3><span data-lang-panel="hu">Külföldön élő tulajdonosok</span><span data-lang-panel="de" hidden aria-hidden="true">Eigentümer im Ausland</span></h3><p><span data-lang-panel="hu">Fotók, hozzáférés, időzítés és átadás távolról is követhetően.</span><span data-lang-panel="de" hidden aria-hidden="true">Fotos, Zufahrt, Zeitpunkt und Übergabe bleiben auch aus dem Ausland klar.</span></p></div>
-        <div><h3><span data-lang-panel="hu">Airbnb-házigazdák</span><span data-lang-panel="de" hidden aria-hidden="true">Airbnb-Gastgeber</span></h3><p><span data-lang-panel="hu">Vendégváltás előtti állapot, gyors kommunikáció és látható részletek ellenőrzése.</span><span data-lang-panel="de" hidden aria-hidden="true">Gästegerechte Präsentation, schnelle Koordination und Aufmerksamkeit für sichtbare Details.</span></p></div>
-        <div><h3><span data-lang-panel="hu">Irodák és céges terek</span><span data-lang-panel="de" hidden aria-hidden="true">Büros und Geschäftsräume</span></h3><p><span data-lang-panel="hu">Tárgyalók, munkaállomások és vendégfogadó részek tisztább megjelenése.</span><span data-lang-panel="de" hidden aria-hidden="true">Sauberere Besprechungsräume, Arbeitsplätze und Besucherbereiche.</span></p></div>
+        <div><h3><span data-lang-panel="hu">Külföldön élő tulajdonosok</span><span data-lang-panel="de" hidden aria-hidden="true">Eigentümer mit Wohnsitz im Ausland</span></h3><p><span data-lang-panel="hu">Fotók, bejutás, időpont és átadás – távolról is nyomon követhetően.</span><span data-lang-panel="de" hidden aria-hidden="true">Fotos, Zugang, Termin und Übergabe – auch aus dem Ausland klar im Blick.</span></p></div>
+        <div><h3><span data-lang-panel="hu">Airbnb-vendéglátók</span><span data-lang-panel="de" hidden aria-hidden="true">Airbnb-Gastgeber</span></h3><p><span data-lang-panel="hu">Vendégváltásra kész állapot, gyors egyeztetés, a látható részletek ellenőrzése.</span><span data-lang-panel="de" hidden aria-hidden="true">Gästebereiter Zustand, schnelle Abstimmung und ein Auge für sichtbare Details.</span></p></div>
+        <div><h3><span data-lang-panel="hu">Irodák, céges terek</span><span data-lang-panel="de" hidden aria-hidden="true">Büros und Geschäftsräume</span></h3><p><span data-lang-panel="hu">Tisztább tárgyalók, munkaállomások és ügyfélfogadó részek.</span><span data-lang-panel="de" hidden aria-hidden="true">Sauberere Besprechungsräume, Arbeitsplätze und Empfangsbereiche.</span></p></div>
       </div>
     </section>
 
@@ -497,15 +506,15 @@
         <div class="section-head" data-reveal>
           <span class="section-index">06</span>
           <h2><span data-lang-panel="hu">Takarítási ellenőrzőlista</span><span data-lang-panel="de" hidden aria-hidden="true">Checkliste für die Reinigung</span></h2>
-          <p><span data-lang-panel="hu">A végleges lista az ingatlan állapotától függ, de ezek a pontok segítenek gyorsan eldönteni, mire kell fókuszálni.</span><span data-lang-panel="de" hidden aria-hidden="true">Die abschließende Checkliste richtet sich nach dem Objektzustand, diese Punkte helfen jedoch dabei, den sinnvollen Schwerpunkt schnell zu klären.</span></p>
+          <p><span data-lang-panel="hu">Minden lakás más, de az alábbi pontokból hamar kiderül, mire kell a legtöbb időt szánni.</span><span data-lang-panel="de" hidden aria-hidden="true">Die endgültige Liste hängt vom Zustand ab – diese Punkte helfen aber, schnell den richtigen Schwerpunkt zu finden.</span></p>
         </div>
         <div class="grid three service-detail-grid">
-          <article class="card maintenance-card" data-reveal><span class="card-icon" aria-hidden="true">Konyha</span><h3><span data-lang-panel="hu">Konyha</span><span data-lang-panel="de" hidden aria-hidden="true">Küche</span></h3><p><span data-lang-panel="hu">Pultok, mosogató, főzőlap, külső szekrényfelületek, látható zsírosodás, szemetes és padló.</span><span data-lang-panel="de" hidden aria-hidden="true">Arbeitsflächen, Spüle, Kochfeld, sichtbare Schrankfronten, fettanfällige Bereiche, Mülleimerbereich und Boden.</span></p></article>
-          <article class="card maintenance-card" data-reveal><span class="card-icon" aria-hidden="true">Fürdő</span><h3><span data-lang-panel="hu">Fürdőszoba</span><span data-lang-panel="de" hidden aria-hidden="true">Badezimmer</span></h3><p><span data-lang-panel="hu">Mosdó, zuhany, kád, WC, tükör, vízkő, csaptelepek, padló és vendég számára feltűnő részletek.</span><span data-lang-panel="de" hidden aria-hidden="true">Waschbecken, Dusche, Badewanne, Toilette, Spiegel, Kalk, Wasserhähne, Boden und Details, die den Gästen schnell auffallen.</span></p></article>
-          <article class="card maintenance-card" data-reveal><span class="card-icon" aria-hidden="true">Szobák</span><h3><span data-lang-panel="hu">Szobák és közlekedők</span><span data-lang-panel="de" hidden aria-hidden="true">Zimmer und Flure</span></h3><p><span data-lang-panel="hu">Porszívózás, felmosás, portörlés, kapcsolók és látható felületek tisztítása.</span><span data-lang-panel="de" hidden aria-hidden="true">Staubsaugen, Wischen, Staubwischen, Schalter und sichtbare Oberflächen.</span></p></article>
-          <article class="card maintenance-card" data-reveal><span class="card-icon" aria-hidden="true">Üveg</span><h3><span data-lang-panel="hu">Üveg és tükrök</span><span data-lang-panel="de" hidden aria-hidden="true">Glas und Spiegel</span></h3><p><span data-lang-panel="hu">Tükrök, üvegfelületek, ujjlenyomatok és olyan részek, amelyek fotón vagy megtekintésen rögtön látszanak.</span><span data-lang-panel="de" hidden aria-hidden="true">Spiegel, Glas, Fingerabdrücke und Oberflächen, die auf Fotos oder Betrachtungen sofort sichtbar sind.</span></p></article>
-          <article class="card maintenance-card" data-reveal><span class="card-icon" aria-hidden="true">Por</span><h3><span data-lang-panel="hu">Por és felújítási maradvány</span><span data-lang-panel="de" hidden aria-hidden="true">Staub und Renovierungsrückstände</span></h3><p><span data-lang-panel="hu">Szegélyek, kapcsolók, ajtókeretek, padlósarkok és felújítás után megmaradó finom por.</span><span data-lang-panel="de" hidden aria-hidden="true">Sockelleisten, Schalter, Türrahmen, Ecken und Feinstaub nach der Renovierung.</span></p></article>
-          <article class="card maintenance-card" data-reveal><span class="card-icon" aria-hidden="true">Kész</span><h3><span data-lang-panel="hu">Átadás előtti ellenőrzés</span><span data-lang-panel="de" hidden aria-hidden="true">Kontrolle vor der Übergabe</span></h3><p><span data-lang-panel="hu">A legfontosabb látható pontok áttekintése, hogy az ingatlan vendég, bérlő vagy tulajdonos számára rendezettnek hasson.</span><span data-lang-panel="de" hidden aria-hidden="true">Eine abschließende Überprüfung der sichtbaren Punkte, damit sich die Immobilie für Gäste, Mieter oder Eigentümer ordentlich anfühlt.</span></p></article>
+          <article class="card maintenance-card" data-reveal><span class="card-icon" aria-hidden="true">Konyha</span><h3><span data-lang-panel="hu">Konyha</span><span data-lang-panel="de" hidden aria-hidden="true">Küche</span></h3><p><span data-lang-panel="hu">Munkalap, mosogató, főzőlap, szekrényajtók, zsíros részek, a szemetes környéke és a padló.</span><span data-lang-panel="de" hidden aria-hidden="true">Arbeitsflächen, Spüle, Kochfeld, Schrankfronten, fettige Stellen, der Bereich um den Mülleimer und der Boden.</span></p></article>
+          <article class="card maintenance-card" data-reveal><span class="card-icon" aria-hidden="true">Fürdő</span><h3><span data-lang-panel="hu">Fürdőszoba</span><span data-lang-panel="de" hidden aria-hidden="true">Badezimmer</span></h3><p><span data-lang-panel="hu">Kád, zuhanytálca, mosdó, WC és tükör, a csapok vízköve, a csempe és a padló – mindaz, amit egy vendég belépéskor azonnal észrevesz.</span><span data-lang-panel="de" hidden aria-hidden="true">Waschbecken, Dusche, Wanne, WC, Spiegel, Kalk, Armaturen, Boden und alles, was Gästen sofort auffällt.</span></p></article>
+          <article class="card maintenance-card" data-reveal><span class="card-icon" aria-hidden="true">Szobák</span><h3><span data-lang-panel="hu">Szobák, közlekedők</span><span data-lang-panel="de" hidden aria-hidden="true">Zimmer und Flure</span></h3><p><span data-lang-panel="hu">Porszívózás, felmosás, portörlés, kapcsolók és látható felületek tisztítása.</span><span data-lang-panel="de" hidden aria-hidden="true">Saugen, Wischen, Staubwischen, Schalter und sichtbare Flächen reinigen.</span></p></article>
+          <article class="card maintenance-card" data-reveal><span class="card-icon" aria-hidden="true">Üveg</span><h3><span data-lang-panel="hu">Üveg, tükör</span><span data-lang-panel="de" hidden aria-hidden="true">Glas und Spiegel</span></h3><p><span data-lang-panel="hu">Tükrök, üvegfelületek, ujjlenyomatok és mindaz, ami fotón vagy bemutatón azonnal látszik.</span><span data-lang-panel="de" hidden aria-hidden="true">Spiegel, Glasflächen, Fingerabdrücke und alles, was auf Fotos oder bei Besichtigungen sofort sichtbar ist.</span></p></article>
+          <article class="card maintenance-card" data-reveal><span class="card-icon" aria-hidden="true">Por</span><h3><span data-lang-panel="hu">Por és felújítási maradék</span><span data-lang-panel="de" hidden aria-hidden="true">Staub und Renovierungsreste</span></h3><p><span data-lang-panel="hu">Szegélyek, kapcsolók, ajtókeretek, sarkok és a felújítás után megmaradt finom por.</span><span data-lang-panel="de" hidden aria-hidden="true">Sockelleisten, Schalter, Türrahmen, Ecken und Feinstaub, der nach einer Renovierung zurückbleibt.</span></p></article>
+          <article class="card maintenance-card" data-reveal><span class="card-icon" aria-hidden="true">Kész</span><h3><span data-lang-panel="hu">Ellenőrzés átadás előtt</span><span data-lang-panel="de" hidden aria-hidden="true">Kontrolle vor der Übergabe</span></h3><p><span data-lang-panel="hu">A legfontosabb látható pontok átnézése, hogy az ingatlan rendezett benyomást keltsen a vendégben, a bérlőben vagy a tulajdonosban.</span><span data-lang-panel="de" hidden aria-hidden="true">Ein letzter Blick auf die wichtigsten sichtbaren Punkte, damit die Immobilie auf Gäste, Mieter oder Eigentümer gepflegt wirkt.</span></p></article>
         </div>
       </div>
     </section>
@@ -514,35 +523,35 @@
       <div class="section-head" data-reveal>
         <span class="section-index">07</span>
         <h2>
-          <span data-lang-panel="hu">Munkatartalom, előkészítés és ajánlati tényezők</span>
-          <span data-lang-panel="de" hidden aria-hidden="true">Leistungsumfang, Vorbereitung und Preisfaktoren</span>
+          <span data-lang-panel="hu">Munkatartalom, előkészítés, az ajánlatot befolyásoló tényezők</span>
+          <span data-lang-panel="de" hidden aria-hidden="true">Umfang, Vorbereitung und was das Angebot beeinflusst</span>
         </h2>
         <p>
-          <span data-lang-panel="hu">A professzionális takarítás Sopronban akkor működik jól, ha a feladat nem általános ígéretként, hanem konkrét ingatlanhelyzetként van kezelve: mekkora a lakás, milyen állapotban van, mennyi a vízkő, por vagy zsírosodás, és mikorra kell átadható állapot.</span>
-          <span data-lang-panel="de" hidden aria-hidden="true">Professionelle Reinigung in Sopron funktioniert am besten, wenn die Aufgabe als konkrete Situation der jeweiligen Immobilie betrachtet wird und nicht als pauschales Versprechen: Größe, Zustand, Kalkablagerungen, Staub, Fett und der geforderte Übergabetermin – all das spielt eine Rolle.</span>
+          <span data-lang-panel="hu">Sopronban akkor működik jól a profi takarítás, ha nem általános ígéretként, hanem konkrét helyzetként kezeljük: mekkora a lakás, milyen állapotban van, mennyi a vízkő, a por vagy a zsír, és mikorra kell átadható állapotba kerülnie.</span>
+          <span data-lang-panel="de" hidden aria-hidden="true">Professionelle Reinigung in Sopron funktioniert dann, wenn man sie als konkrete Situation behandelt statt als pauschales Versprechen: Wie groß ist die Wohnung, in welchem Zustand, wie viel Kalk, Staub oder Fett gibt es, und bis wann muss sie übergabefertig sein?</span>
         </p>
       </div>
       <div class="why-panel" data-reveal>
-        <div><h3><span data-lang-panel="hu">Mi befolyásolja az ajánlatot?</span><span data-lang-panel="de" hidden aria-hidden="true">Was beeinflusst das Angebot?</span></h3><p><span data-lang-panel="hu">A lakás mérete, bútorozottsága, fürdőszobák száma, a szennyeződés mértéke, a felújítási por, a hozzáférés, a sürgősség és a kért extra feladatok mind számítanak. Fix ár helyett a látható állapot alapján érdemes egyeztetni.</span><span data-lang-panel="de" hidden aria-hidden="true">Größe der Immobilie, Möblierung, Anzahl der Badezimmer, Grad der Verschmutzung, Staub nach Renovierungen, Zugänglichkeit, Dringlichkeit und gewünschte Zusatzleistungen beeinflussen das Angebot. Statt Festpreisen sollte der sichtbare Zustand die Grundlage des Gesprächs sein.</span></p></div>
-        <div><h3><span data-lang-panel="hu">Mi tartozhat bele?</span><span data-lang-panel="de" hidden aria-hidden="true">Was kann enthalten sein?</span></h3><p><span data-lang-panel="hu">A feladatlistától függően ide tartozhat rendszeres lakástakarítás, nagytakarítás, konyha és fürdő részletesebb tisztítása, költözés előtti vagy utáni takarítás, Airbnb vendégváltás és kérés szerinti fotós visszajelzés.</span><span data-lang-panel="de" hidden aria-hidden="true">Je nach Aufgabenliste kann der Leistungsumfang regelmäßige Wohnungsreinigung, Grundreinigung, gründlichere Küchen- und Badreinigung, Ein- oder Auszugsreinigung, Airbnb-Übergabereinigung sowie auf Wunsch Fotoupdates umfassen.</span></p></div>
-        <div><h3><span data-lang-panel="hu">Mi nem tartozik bele?</span><span data-lang-panel="de" hidden aria-hidden="true">Was ist nicht enthalten?</span></h3><p><span data-lang-panel="hu">Nem vállalunk biohazard takarítást, penészmentesítést, kártevőirtást, veszélyes hulladék kezelését, ipari speciális takarítást vagy magasban végzett külső ablaktisztítást. Ilyen esetben külön szakemberre lehet szükség.</span><span data-lang-panel="de" hidden aria-hidden="true">Biogefährdungsreinigung, Schimmelsanierung, Schädlingsbekämpfung, Entsorgung von Gefahrstoffen, spezialisierte Industriereinigung und die Außenreinigung von Fenstern in großer Höhe sind nicht enthalten. Für diese Situationen sind in der Regel spezialisierte Fachbetriebe erforderlich.</span></p></div>
-        <div><h3><span data-lang-panel="hu">Hogyan készítse elő az ingatlant?</span><span data-lang-panel="de" hidden aria-hidden="true">Wie die Immobilie vorbereitet werden sollte</span></h3><p><span data-lang-panel="hu">Segít, ha a bejutás tiszta, az értékek és személyes iratok el vannak pakolva, a kért extrák listája előre ismert, és látható, mely felületek a legfontosabbak. Külföldi tulajdonosnál ez különösen csökkenti a félreértéseket.</span><span data-lang-panel="de" hidden aria-hidden="true">Hilfreich ist es, wenn der Zugang geklärt ist, Wertsachen und persönliche Dokumente weggeräumt sind, gewünschte Zusatzleistungen im Voraus genannt werden und die vorrangigen Bereiche gut sichtbar sind. Für Eigentümer im Ausland reduziert das Missverständnisse erheblich.</span></p></div>
-        <div><h3><span data-lang-panel="hu">Vendég- és bérlőváltás időzítése</span><span data-lang-panel="de" hidden aria-hidden="true">Timing bei Gäste- und Mieterwechsel</span></h3><p><span data-lang-panel="hu">Airbnb-lakásoknál, bérlőváltásnál és kiadás előtti átadásnál a határidő legalább olyan fontos, mint maga a takarítás. Vendégérkezés előtt az <a href="airbnb-karbantartas-sopron.html">Airbnb-karbantartási segítség</a> is hasznos lehet, ha kisebb hibák is látszanak.</span><span data-lang-panel="de" hidden aria-hidden="true">Bei Airbnb-Wohnungen, Mieterwechseln und Übergaben vor der Vermietung ist das Timing genauso wichtig wie die Reinigung selbst. Vor der Ankunft von Gästen kann die <a href="airbnb-karbantartas-sopron.html">Airbnb-Instandhaltung</a> zusätzlich helfen, wenn kleine Mängel sichtbar sind.</span></p></div>
-        <div><h3><span data-lang-panel="hu">Kapcsolódó javítások és karbantartás</span><span data-lang-panel="de" hidden aria-hidden="true">Verwandte Reparaturen und Instandhaltung</span></h3><p><span data-lang-panel="hu">Ha takarítás közben falnyom, fúrási por, kilazult rögzítés vagy kültéri rendezetlenség derül ki, külön egyeztethető az <a href="ezermester-sopron.html">ezermester szolgáltatás</a>, a <a href="szobafestes-faljavitas-sopron.html">festés és faljavítás</a>, az <a href="ingatlan-karbantartas-sopron.html">ingatlan-karbantartás</a> vagy a <a href="kertfenntartas-sopron.html">kertfenntartás</a>. Távoli tulajdonosoknál a <a href="ingatlankezeles-kulfoldi-tulajdonosoknak-sopron.html">külföldi tulajdonosi koordináció</a> adhat tágabb keretet.</span><span data-lang-panel="de" hidden aria-hidden="true">Treten bei der Reinigung Wandschäden, Bohrstaub, lose Ausstattung oder Probleme im Außenbereich auf, können der <a href="ezermester-sopron.html">Handwerkerservice</a>, <a href="szobafestes-faljavitas-sopron.html">Malerarbeiten und Wandreparaturen</a>, die <a href="ingatlan-karbantartas-sopron.html">Immobilieninstandhaltung</a> oder die <a href="kertfenntartas-sopron.html">Gartenpflege</a> separat besprochen werden. Für Eigentümer im Ausland bietet die <a href="ingatlankezeles-kulfoldi-tulajdonosoknak-sopron.html">Koordination für ausländische Eigentümer</a> einen umfassenderen Rahmen.</span></p></div>
+        <div><h3><span data-lang-panel="hu">Mitől függ az ajánlat?</span><span data-lang-panel="de" hidden aria-hidden="true">Wovon hängt das Angebot ab?</span></h3><p><span data-lang-panel="hu">Számít a lakás mérete és berendezettsége, a fürdőszobák száma, a szennyezettség mértéke, a felújítási por, a bejutás, a sürgősség és a kért extra feladatok. Fix ár helyett a látható állapotból érdemes kiindulni.</span><span data-lang-panel="de" hidden aria-hidden="true">Es zählen Größe und Möblierung, Zahl der Bäder, Grad der Verschmutzung, Baustaub, Zugang, Dringlichkeit und gewünschte Extras. Statt Festpreisen ist der sichtbare Zustand der bessere Ausgangspunkt.</span></p></div>
+        <div><h3><span data-lang-panel="hu">Mi férhet bele?</span><span data-lang-panel="de" hidden aria-hidden="true">Was dazugehören kann</span></h3><p><span data-lang-panel="hu">A listától függően ide tartozhat rendszeres lakástakarítás, nagytakarítás, a konyha és a fürdő alaposabb tisztítása, be- vagy kiköltözési takarítás, Airbnb-vendégváltás és kérésre képes beszámoló.</span><span data-lang-panel="de" hidden aria-hidden="true">Je nach Liste können regelmäßige Wohnungsreinigung, Grundreinigung, eine gründlichere Reinigung von Küche und Bad, Ein- oder Auszugsreinigung, Airbnb-Gästewechsel und auf Wunsch ein Fotobericht dazugehören.</span></p></div>
+        <div><h3><span data-lang-panel="hu">Mi nem fér bele?</span><span data-lang-panel="de" hidden aria-hidden="true">Was nicht dazugehört</span></h3><p><span data-lang-panel="hu">Nem vállalunk fertőzésveszélyes (biohazard) takarítást, penészmentesítést, kártevőirtást, veszélyes hulladék kezelését, speciális ipari takarítást vagy magasban végzett külső ablakmosást. Ezekhez külön szakember kell.</span><span data-lang-panel="de" hidden aria-hidden="true">Reinigung bei Infektionsgefahr, Schimmelsanierung, Schädlingsbekämpfung, Sondermüll, spezielle Industriereinigung und Fensterreinigung außen in großer Höhe bieten wir nicht an. Dafür braucht es spezialisierte Fachbetriebe.</span></p></div>
+        <div><h3><span data-lang-panel="hu">Hogyan készítse elő az ingatlant?</span><span data-lang-panel="de" hidden aria-hidden="true">So bereiten Sie die Immobilie vor</span></h3><p><span data-lang-panel="hu">Sokat segít, ha a bejutás tisztázott, az értékek és a személyes iratok el vannak pakolva, előre ismerjük a kért extrákat, és látszik, mely felületek a legfontosabbak. Külföldi tulajdonosnál ez jelentősen csökkenti a félreértéseket.</span><span data-lang-panel="de" hidden aria-hidden="true">Es hilft sehr, wenn der Zugang geregelt ist, Wertsachen und persönliche Unterlagen weggeräumt sind, gewünschte Extras vorab feststehen und klar ist, welche Bereiche Vorrang haben. Bei Eigentümern im Ausland verhindert das viele Missverständnisse.</span></p></div>
+        <div><h3><span data-lang-panel="hu">Időzítés vendég- és bérlőváltáskor</span><span data-lang-panel="de" hidden aria-hidden="true">Timing bei Gäste- und Mieterwechsel</span></h3><p><span data-lang-panel="hu">Airbnb-lakásoknál, bérlőváltáskor és kiadás előtti átadásnál a határidő legalább annyit számít, mint maga a takarítás. Ha apróbb hibák is látszanak, a vendégérkezés előtt az <a href="airbnb-karbantartas-sopron.html">Airbnb-lakások karbantartása</a> is jól jöhet.</span><span data-lang-panel="de" hidden aria-hidden="true">Bei Airbnb-Wohnungen, Mieterwechseln und Übergaben vor einer Vermietung zählt die Frist genauso viel wie die Reinigung. Sind auch kleine Mängel zu sehen, hilft vor der Anreise die <a href="../airbnb-property-maintenance-sopron.html">Betreuung von Airbnb-Wohnungen</a>.</span></p></div>
+        <div><h3><span data-lang-panel="hu">Kapcsolódó javítás és karbantartás</span><span data-lang-panel="de" hidden aria-hidden="true">Passende Reparaturen und Instandhaltung</span></h3><p><span data-lang-panel="hu">Ha takarítás közben falnyom, fúrási por, laza rögzítés vagy rendezetlen kültér kerül elő, külön megbeszélhető az <a href="ezermester-sopron.html">ezermester</a>, a <a href="szobafestes-faljavitas-sopron.html">festés és faljavítás</a>, az <a href="ingatlan-karbantartas-sopron.html">ingatlankarbantartás</a> vagy a <a href="kertfenntartas-sopron.html">kertgondozás</a>. Távol élő tulajdonosoknak a <a href="ingatlankezeles-kulfoldi-tulajdonosoknak-sopron.html">külföldi tulajdonosoknak szóló koordináció</a> ad tágabb keretet.</span><span data-lang-panel="de" hidden aria-hidden="true">Fallen beim Reinigen Wandspuren, Bohrstaub, lockere Beschläge oder ein ungepflegter Außenbereich auf, besprechen wir gern separat den <a href="../handyman-services-sopron.html">Handwerkerservice</a>, <a href="../painting-wall-repairs-sopron.html">Malerarbeiten und Wandreparaturen</a>, die <a href="../property-maintenance-sopron.html">Immobilienpflege</a> oder die <a href="../garden-maintenance-sopron.html">Gartenpflege</a>. Für Eigentümer im Ausland bietet die <a href="../property-management-for-foreign-owners-sopron.html">Betreuung für Eigentümer im Ausland</a> den größeren Rahmen.</span></p></div>
       </div>
     </section>
 
     <section id="process" class="section wrap">
       <div class="section-head" data-reveal>
         <span class="section-index">08</span>
-        <h2><span data-lang-panel="hu">Hogyan működik a folyamat?</span><span data-lang-panel="de" hidden aria-hidden="true">Schritt-für-Schritt-Ablauf</span></h2>
-        <p><span data-lang-panel="hu">A takarítás akkor működik jól, ha már az első üzenetben látszik a helyszín állapota, a határidő és a kívánt végeredmény.</span><span data-lang-panel="de" hidden aria-hidden="true">Die Reinigung funktioniert am besten, wenn die erste Nachricht den Zustand, die Frist und das gewünschte Ergebnis klar macht.</span></p>
+        <h2><span data-lang-panel="hu">Így zajlik</span><span data-lang-panel="de" hidden aria-hidden="true">So läuft es ab</span></h2>
+        <p><span data-lang-panel="hu">Akkor megy gördülékenyen a takarítás, ha már az első üzenetből kiderül, milyen állapotban van a lakás, mi a határidő, és mi legyen a végeredmény.</span><span data-lang-panel="de" hidden aria-hidden="true">Die Reinigung läuft am besten, wenn schon die erste Nachricht Zustand, Frist und gewünschtes Ergebnis erkennen lässt.</span></p>
       </div>
       <div class="process-grid">
-        <article class="card process-card" data-reveal><span class="num">1</span><h3><span data-lang-panel="hu">Fotók és rövid leírás</span><span data-lang-panel="de" hidden aria-hidden="true">Fotos und kurze Beschreibung</span></h3><p><span data-lang-panel="hu">Küldjön néhány fotót, címet vagy környéket, határidőt és azt, milyen állapotot szeretne elérni.</span><span data-lang-panel="de" hidden aria-hidden="true">Senden Sie ein paar Fotos, Adresse oder Gegend, Frist und den Zustand, den Sie erreichen möchten.</span></p></article>
-        <article class="card process-card" data-reveal><span class="num">2</span><h3><span data-lang-panel="hu">Feladatlista pontosítása</span><span data-lang-panel="de" hidden aria-hidden="true">Klärung des Umfangs</span></h3><p><span data-lang-panel="hu">Tisztázzuk, mely helyiségek, felületek és problémák kerüljenek a feladatlistára.</span><span data-lang-panel="de" hidden aria-hidden="true">Wir klären, welche Räume, Flächen und Themen in die Aufgabenliste aufgenommen werden sollen.</span></p></article>
-        <article class="card process-card" data-reveal><span class="num">3</span><h3><span data-lang-panel="hu">Szervezett takarítás</span><span data-lang-panel="de" hidden aria-hidden="true">Organisierte Reinigung</span></h3><p><span data-lang-panel="hu">A munka az egyeztetett prioritások szerint halad, figyelve a határidőre és a hozzáférésre.</span><span data-lang-panel="de" hidden aria-hidden="true">Die Arbeit folgt den vereinbarten Prioritäten, unter Berücksichtigung von Fristen und Zugang.</span></p></article>
-        <article class="card process-card" data-reveal><span class="num">4</span><h3><span data-lang-panel="hu">Fotók és következő lépés</span><span data-lang-panel="de" hidden aria-hidden="true">Fotos und nächster Schritt</span></h3><p><span data-lang-panel="hu">Kérés szerint fotós visszajelzés készül, és jelezzük, ha más karbantartási feladat is látható.</span><span data-lang-panel="de" hidden aria-hidden="true">Fotoaktualisierungen können auf Anfrage gesendet werden und sichtbare Wartungsprobleme können separat gekennzeichnet werden.</span></p></article>
+        <article class="card process-card" data-reveal><span class="num">1</span><h3><span data-lang-panel="hu">Képek és néhány mondat</span><span data-lang-panel="de" hidden aria-hidden="true">Fotos und ein paar Sätze</span></h3><p><span data-lang-panel="hu">Küldjön pár képet, a címet vagy a környéket, a határidőt és azt, milyen állapotot szeretne.</span><span data-lang-panel="de" hidden aria-hidden="true">Schicken Sie ein paar Fotos, Adresse oder Gegend, die Frist und den gewünschten Zustand.</span></p></article>
+        <article class="card process-card" data-reveal><span class="num">2</span><h3><span data-lang-panel="hu">A teendők pontosítása</span><span data-lang-panel="de" hidden aria-hidden="true">Den Umfang klären</span></h3><p><span data-lang-panel="hu">Megbeszéljük, mely helyiségek, felületek és gondok kerüljenek fel a listára.</span><span data-lang-panel="de" hidden aria-hidden="true">Wir legen fest, welche Räume, Flächen und Probleme auf die Liste kommen.</span></p></article>
+        <article class="card process-card" data-reveal><span class="num">3</span><h3><span data-lang-panel="hu">Tervezett takarítás</span><span data-lang-panel="de" hidden aria-hidden="true">Geplante Reinigung</span></h3><p><span data-lang-panel="hu">A munka a megbeszélt sorrend szerint halad, szem előtt tartva a határidőt és a bejutást.</span><span data-lang-panel="de" hidden aria-hidden="true">Gearbeitet wird nach den vereinbarten Prioritäten – mit Blick auf Frist und Zugang.</span></p></article>
+        <article class="card process-card" data-reveal><span class="num">4</span><h3><span data-lang-panel="hu">Képek, következő lépés</span><span data-lang-panel="de" hidden aria-hidden="true">Fotos und nächster Schritt</span></h3><p><span data-lang-panel="hu">Kérésre képes beszámolót küldünk, és szólunk, ha más karbantartási teendőt is észrevettünk.</span><span data-lang-panel="de" hidden aria-hidden="true">Auf Wunsch schicken wir einen Fotobericht und weisen auf andere sichtbare Instandhaltungsthemen hin.</span></p></article>
       </div>
     </section>
 
@@ -550,16 +559,16 @@
       <div class="wrap">
         <div class="section-head" data-reveal>
           <span class="section-index">09</span>
-          <h2><span data-lang-panel="hu">Miért a Sopron Property Services?</span><span data-lang-panel="de" hidden aria-hidden="true">Warum Sopron Property Services?</span></h2>
-          <p><span data-lang-panel="hu">A soproni óváros lakásainál és az Airbnb-ingatlanoknál a takarítás gyakran együtt jár hozzáféréssel, időzítéssel, fotós visszajelzéssel és kisebb karbantartási észrevételekkel. Ezt egy átlátható, praktikus folyamatban kezeljük.</span><span data-lang-panel="de" hidden aria-hidden="true">Bei Wohnungen in Soprons Altstadt und Airbnb-Vermietungen geht es bei der Reinigung oft auch um Zugang, Timing, Fotoupdates und das Erkennen kleiner Instandhaltungsprobleme. Wir gehen das mit einem klaren, praxisnahen Ablauf an.</span></p>
+          <h2><span data-lang-panel="hu">Miért válassza a Sopron Property Servicest?</span><span data-lang-panel="de" hidden aria-hidden="true">Warum Sopron Property Services?</span></h2>
+          <p><span data-lang-panel="hu">A soproni belvárosi lakásoknál és Airbnb-szállásoknál a takarítás gyakran összefonódik a bejutással, az időzítéssel, a képes beszámolóval és apró karbantartási észrevételekkel. Mindezt egyetlen átlátható, praktikus folyamatban kezeljük.</span><span data-lang-panel="de" hidden aria-hidden="true">Bei Wohnungen in der Soproner Altstadt und Airbnb-Unterkünften hängt Reinigung oft mit Zugang, Timing, Fotoberichten und kleinen Instandhaltungsthemen zusammen. Wir bündeln das in einem klaren, praxisnahen Ablauf.</span></p>
         </div>
         <div class="grid three service-detail-grid owner-trust-grid">
-          <article class="card maintenance-card" data-reveal><span class="card-icon" aria-hidden="true">OK</span><h3><span data-lang-panel="hu">Soproni fókusz</span><span data-lang-panel="de" hidden aria-hidden="true">Fokus auf Sopron</span></h3><p><span data-lang-panel="hu">Óvárosi lakások, Lővér üdülőházak, irodák és Airbnb vendégváltások gyakorlati helyzeteihez igazítva.</span><span data-lang-panel="de" hidden aria-hidden="true">Abgestimmt auf Altstadtwohnungen, Ferienhäuser in den Lővér-Bergen, Büros und Airbnb-Übergaben in Sopron.</span></p></article>
-          <article class="card maintenance-card" data-reveal><span class="card-icon" aria-hidden="true">OK</span><h3><span data-lang-panel="hu">Magyar és német egyeztetés</span><span data-lang-panel="de" hidden aria-hidden="true">Abstimmung auf Ungarisch und Deutsch</span></h3><p><span data-lang-panel="hu">Tulajdonosokkal, kezelőkkel, házigazdákkal és irodai kapcsolattartókkal is követhetően lehet egyeztetni.</span><span data-lang-panel="de" hidden aria-hidden="true">Eigentümer, Verwalter, Gastgeber und Büroansprechpartner können sich klar auf Ungarisch oder Deutsch abstimmen.</span></p></article>
-          <article class="card maintenance-card" data-reveal><span class="card-icon" aria-hidden="true">OK</span><h3><span data-lang-panel="hu">Fotós visszajelzés</span><span data-lang-panel="de" hidden aria-hidden="true">Foto-Updates</span></h3><p><span data-lang-panel="hu">Kérés szerint a fontos részletekről fotók készülnek, ami távol élő tulajdonosoknál különösen hasznos.</span><span data-lang-panel="de" hidden aria-hidden="true">Fotos können auf Wunsch wichtige Details dokumentieren, was besonders für im Ausland lebende Eigentümer nützlich ist.</span></p></article>
-          <article class="card maintenance-card" data-reveal><span class="card-icon" aria-hidden="true">OK</span><h3><span data-lang-panel="hu">Rendezett folyamat</span><span data-lang-panel="de" hidden aria-hidden="true">Strukturierter Ablauf</span></h3><p><span data-lang-panel="hu">A feladatlista, hozzáférés, határidő és átadás nem külön szálakon fut, hanem egyben kezelhető.</span><span data-lang-panel="de" hidden aria-hidden="true">Aufgabenliste, Zugang, Frist und Übergabe werden gemeinsam behandelt und nicht als separate lose Enden.</span></p></article>
-          <article class="card maintenance-card" data-reveal><span class="card-icon" aria-hidden="true">OK</span><h3><span data-lang-panel="hu">Praktikus problémaészlelés</span><span data-lang-panel="de" hidden aria-hidden="true">Praktische Problemerkennung</span></h3><p><span data-lang-panel="hu">Ha takarítás közben javítandó apróság látszik, azt külön jelezzük, nem keverjük össze a takarítási feladattal.</span><span data-lang-panel="de" hidden aria-hidden="true">Wenn während der Reinigung ein kleines Reparaturproblem festgestellt wird, wird es separat gekennzeichnet und nicht in den Reinigungsumfang aufgenommen.</span></p></article>
-          <article class="card maintenance-card" data-reveal><span class="card-icon" aria-hidden="true">OK</span><h3><span data-lang-panel="hu">Reális kommunikáció</span><span data-lang-panel="de" hidden aria-hidden="true">Realistische Kommunikation</span></h3><p><span data-lang-panel="hu">Nem ígérünk irreális átalakulást. A cél a tiszta, rendezett, használható ingatlanállapot.</span><span data-lang-panel="de" hidden aria-hidden="true">Wir versprechen keine unrealistische Transformation. Ziel ist ein sauberer, geordneter und nutzbarer Objektzustand.</span></p></article>
+          <article class="card maintenance-card" data-reveal><span class="card-icon" aria-hidden="true">OK</span><h3><span data-lang-panel="hu">Sopronra szabva</span><span data-lang-panel="de" hidden aria-hidden="true">Zugeschnitten auf Sopron</span></h3><p><span data-lang-panel="hu">Belvárosi lakások, lővéri nyaralók, irodák és Airbnb-vendégváltások mindennapi helyzeteihez szabva.</span><span data-lang-panel="de" hidden aria-hidden="true">Zugeschnitten auf den Alltag von Altstadtwohnungen, Ferienhäusern im Lővér-Viertel, Büros und Airbnb-Gästewechseln in Sopron.</span></p></article>
+          <article class="card maintenance-card" data-reveal><span class="card-icon" aria-hidden="true">OK</span><h3><span data-lang-panel="hu">Egyeztetés magyarul és németül</span><span data-lang-panel="de" hidden aria-hidden="true">Absprache auf Deutsch und Ungarisch</span></h3><p><span data-lang-panel="hu">Tulajdonosok, kezelők, vendéglátók és irodai kapcsolattartók is nyomon követhetően egyeztethetnek velünk.</span><span data-lang-panel="de" hidden aria-hidden="true">Eigentümer, Verwalter, Gastgeber und Büroverantwortliche stimmen sich nachvollziehbar auf Deutsch oder Ungarisch mit uns ab.</span></p></article>
+          <article class="card maintenance-card" data-reveal><span class="card-icon" aria-hidden="true">OK</span><h3><span data-lang-panel="hu">Képes beszámoló</span><span data-lang-panel="de" hidden aria-hidden="true">Fotobericht</span></h3><p><span data-lang-panel="hu">Kérésre fotón rögzítjük a fontos részleteket – ez főleg távol élő tulajdonosoknak hasznos.</span><span data-lang-panel="de" hidden aria-hidden="true">Auf Wunsch halten wir wichtige Details im Bild fest – besonders hilfreich für Eigentümer im Ausland.</span></p></article>
+          <article class="card maintenance-card" data-reveal><span class="card-icon" aria-hidden="true">OK</span><h3><span data-lang-panel="hu">Átlátható folyamat</span><span data-lang-panel="de" hidden aria-hidden="true">Klarer Ablauf</span></h3><p><span data-lang-panel="hu">A teendők, a bejutás, a határidő és az átadás nem külön-külön szálon fut, hanem egy kézben van.</span><span data-lang-panel="de" hidden aria-hidden="true">Aufgabenliste, Zugang, Frist und Übergabe laufen nicht nebeneinander her, sondern in einer Hand.</span></p></article>
+          <article class="card maintenance-card" data-reveal><span class="card-icon" aria-hidden="true">OK</span><h3><span data-lang-panel="hu">Észrevesszük a gondokat</span><span data-lang-panel="de" hidden aria-hidden="true">Ein Auge für Probleme</span></h3><p><span data-lang-panel="hu">Ha takarítás közben javítanivalót látunk, külön jelezzük, és nem keverjük össze a takarítással.</span><span data-lang-panel="de" hidden aria-hidden="true">Sehen wir beim Reinigen eine kleine Reparatur, melden wir sie separat, statt sie mit der Reinigung zu vermischen.</span></p></article>
+          <article class="card maintenance-card" data-reveal><span class="card-icon" aria-hidden="true">OK</span><h3><span data-lang-panel="hu">Őszinte kommunikáció</span><span data-lang-panel="de" hidden aria-hidden="true">Ehrliche Kommunikation</span></h3><p><span data-lang-panel="hu">Nem ígérünk csodát. A cél egy tiszta, rendezett, használható ingatlan.</span><span data-lang-panel="de" hidden aria-hidden="true">Wir versprechen keine Wunder. Ziel ist eine saubere, ordentliche und nutzbare Immobilie.</span></p></article>
         </div>
       </div>
     </section>
@@ -568,28 +577,28 @@
       <div class="faq-layout">
         <div class="section-head" data-reveal>
           <span class="section-index">10</span>
-          <h2><span data-lang-panel="hu">Gyakori kérdések a takarításról</span><span data-lang-panel="de" hidden aria-hidden="true">FAQ zu Reinigungsleistungen</span></h2>
-          <p><span data-lang-panel="hu">Gyakorlati válaszok tulajdonosoknak, Airbnb-házigazdáknak, irodáknak és ingatlankezelőknek.</span><span data-lang-panel="de" hidden aria-hidden="true">Praktische Antworten für Eigentümer, Airbnb-Gastgeber, Büros und Hausverwaltungen.</span></p>
+          <h2><span data-lang-panel="hu">Kérdések és válaszok a takarításról</span><span data-lang-panel="de" hidden aria-hidden="true">Häufige Fragen zur Reinigung</span></h2>
+          <p><span data-lang-panel="hu">Kézzelfogható válaszok tulajdonosoknak, Airbnb-vendéglátóknak, irodáknak és ingatlankezelőknek.</span><span data-lang-panel="de" hidden aria-hidden="true">Konkrete Antworten für Eigentümer, Airbnb-Gastgeber, Büros und Hausverwaltungen.</span></p>
         </div>
         <div class="faq-list" data-accordion-group="cleaning-faq">
-          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Vállalnak rendszeres lakástakarítást?</span><span data-lang-panel="de" hidden aria-hidden="true">Bieten Sie regelmäßige Wohnungsreinigung an?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Igen, rendszeresen használt soproni lakásoknál lehet egyeztetni visszatérő takarításról. A gyakoriságot az ingatlan használata, mérete és az elvárt állapot alapján érdemes meghatározni.</span><span data-lang-panel="de" hidden aria-hidden="true">Ja. Bei regelmäßig genutzten Soproner Häusern kann eine wiederkehrende Wohnungsreinigung vereinbart werden. Die Häufigkeit sollte der Grundstücksgröße, der Nutzung und dem erwarteten Präsentationsstandard entsprechen.</span></p></div></details>
-          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Mi a különbség a normál takarítás és a nagytakarítás között?</span><span data-lang-panel="de" hidden aria-hidden="true">Was ist der Unterschied zwischen regelmäßiger Reinigung und Tiefenreinigung?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">A normál takarítás a rendszeresen koszolódó felületekre koncentrál. A nagytakarítás részletesebb: több időt igényelhet a konyha, fürdő, vízkő, por, szekrényfelületek és ritkábban takarított részek miatt.</span><span data-lang-panel="de" hidden aria-hidden="true">Der Schwerpunkt der regelmäßigen Reinigung liegt auf Oberflächen, die durch normale Nutzung verschmutzen. Die Tiefenreinigung ist detaillierter und kann Küchen, Badezimmer, Kalkablagerungen, Staub, Schrankoberflächen und weniger häufig gereinigte Bereiche umfassen.</span></p></div></details>
-          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Vállalnak Airbnb vendégváltás előtti takarítást?</span><span data-lang-panel="de" hidden aria-hidden="true">Übernehmen Sie Airbnb-Wechselreinigungen?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Igen, Airbnb-ingatlanoknál a vendégérkezési időpont, hozzáférés és a szükséges feladatlista alapján lehet egyeztetni. Rövid határidőnél már az első üzenetben érdemes jelezni az érkezés idejét.</span><span data-lang-panel="de" hidden aria-hidden="true">Ja. Die Airbnb-Reinigung wird auf die Ankunftszeit der Gäste, den Zugang und die erforderliche Aufgabenliste abgestimmt. Bei kurzfristigen Terminen sollte die Ankunftszeit der Gäste bereits in der ersten Nachricht genannt werden.</span></p></div></details>
-          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Költözés után is tudnak takarítani?</span><span data-lang-panel="de" hidden aria-hidden="true">Darf man nach einem Auszug putzen?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Igen, költözés utáni takarításnál különösen fontos, hogy üres-e a lakás, maradt-e bútor, milyen állapotban van a konyha és fürdő, illetve van-e átadási határidő.</span><span data-lang-panel="de" hidden aria-hidden="true">Ja. Bei der Auszugsreinigung hilft es zu wissen, ob die Wohnung leer ist, ob noch Möbel übrig sind, wie der Zustand von Küche und Bad ist und wann die Übergabefrist ist.</span></p></div></details>
-          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Felújítás utáni portakarítást is vállalnak?</span><span data-lang-panel="de" hidden aria-hidden="true">Reinigen Sie nach Renovierungsarbeiten?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Igen, kisebb felújítás, festés vagy javítás után lehet egyeztetni takarításról. Fontos jelezni, hogy finom porról, törmelékről, festéknyomokról vagy teljes helyiség-előkészítésről van-e szó.</span><span data-lang-panel="de" hidden aria-hidden="true">Ja. Eine Reinigung nach kleineren Renovierungs-, Maler- oder Reparaturarbeiten kann gerne besprochen werden. Klären Sie, ob es sich um Feinstaub, Schmutz, Farbflecken oder eine komplette Raumaufbereitung handelt.</span></p></div></details>
-          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Irodák takarítását is vállalják?</span><span data-lang-panel="de" hidden aria-hidden="true">Reinigen Sie auch Büros?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Igen, kisebb irodák, tárgyalók és képviseleti terek esetében lehet egyeztetni. A feladatot az iroda működése, hozzáférése és a kívánt időpont alapján kell pontosítani.</span><span data-lang-panel="de" hidden aria-hidden="true">Ja. Kleinere Büros, Besprechungsräume und repräsentative Räume können besprochen werden. Der Umfang hängt von der Büronutzung, dem Zugang und dem bevorzugten Zeitpunkt ab.</span></p></div></details>
-          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Külföldön élő tulajdonosként is kérhetem?</span><span data-lang-panel="de" hidden aria-hidden="true">Kann ich die Reinigung aus dem Ausland organisieren?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Igen, ha a bejutás, a döntési jogosultság és a fizikai hozzáférés tiszta. Kérés szerint fotós visszajelzés segíthet követni, mi történt a helyszínen.</span><span data-lang-panel="de" hidden aria-hidden="true">Ja, wenn Zugang, Berechtigung und Zugangsdaten klar sind. Mithilfe von Fotoaktualisierungen können Sie verfolgen, was vor Ort passiert ist.</span></p></div></details>
-          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Elég fotókat küldeni az ajánlatkéréshez?</span><span data-lang-panel="de" hidden aria-hidden="true">Reichen Fotos aus, um ein Angebot anzufordern?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Sok esetben igen, főleg ha látszik a konyha, fürdő, padló, bútorozottság és a problémás részek. Nagyobb vagy bizonytalan állapotú ingatlannál helyszíni pontosítás is indokolt lehet.</span><span data-lang-panel="de" hidden aria-hidden="true">Oft ja, insbesondere wenn Küche, Bad, Böden, Möbelebene und Problembereiche sichtbar sind. Größere oder unklare Objekte bedürfen möglicherweise einer Klärung vor Ort.</span></p></div></details>
-          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Mi befolyásolja a takarítási ajánlatot?</span><span data-lang-panel="de" hidden aria-hidden="true">Was beeinflusst das Reinigungsangebot?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">A négyzetméter, a bútorozottság, a fürdőszobák száma, a konyha állapota, a vízkő vagy zsírosodás mértéke, a felújítási por, a hozzáférés és a sürgősség mind befolyásolja a munkát. Ezért a fotók és a rövid leírás sokkal hasznosabb, mint egy általános árlista.</span><span data-lang-panel="de" hidden aria-hidden="true">Quadratmeterzahl, Möblierung, Anzahl der Badezimmer, Zustand der Küche, Kalk- oder Fettablagerungen, Renovierungsstaub, Zugänglichkeit und Dringlichkeit beeinflussen den Aufwand. Deshalb sind Fotos und eine kurze Beschreibung hilfreicher als eine allgemeine Preisliste.</span></p></div></details>
-          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Mennyi ideig tart egy lakástakarítás?</span><span data-lang-panel="de" hidden aria-hidden="true">Wie lange dauert eine Wohnungsreinigung?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Az időtartam az ingatlan méretétől, állapotától, bútorozottságától és a kért részletektől függ. Egy rendszeresen karbantartott lakás gyorsabban elkészülhet, míg költözés utáni, felújítás utáni vagy erősen vízköves állapot több időt igényelhet.</span><span data-lang-panel="de" hidden aria-hidden="true">Die Dauer hängt von Größe, Zustand, Möblierung und den gewünschten Details ab. Eine regelmäßig gepflegte Wohnung geht meist schneller, während Auszugsreinigung, Renovierungsstaub oder starke Kalkablagerungen mehr Zeit beanspruchen können.</span></p></div></details>
-          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Hoznak takarítószereket?</span><span data-lang-panel="de" hidden aria-hidden="true">Bringen Sie Reinigungsmittel mit?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Ezt előre kell egyeztetni, mert a feladat típusa és az ingatlan felszereltsége eltérő lehet. Ha speciális felület, erős vízkő vagy felújítási por van, azt külön jelezni érdemes.</span><span data-lang-panel="de" hidden aria-hidden="true">Dies sollte vorab abgestimmt werden, da Aufgaben und Objektausstattung unterschiedlich sind. Erwähnen Sie besondere Oberflächen, starke Kalkablagerungen oder Renovierungsstaub frühzeitig.</span></p></div></details>
-          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Ott kell lennem a takarítás alatt?</span><span data-lang-panel="de" hidden aria-hidden="true">Muss ich während der Reinigung anwesend sein?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Nem feltétlenül, ha a bejutás, a kulcsátadás vagy más hozzáférési mód előre tisztázott. Távol élő tulajdonosoknál különösen fontos, hogy a döntési jogosultság, a feladatlista és az átadási cél egyértelmű legyen.</span><span data-lang-panel="de" hidden aria-hidden="true">Nicht unbedingt, wenn Zutritt, Schlüsselübergabe oder eine andere Zugangsmethode im Voraus vereinbart sind. Für Eigentümer im Ausland ist es besonders wichtig, dass Vollmacht, Aufgabenliste und Übergabeziel klar geregelt sind.</span></p></div></details>
-          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Hogyan működik a kulcs- vagy hozzáférés-egyeztetés?</span><span data-lang-panel="de" hidden aria-hidden="true">Wie funktioniert die Regelung von Schlüssel und Zugang?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">A hozzáférést mindig előre kell egyeztetni: ki enged be, van-e kapukód, lift, portaszolgálat, parkolási lehetőség, illetve mikor kell elhagyni az ingatlant. Ez segít tartani a határidőt és csökkenti a helyszíni félreértéseket.</span><span data-lang-panel="de" hidden aria-hidden="true">Der Zugang sollte immer im Voraus geklärt werden: Wer öffnet die Immobilie, gibt es einen Zugangscode, einen Aufzug, eine Rezeption, Parkmöglichkeiten, und bis wann die Immobilie verlassen werden muss. Das sorgt für klares Timing und vermeidet Verwirrung vor Ort.</span></p></div></details>
-          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Ablakokat vagy gépeket is tisztítanak?</span><span data-lang-panel="de" hidden aria-hidden="true">Reinigen Sie auch Fenster oder Geräte?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Belső üvegfelületek, tükrök vagy egyes készülékek külső tisztítása egyeztethető, ha ez szerepel a feladatlistában. Magasban végzett külső ablaktisztítás, szétszerelést igénylő géptisztítás vagy speciális ipari feladat külön szakembert igényelhet.</span><span data-lang-panel="de" hidden aria-hidden="true">Glasflächen und Spiegel im Innenbereich sowie die äußere Reinigung mancher Geräte können besprochen werden, wenn sie Teil der Aufgabenliste sind. Für Fensterreinigung in großer Höhe, Gerätereinigung mit Demontage oder spezialisierte Industriearbeiten ist meist ein Fachbetrieb erforderlich.</span></p></div></details>
-          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Lehet sürgős takarítást kérni?</span><span data-lang-panel="de" hidden aria-hidden="true">Kann ich eine dringende Reinigung anfordern?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Sürgős munkát kapacitás, helyszín, hozzáférés és feladatméret alapján lehet vállalni. Vendégérkezésnél vagy átadásnál az időpontot már az első üzenetben küldje el.</span><span data-lang-panel="de" hidden aria-hidden="true">Dringende Arbeiten hängen von Kapazität, Standort, Zugang und Umfang ab. Geben Sie für die Ankunft oder Übergabe von Gästen die genaue Frist in der ersten Nachricht an.</span></p></div></details>
-          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Mit készítsek elő a takarítás előtt?</span><span data-lang-panel="de" hidden aria-hidden="true">Was sollte ich vor der Reinigung vorbereiten?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Érdemes elpakolni az értékeket, személyes iratokat és azokat a tárgyakat, amelyeket nem kell mozgatni. Ha van kiemelt felület, érzékeny anyag, vendégérkezési határidő vagy kulcsátadási szabály, azt az első üzenetben jelezze.</span><span data-lang-panel="de" hidden aria-hidden="true">Wertsachen, persönliche Dokumente und Gegenstände, die nicht bewegt werden sollen, sollten weggeräumt werden. Falls es vorrangige Bereiche, empfindliche Materialien, einen Termin für die Gästeankunft oder eine Regelung zur Schlüsselübergabe gibt, sollte das bereits in der ersten Nachricht erwähnt werden.</span></p></div></details>
-          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Mi nem része a takarítási szolgáltatásnak?</span><span data-lang-panel="de" hidden aria-hidden="true">Was ist nicht Teil des Reinigungsservices?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Nem tartozik ide a veszélyes hulladék kezelése, biohazard takarítás, kártevőirtás, penészmentesítés, gáz- vagy elektromos hiba kezelése, illetve speciális ipari vagy magasban végzett tisztítás. Ilyen helyzeteknél külön szakember bevonása lehet szükséges.</span><span data-lang-panel="de" hidden aria-hidden="true">Die Entsorgung von Gefahrstoffen, Biogefährdungsreinigung, Schädlingsbekämpfung, Schimmelsanierung, die Behebung von Gas- oder Elektrostörungen sowie spezialisierte Industriereinigung oder Außenreinigung in großer Höhe sind nicht enthalten. Für diese Fälle ist in der Regel eine gesonderte Fachunterstützung nötig.</span></p></div></details>
-          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Hogyan érdemes elindítani a megkeresést?</span><span data-lang-panel="de" hidden aria-hidden="true">Wie soll ich die Anfrage starten?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Küldjön 3-5 fotót, címet vagy környéket, határidőt, hozzáférési információt és röviden írja le, normál takarításról, nagytakarításról, Airbnb vendégváltásról vagy költözés utáni takarításról van-e szó.</span><span data-lang-panel="de" hidden aria-hidden="true">Senden Sie 3-5 Fotos, die Adresse oder das Gebiet, den Termin, Angaben zum Zugang und einen kurzen Hinweis, ob Sie regelmäßige Reinigung, Grundreinigung, Airbnb-Übergabereinigung oder Auszugsreinigung benötigen.</span></p></div></details>
+          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Rendszeres lakástakarítást is vállalnak?</span><span data-lang-panel="de" hidden aria-hidden="true">Bieten Sie regelmäßige Wohnungsreinigung an?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Igen, rendszeresen használt soproni lakásokban visszatérő takarítást is megbeszélhetünk. A gyakoriságot a lakás használata, mérete és az elvárt állapot határozza meg.</span><span data-lang-panel="de" hidden aria-hidden="true">Ja, für regelmäßig genutzte Wohnungen in Sopron vereinbaren wir gern wiederkehrende Termine. Die Häufigkeit richtet sich nach Nutzung, Größe und gewünschtem Zustand.</span></p></div></details>
+          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Miben több a nagytakarítás a hétköznapi takarításnál?</span><span data-lang-panel="de" hidden aria-hidden="true">Worin unterscheiden sich Unterhalts- und Grundreinigung?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">A sima takarítás a rendszeresen koszolódó felületekre figyel. A nagytakarítás részletesebb: több idő mehet el a konyhára, a fürdőre, a vízkőre, a porra, a szekrényfelületekre és a ritkábban takarított zugokra.</span><span data-lang-panel="de" hidden aria-hidden="true">Die Unterhaltsreinigung kümmert sich um Flächen, die im Alltag schmutzig werden. Die Grundreinigung geht tiefer: Küche, Bad, Kalk, Staub, Schrankfronten und selten gereinigte Ecken bekommen mehr Zeit.</span></p></div></details>
+          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Airbnb-vendégváltás előtt is takarítanak?</span><span data-lang-panel="de" hidden aria-hidden="true">Reinigen Sie zwischen zwei Airbnb-Gästen?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Igen, Airbnb-szállásoknál az érkezési időponthoz, a bejutáshoz és a szükséges teendőkhöz igazodunk. Szoros határidőnél már az első üzenetben írja meg, mikor jön a vendég.</span><span data-lang-panel="de" hidden aria-hidden="true">Ja. Wir richten uns nach Anreisezeit, Zugang und den nötigen Aufgaben. Bei knappen Fristen nennen Sie bitte schon in der ersten Nachricht, wann der Gast ankommt.</span></p></div></details>
+          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Kiköltözés után is takarítanak?</span><span data-lang-panel="de" hidden aria-hidden="true">Reinigen Sie auch nach einem Auszug?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Igen. Ehhez jó tudni, teljesen kiürült-e a lakás vagy maradtak bútorok, hogy néz ki a konyha és a fürdő, és mikorra kell átadni.</span><span data-lang-panel="de" hidden aria-hidden="true">Ja. Dafür ist wichtig zu wissen, ob die Wohnung leer ist, ob noch Möbel da sind, wie Küche und Bad aussehen und bis wann übergeben werden muss.</span></p></div></details>
+          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Felújítás utáni portalanítást is vállalnak?</span><span data-lang-panel="de" hidden aria-hidden="true">Reinigen Sie nach Renovierungsarbeiten?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Igen, kisebb felújítás, festés vagy javítás után szívesen egyeztetünk. Jelezze, hogy finom porról, törmelékről, festéknyomokról vagy a helyiség teljes előkészítéséről van-e szó.</span><span data-lang-panel="de" hidden aria-hidden="true">Ja, nach kleineren Renovierungen, Malerarbeiten oder Reparaturen gern. Sagen Sie uns, ob es um Feinstaub, Reste, Farbspritzer oder die komplette Vorbereitung eines Raums geht.</span></p></div></details>
+          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Irodát is takarítanak?</span><span data-lang-panel="de" hidden aria-hidden="true">Reinigen Sie auch Büros?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Igen, kisebb irodák, tárgyalók és reprezentatív terek esetében. A feladatot az iroda működéséhez, a bejutáshoz és a kívánt időponthoz igazítjuk.</span><span data-lang-panel="de" hidden aria-hidden="true">Ja, kleinere Büros, Besprechungsräume und repräsentative Räume. Der Umfang richtet sich nach Bürobetrieb, Zugang und Wunschtermin.</span></p></div></details>
+          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Külföldön élő tulajdonosként is megrendelhetem?</span><span data-lang-panel="de" hidden aria-hidden="true">Kann ich die Reinigung aus dem Ausland beauftragen?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Persze – csak azt kell előre rendezni, ki enged be, ki dönthet, és hol a kulcs. Ha kéri, fotókon mutatjuk meg az eredményt.</span><span data-lang-panel="de" hidden aria-hidden="true">Ja, wenn Zugang, Befugnisse und Schlüsselfrage geklärt sind. Auf Wunsch zeigt ein Fotobericht, was vor Ort passiert ist.</span></p></div></details>
+          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Elég, ha fotókat küldök az ajánlathoz?</span><span data-lang-panel="de" hidden aria-hidden="true">Reichen Fotos für ein Angebot?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Többnyire igen, ha a képeken jól látszik a konyha, a fürdő, a padló, a bútorok és a kritikus pontok. Nagy vagy nehezen megítélhető lakásnál inkább megnézzük a helyszínen.</span><span data-lang-panel="de" hidden aria-hidden="true">Oft ja – vor allem, wenn Küche, Bad, Böden, Möblierung und Problemstellen zu sehen sind. Bei größeren oder unklaren Objekten kann eine Klärung vor Ort sinnvoll sein.</span></p></div></details>
+          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Mitől függ a takarítás ára?</span><span data-lang-panel="de" hidden aria-hidden="true">Wovon hängt das Reinigungsangebot ab?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">A négyzetmétertől, a berendezettségtől, a fürdőszobák számától, a konyha állapotától, a vízkő vagy a zsír mennyiségétől, a felújítási portól, a bejutástól és a sürgősségtől. Ezért a fotók és pár mondat sokkal többet mond egy általános árlistánál.</span><span data-lang-panel="de" hidden aria-hidden="true">Von Wohnfläche, Möblierung, Zahl der Bäder, Zustand der Küche, Menge an Kalk oder Fett, Baustaub, Zugang und Dringlichkeit. Deshalb sagen Fotos und ein paar Sätze mehr als jede allgemeine Preisliste.</span></p></div></details>
+          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Mennyi ideig tart egy lakás kitakarítása?</span><span data-lang-panel="de" hidden aria-hidden="true">Wie lange dauert eine Wohnungsreinigung?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Ez a lakás méretétől, állapotától, berendezettségétől és a kért részletektől függ. Egy rendszeresen karbantartott lakás gyorsabban elkészül, míg kiköltözés vagy felújítás után, illetve erős vízkőnél több idő kell.</span><span data-lang-panel="de" hidden aria-hidden="true">Das hängt von Größe, Zustand, Möblierung und gewünschten Details ab. Eine regelmäßig gepflegte Wohnung ist schneller fertig, nach Auszug, Renovierung oder bei starkem Kalk dauert es länger.</span></p></div></details>
+          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Hoznak tisztítószert?</span><span data-lang-panel="de" hidden aria-hidden="true">Bringen Sie Reinigungsmittel mit?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Ezt előre beszéljük meg, mert a feladat jellege és az ingatlan felszereltsége eltérő lehet. Különleges felületet, erős vízkövet vagy felújítási port érdemes külön jelezni.</span><span data-lang-panel="de" hidden aria-hidden="true">Das stimmen wir vorab ab, weil Aufgabe und Ausstattung unterschiedlich sind. Besondere Oberflächen, starken Kalk oder Baustaub erwähnen Sie am besten gleich.</span></p></div></details>
+          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Ott kell lennem takarítás közben?</span><span data-lang-panel="de" hidden aria-hidden="true">Muss ich bei der Reinigung dabei sein?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Nem feltétlenül, ha a bejutás, a kulcsátadás vagy más hozzáférési mód előre tisztázott. Távol élő tulajdonosnál különösen fontos, hogy egyértelmű legyen, ki dönthet, mi a teendő, és mi az átadás célja.</span><span data-lang-panel="de" hidden aria-hidden="true">Nicht unbedingt, wenn Zugang, Schlüsselübergabe oder ein anderer Weg vorab geklärt sind. Bei Eigentümern im Ausland ist besonders wichtig, dass Befugnisse, Aufgabenliste und Übergabeziel eindeutig sind.</span></p></div></details>
+          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Hogyan intézzük a kulcsot, a bejutást?</span><span data-lang-panel="de" hidden aria-hidden="true">Wie regeln wir Schlüssel und Zugang?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">A bejutást mindig előre egyeztetjük: ki enged be, van-e kapukód, lift, portás, parkolóhely, és meddig kell elhagyni az ingatlant. Így tartható a határidő, és kevesebb a félreértés a helyszínen.</span><span data-lang-panel="de" hidden aria-hidden="true">Den Zugang klären wir immer vorab: Wer öffnet, gibt es einen Türcode, Aufzug, Portier, Parkplatz, und bis wann muss die Wohnung verlassen werden? So bleibt die Frist einhaltbar und vor Ort gibt es weniger Missverständnisse.</span></p></div></details>
+          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Ablakot vagy háztartási gépet is tisztítanak?</span><span data-lang-panel="de" hidden aria-hidden="true">Reinigen Sie auch Fenster oder Geräte?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">A belső üvegfelületek, a tükrök és egyes gépek külső tisztítása belefér, ha szerepel a listán. Magasban végzett külső ablakmosáshoz, szétszerelést igénylő géptisztításhoz vagy speciális ipari feladathoz szakember kell.</span><span data-lang-panel="de" hidden aria-hidden="true">Glasflächen und Spiegel innen sowie die Außenseite mancher Geräte reinigen wir, wenn sie auf der Liste stehen. Fenster außen in großer Höhe, Geräte, die zerlegt werden müssen, oder spezielle Industriearbeiten gehören zu einem Fachbetrieb.</span></p></div></details>
+          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Kérhetek sürgős takarítást?</span><span data-lang-panel="de" hidden aria-hidden="true">Ist eine kurzfristige Reinigung möglich?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Sürgős munkát a szabad kapacitás, a helyszín, a bejutás és a feladat nagysága alapján tudunk vállalni. Vendégérkezésnél vagy átadásnál már az első üzenetben adja meg az időpontot.</span><span data-lang-panel="de" hidden aria-hidden="true">Kurzfristige Aufträge hängen von Kapazität, Ort, Zugang und Umfang ab. Nennen Sie bei Gästeankunft oder Übergabe den genauen Termin bitte schon in der ersten Nachricht.</span></p></div></details>
+          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Mit készítsek elő a takarítás előtt?</span><span data-lang-panel="de" hidden aria-hidden="true">Was sollte ich vor der Reinigung vorbereiten?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Érdemes elrakni az értékeket, a személyes iratokat és azokat a tárgyakat, amelyekhez nem kell nyúlni. Ha van kiemelt felület, kényes anyag, vendégérkezési határidő vagy kulcsátadási szabály, írja meg az első üzenetben.</span><span data-lang-panel="de" hidden aria-hidden="true">Räumen Sie Wertsachen, persönliche Unterlagen und alles weg, was nicht bewegt werden soll. Gibt es vorrangige Bereiche, empfindliche Materialien, eine feste Anreisezeit oder Regeln zur Schlüsselübergabe, erwähnen Sie das gleich in der ersten Nachricht.</span></p></div></details>
+          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Mi nem tartozik a takarításhoz?</span><span data-lang-panel="de" hidden aria-hidden="true">Was gehört nicht zur Reinigung?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Nem ide tartozik a veszélyes hulladék kezelése, a fertőzésveszélyes takarítás, a kártevőirtás, a penészmentesítés, a gáz- vagy villamos hiba elhárítása, valamint a speciális ipari vagy magasban végzett tisztítás. Ezekhez külön szakembert kell bevonni.</span><span data-lang-panel="de" hidden aria-hidden="true">Sondermüll, Reinigung bei Infektionsgefahr, Schädlingsbekämpfung, Schimmelsanierung, Gas- oder Elektrostörungen sowie spezielle Industrie- oder Höhenreinigung gehören nicht dazu. Dafür ziehen Sie am besten einen Fachbetrieb hinzu.</span></p></div></details>
+          <details class="faq" name="cleaning-faq" data-reveal><summary><h3><span data-lang-panel="hu">Hogyan kezdjem a megkeresést?</span><span data-lang-panel="de" hidden aria-hidden="true">Wie beginne ich die Anfrage?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Küldjön 3-5 fotót, a címet vagy a környéket, a határidőt, a bejutás módját, és írja meg röviden, hogy sima takarításról, nagytakarításról, Airbnb-vendégváltásról vagy kiköltözés utáni takarításról van-e szó.</span><span data-lang-panel="de" hidden aria-hidden="true">Schicken Sie 3–5 Fotos, Adresse oder Gegend, Frist, Angaben zum Zugang und eine kurze Notiz, ob es um Unterhaltsreinigung, Grundreinigung, Airbnb-Gästewechsel oder Auszugsreinigung geht.</span></p></div></details>
         </div>
       </div>
     </section>
@@ -598,8 +607,8 @@
       <div class="contact service-contact" data-reveal>
         <div class="contact-copy">
           <span class="eyebrow"><span data-lang-panel="hu">Következő lépés</span><span data-lang-panel="de" hidden aria-hidden="true">Nächster Schritt</span></span>
-          <h2><span data-lang-panel="hu">Küldjön néhány fotót az ingatlanról, és egyeztessük a takarítás reális tartalmát.</span><span data-lang-panel="de" hidden aria-hidden="true">Senden Sie ein paar Fotos der Immobilie, damit wir den passenden Reinigungsumfang klären können.</span></h2>
-          <p><span data-lang-panel="hu">A legjobb kezdés: fotók a konyháról, fürdőről, padlóról és a problémás részekről, a soproni cím vagy környék, a határidő, a hozzáférés módja és a kívánt átadási állapot.</span><span data-lang-panel="de" hidden aria-hidden="true">Der beste Start: Fotos der Küche, des Badezimmers, der Böden und Problembereiche, der Soproner Adresse oder der Gegend, der Frist, der Zugangsdaten und der erforderlichen Übergabebedingungen.</span></p>
+          <h2><span data-lang-panel="hu">Küldjön pár képet az ingatlanról, és megbeszéljük, mi kerüljön a takarításba.</span><span data-lang-panel="de" hidden aria-hidden="true">Schicken Sie ein paar Fotos der Immobilie – wir klären gemeinsam, was zur Reinigung gehört.</span></h2>
+          <p><span data-lang-panel="hu">Így érdemes kezdeni: képek a konyháról, a fürdőről, a padlóról és a problémás részekről, a soproni cím vagy környék, a határidő, a bejutás módja és az elvárt átadási állapot.</span><span data-lang-panel="de" hidden aria-hidden="true">So starten Sie am besten: Fotos von Küche, Bad, Böden und Problemstellen, Adresse oder Gegend in Sopron, Frist, Zugang und der gewünschte Übergabezustand.</span></p>
           <div class="contact-points"><span data-lang-panel="hu">3-5 fotó</span><span data-lang-panel="de" hidden aria-hidden="true">3-5 Fotos</span><span data-lang-panel="hu">Soproni cím vagy környék</span><span data-lang-panel="de" hidden aria-hidden="true">Adresse oder Gegend in Sopron</span><span data-lang-panel="hu">Határidő</span><span data-lang-panel="de" hidden aria-hidden="true">Frist</span><span data-lang-panel="hu">Hozzáférés</span><span data-lang-panel="de" hidden aria-hidden="true">Zugang</span></div>
         </div>
         <div class="contact-card"><div data-whatsapp-quote-form></div>
@@ -610,7 +619,7 @@
           <a class="text-btn" href="ezermester-sopron.html"><span data-lang-panel="hu">Ezermester szolgáltatások</span><span data-lang-panel="de" hidden aria-hidden="true">Handwerkerdienstleistungen</span></a>
           <a class="text-btn" href="kertfenntartas-sopron.html"><span data-lang-panel="hu">Kertfenntartás</span><span data-lang-panel="de" hidden aria-hidden="true">Gartenpflege</span></a>
           <a class="text-btn" href="index.html"><span data-lang-panel="hu">Vissza a főoldalra</span><span data-lang-panel="de" hidden aria-hidden="true">Zurück zur Startseite</span></a>
-          <small><span data-lang-panel="hu">Elsődleges terület: Sopron és közvetlen környéke. Magyar és német egyeztetés.</span><span data-lang-panel="de" hidden aria-hidden="true">Hauptgebiet: Sopron und nahe Umgebung. Kommunikation auf Ungarisch und Deutsch.</span></small>
+          <small><span data-lang-panel="hu">Fő működési terület: Sopron és a közvetlen környék. Egyeztetés magyarul és németül.</span><span data-lang-panel="de" hidden aria-hidden="true">Einsatzgebiet: Sopron und die nähere Umgebung. Verständigung auf Deutsch und Ungarisch.</span></small>
         </div>
       </div>
     </section>
@@ -619,7 +628,7 @@
   <footer class="footer wrap">
     <div>
       <strong>Sopron Property Services</strong>
-      <p><span data-lang-panel="hu">Takarítás, ingatlankarbantartás, festés, kisebb javítások és kertfenntartás Sopronban, magyar és német egyeztetéssel.</span><span data-lang-panel="de" hidden aria-hidden="true">Reinigung, Immobilieninstandhaltung, Malerarbeiten, kleinere Reparaturen und Gartenpflege in Sopron, mit ungarischer und deutscher Abstimmung.</span></p>
+      <p><span data-lang-panel="hu">Takarítás, ingatlankarbantartás, festés, apró javítások és kertgondozás Sopronban – egyeztetés magyarul és németül.</span><span data-lang-panel="de" hidden aria-hidden="true">Reinigung, Immobilienpflege, Anstrich, Kleinreparaturen und Gartenpflege in Sopron – Absprache auf Deutsch und Ungarisch.</span></p>
           <p class="legal-line"><a href="impresszum.html" class="text-btn"><span data-lang-panel="hu">Impresszum</span><span data-lang-panel="de" hidden aria-hidden="true">Impressum</span></a> · <span data-lang-panel="hu">© 2026 Sopron Property Services. Minden jog fenntartva.</span><span data-lang-panel="de" hidden aria-hidden="true">© 2026 Sopron Property Services. Alle Rechte vorbehalten.</span></p>
     </div>
     <a href="ingatlan-karbantartas-sopron.html" class="text-btn"><span data-lang-panel="hu">Ingatlankarbantartás</span><span data-lang-panel="de" hidden aria-hidden="true">Immobilienpflege</span></a>

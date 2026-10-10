@@ -32,24 +32,33 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "LocalBusiness",
+      "@type": "HomeAndConstructionBusiness",
       "@id": "https://sopronpropertyservices.hu/#localbusiness",
       "name": "Sopron Property Services",
       "url": "https://sopronpropertyservices.hu/",
       "telephone": "+36206671832",
+      "email": "contactcreativefabrication@gmail.com",
+      "description": "Sopron és környéke ingatlanjainak gondozása: apróbb javítások, festés és faljavítás, takarítás, kertápolás és Airbnb-támogatás külföldről irányított lakásoknak, bérleményeknek és irodáknak – egyeztetés magyarul vagy németül, a munkáról fotókkal.",
       "image": "https://sopronpropertyservices.hu/assets/apartment-wall-refresh.jpg",
       "logo": "https://sopronpropertyservices.hu/assets/favicon.svg",
-      "areaServed": {
-        "@type": "City",
-        "name": "Sopron"
-      },
-      "availableLanguage": [
-          "Hungarian",
-          "German"
-        ],
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Sopron"
+        },
+        {
+          "@type": "Place",
+          "name": "Sopron és környéke"
+        }
+      ],
+      "knowsLanguage": [
+        "Hungarian",
+        "German"
+      ],
       "contactPoint": {
         "@type": "ContactPoint",
         "telephone": "+36206671832",
+        "email": "contactcreativefabrication@gmail.com",
         "contactType": "customer service",
         "availableLanguage": [
           "Hungarian",
@@ -99,82 +108,82 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Milyen kisebb javításokat vállalnak?",
+          "name": "Milyen apró javításokat vállalnak?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tipikus feladat lehet polc, karnis, kisebb rögzítés, bútorösszeszerelés, kilincs, ajtóigazítás, falnyom vagy apró szerelési hiba. A pontos vállalhatóság mindig a fotók, a helyszín és a hozzáférés alapján tisztázható."
+            "text": "Jellemzően polcot, karnist, kisebb rögzítést, bútor-összeszerelést, kilincset, ajtóbeállítást, falnyomot vagy apró szerelési hibát. Hogy pontosan mit tudunk vállalni, az a fotók, a helyszín és a bejutás alapján derül ki."
           }
         },
         {
           "@type": "Question",
-          "name": "Dolgoznak külföldön élő tulajdonosokkal?",
+          "name": "Külföldön élő tulajdonosoknak is dolgoznak?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Igen. Ha a bejutás megoldott és a feladat fotókkal jól bemutatható, sok kisebb javítás távolról is előkészíthető. Kérés szerint fotós visszajelzést is küldünk a fontos részletekről."
+            "text": "Igen. Ha a bejutás meg van oldva, és a feladat jól látszik a képeken, sok apró javítás távolról is előkészíthető. Kérésre fotókat küldünk a fontos részletekről."
           }
         },
         {
           "@type": "Question",
-          "name": "Segítenek Airbnb vendégváltás után?",
+          "name": "Airbnb-vendégek távozása után is segítenek?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Igen, gyakoriak a vendégváltás után látható apró hibák: kilazult rögzítések, falnyomok, sérült kiegészítők vagy gyors beállítások. Rövid határidőnél a kapacitást és a feladat méretét külön egyeztetjük."
+            "text": "Igen, vendégek után gyakran előkerülnek apróságok: meglazult rögzítés, falnyom, sérült kiegészítő vagy gyors beállítás. Szoros határidőnél a kapacitást és a munka nagyságát külön megbeszéljük."
           }
         },
         {
           "@type": "Question",
-          "name": "Vállalnak bútorösszeszerelést?",
+          "name": "Bútort is összeszerelnek?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Igen, kisebb lapraszerelt bútorok és praktikus lakberendezési elemek összeszerelésében lehet egyeztetni. Nagyobb, egyedi vagy több szakágat érintő munkáknál előzetes pontosítás szükséges."
+            "text": "Igen, kisebb lapraszerelt bútorok és praktikus berendezési tárgyak összerakását meg lehet beszélni. Nagyobb, egyedi vagy több szakmát érintő munkánál előbb pontosítani kell a részleteket."
           }
         },
         {
           "@type": "Question",
-          "name": "Fel tudnak szerelni polcot vagy karnist?",
+          "name": "Polcot vagy karnist is felszerelnek?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Igen, ha a fal típusa, a kívánt hely és a rögzítendő elem ismert. Érdemes fotót küldeni a falról, a termékről és a használati célról, mert ezek alapján dönthető el, mire kell készülni."
+            "text": "Igen, ha tudjuk, milyen a fal, hová kerülne, és mit kell rögzíteni. Érdemes képet küldeni a falról, a termékről és arról, mire használná, mert ebből látszik, mire kell felkészülni."
           }
         },
         {
           "@type": "Question",
-          "name": "Vállalnak zárjavítást vagy villanyszerelést?",
+          "name": "Zárat vagy villanyt is javítanak?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Kisebb kilincs, pánt, csavar vagy zárkörnyéki praktikus hiba egyeztethető. Zárcsere, biztonsági zár, elektromos hiba vagy szakági engedélyhez kötött munka esetén külön szakemberre lehet szükség."
+            "text": "Kisebb kilincs-, zsanér-, csavar- vagy zár körüli hibát meg lehet beszélni. Zárcsere, biztonsági zár, villamos hiba vagy engedélyhez kötött szakmunka esetén viszont szakember kell."
           }
         },
         {
           "@type": "Question",
-          "name": "Hogyan kérjek ajánlatot?",
+          "name": "Hogyan kérhetek ajánlatot?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Küldjön WhatsAppon néhány fotót, rövid leírást, címet vagy környéket, valamint azt, mikor lenne ideális a munka. Ha több apró feladat van, érdemes listába rendezni őket."
+            "text": "Küldjön WhatsAppon pár képet, néhány mondatos leírást, a címet vagy a környéket, és azt, mikor lenne jó a munka. Több apró feladatnál érdemes listába szedni őket."
           }
         },
         {
           "@type": "Question",
-          "name": "Lehet németül egyeztetni?",
+          "name": "Németül is lehet egyeztetni?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Igen. A feladatok, fotók, hozzáférés és következő lépések magyarul vagy németül is egyeztethetők. Ez különösen hasznos külföldi tulajdonosoknál és nemzetközi irodáknál."
+            "text": "Igen. A teendőket, a fotókat, a bejutást és a következő lépéseket magyarul és németül is meg tudjuk beszélni – főleg külföldi tulajdonosoknak és nemzetközi irodáknak hasznos."
           }
         },
         {
           "@type": "Question",
-          "name": "Küldenek fotókat az elkészült munkáról?",
+          "name": "Kapok fotót a kész munkáról?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Kérés szerint igen. A fotós visszajelzés különösen akkor praktikus, ha a tulajdonos, kezelő vagy kapcsolattartó nincs a helyszínen a munka idején."
+            "text": "Ha kéri, igen. A képes visszajelzés akkor különösen hasznos, ha a tulajdonos, a kezelő vagy a kapcsolattartó nem tud ott lenni a munka idején."
           }
         },
         {
           "@type": "Question",
-          "name": "Mikor érdemes kisebb javítás helyett nagyobb karbantartást kérni?",
+          "name": "Mikor jobb apró javítás helyett nagyobb karbantartást kérni?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ha több helyiséget érintő festés, nagyobb faljavítás, rendszeres ellenőrzés, kertgondozás vagy összetett átadás előtti munka szükséges, az ingatlankarbantartási szolgáltatás lehet praktikusabb. Ilyenkor a feladatokat egy szélesebb listába érdemes rendezni."
+            "text": "Ha több szobát kell festeni, nagyobb faljavítás, rendszeres ellenőrzés, kertgondozás vagy összetett átadás előtti munka is szükséges, praktikusabb az ingatlankarbantartás. Ilyenkor a teendőket egy bővebb listába rendezzük."
           }
         }
       ]
@@ -213,16 +222,16 @@
     <section class="service-hero section wrap">
       <div class="service-hero-copy" data-reveal>
         <span class="eyebrow">
-          <span data-lang-panel="hu">Ezermester szolgáltatások Sopronban</span>
-          <span data-lang-panel="de" hidden aria-hidden="true">Hausmeister- und Reparaturservice in Sopron</span>
+          <span data-lang-panel="hu">Ezermester Sopronban</span>
+          <span data-lang-panel="de" hidden aria-hidden="true">Handwerkerservice in Sopron</span>
         </span>
         <h1>
-          <span data-lang-panel="hu">Kisebb javítások és praktikus szerelési munkák Sopron óvárosától a Lővérekig.</span>
-          <span data-lang-panel="de" hidden aria-hidden="true">Zuverlässige Handwerkerleistungen für Immobilien in Sopron, von Altstadtwohnungen bis zu Ferienhäusern in den Lővér-Bergen.</span>
+          <span data-lang-panel="hu">Apró javítások és szerelések soproni otthonokban – a belvárosi lakásoktól a lővéri nyaralókig.</span>
+          <span data-lang-panel="de" hidden aria-hidden="true">Kleine Reparaturen und Montagen in Soproner Immobilien – von der Altstadtwohnung bis zum Ferienhaus im Lővér-Viertel.</span>
         </h1>
         <p>
-          <span data-lang-panel="hu">Szervezett segítség lakásokhoz, Airbnb-ingatlanokhoz, irodákhoz és külföldön élő tulajdonosoknak, akik közül sokan csak néhány kilométerre, Ausztriában élnek. Polcok, karnisok, kisebb rögzítések, bútorösszeszerelés, ajtó- és zárkörnyéki javítások, falhibák és átadás előtti praktikus karbantartás, magyar és német egyeztetéssel.</span>
-          <span data-lang-panel="de" hidden aria-hidden="true">Organisierte Unterstützung für Wohnungen, Airbnb-Immobilien, Büros und Eigentümer im Ausland, viele davon nur einen Sprung über die Grenze in Österreich. Regale, Gardinenstangen, kleine Beschläge, Möbelmontage, Reparaturen an Türen und Schlössern, Wandspuren und praktische Instandhaltung vor der Übergabe, koordiniert auf Ungarisch und Deutsch.</span>
+          <span data-lang-panel="hu">Tervezett segítség lakásokba, Airbnb-szállásokra, irodákba és olyan tulajdonosoknak, akik külföldön – sokan csak pár kilométerre, Ausztriában – élnek. Polc, karnis, kisebb rögzítés, bútor-összeszerelés, ajtó- és zárkörnyéki javítás, falhibák, átadás előtti rendbetétel – magyar vagy német nyelvű egyeztetéssel.</span>
+          <span data-lang-panel="de" hidden aria-hidden="true">Geplante Hilfe für Wohnungen, Airbnb-Unterkünfte, Büros und Eigentümer im Ausland – viele davon wohnen nur ein paar Kilometer entfernt in Österreich. Regale, Gardinenstangen, kleine Befestigungen, Möbelaufbau, Arbeiten an Türen und Schlössern, Wandspuren und alles, was vor einer Übergabe ansteht – abgestimmt auf Deutsch oder Ungarisch.</span>
         </p>
         <div class="hero-ctas">
           <a class="btn primary" href="https://wa.me/36206671832">
@@ -237,13 +246,13 @@
         </div>
       </div>
       <div class="service-hero-visual" data-reveal>
-        <img src="../assets/handyman-services-hero-drilling.jpg" alt="Handyman drilling a wall for a small apartment repair in Sopron" loading="eager" decoding="async">
+        <img src="../assets/handyman-services-hero-drilling.jpg" alt="Csavarozás akkus fúróval munkakesztyűben" loading="eager" decoding="async" srcset="../assets/handyman-services-hero-drilling-480w.webp 480w, ../assets/handyman-services-hero-drilling-800w.webp 800w, ../assets/handyman-services-hero-drilling-1067w.webp 1067w" sizes="(max-width: 700px) 95vw, (max-width: 1200px) 85vw, 493px" fetchpriority="high">
         <div class="service-hero-panel">
-          <span data-lang-panel="hu">Miért hasznos?</span>
-          <span data-lang-panel="de" hidden aria-hidden="true">Warum es hilft</span>
+          <span data-lang-panel="hu">Mitől jó?</span>
+          <span data-lang-panel="de" hidden aria-hidden="true">Was Sie davon haben</span>
           <strong>
-            <span data-lang-panel="hu">Fotók, rövid feladatlista, tiszta következő lépés.</span>
-            <span data-lang-panel="de" hidden aria-hidden="true">Fotos, eine kurze Aufgabenliste und ein klarer nächster Schritt.</span>
+            <span data-lang-panel="hu">Képek, rövid lista, egyértelmű folytatás.</span>
+            <span data-lang-panel="de" hidden aria-hidden="true">Fotos, eine kurze Liste und ein klarer nächster Schritt.</span>
           </strong>
         </div>
       </div>
@@ -253,22 +262,22 @@
       <article data-reveal>
         <span>DE / HU</span>
         <p>
-          <span data-lang-panel="hu">Magyar és német egyeztetés tulajdonosokkal, kezelőkkel, vendéglátókkal és helyszíni kapcsolattartókkal.</span>
-          <span data-lang-panel="de" hidden aria-hidden="true">Koordination auf Ungarisch und Deutsch mit Eigentümern, Verwaltern, Gastgebern und lokalen Ansprechpartnern.</span>
+          <span data-lang-panel="hu">Tulajdonosokkal, kezelőkkel, vendéglátókkal és helyi kapcsolattartókkal magyarul és németül is egyeztetünk.</span>
+          <span data-lang-panel="de" hidden aria-hidden="true">Wir stimmen uns auf Deutsch oder Ungarisch mit Eigentümern, Verwaltern, Gastgebern und Ansprechpartnern vor Ort ab.</span>
         </p>
       </article>
       <article data-reveal>
         <span>Fotos</span>
         <p>
-          <span data-lang-panel="hu">Kérés szerint fotók segítik a hiba, a feladat és az elkészült állapot távoli követését.</span>
-          <span data-lang-panel="de" hidden aria-hidden="true">Mithilfe von Fotoaktualisierungen können Sie das Problem, die Aufgabe und den fertigen Zustand aus der Ferne verfolgen.</span>
+          <span data-lang-panel="hu">Ha kéri, képekkel mutatjuk meg a hibát, a teendőt és a kész állapotot, így messziről is követheti.</span>
+          <span data-lang-panel="de" hidden aria-hidden="true">Auf Wunsch zeigen Fotos den Mangel, die Arbeit und das Ergebnis – so behalten Sie auch aus der Ferne den Überblick.</span>
         </p>
       </article>
       <article data-reveal>
         <span>Sopron</span>
         <p>
-          <span data-lang-panel="hu">Az óvárosi lakások, a Lővér-nyaralók, irodák és rövid távú kiadások hétköznapi javítási igényeire szabva.</span>
-          <span data-lang-panel="de" hidden aria-hidden="true">Abgestimmt auf den alltäglichen Reparaturbedarf in Altstadtwohnungen, Ferienhäusern in den Lővér-Bergen, Büros und Kurzzeitvermietungen in ganz Sopron.</span>
+          <span data-lang-panel="hu">Belvárosi lakások, lővéri nyaralók, irodák és rövid távon kiadott szállások mindennapi javítanivalóira.</span>
+          <span data-lang-panel="de" hidden aria-hidden="true">Für den alltäglichen Reparaturbedarf in Altstadtwohnungen, Ferienhäusern im Lővér-Viertel, Büros und Kurzzeitvermietungen.</span>
         </p>
       </article>
     </section>
@@ -276,8 +285,8 @@
     <div class="illustration-note wrap" data-reveal>
       <span aria-hidden="true">i</span>
       <p>
-        <span data-lang-panel="hu">Az oldalon szereplő képek illusztrációk, amelyek tipikus munkafolyamatokat és várható eredményeket mutatnak.</span>
-        <span data-lang-panel="de" hidden aria-hidden="true">Die Bilder auf dieser Website sind illustrative Beispiele für typische Arbeitsabläufe und erwartbare Ergebnisse.</span>
+        <span data-lang-panel="hu">A honlap fotói szemléltető jellegűek: jellemző munkafolyamatokat és elérhető eredményeket illusztrálnak.</span>
+        <span data-lang-panel="de" hidden aria-hidden="true">Die Fotos auf dieser Website dienen der Veranschaulichung: Sie zeigen typische Arbeitsschritte und Ergebnisse, die man erwarten kann.</span>
       </p>
     </div>
 
@@ -286,44 +295,44 @@
         <div class="section-head" data-reveal>
           <span class="section-index">01</span>
           <h2>
-            <span data-lang-panel="hu">Milyen javítási és szerelési munkákban segítünk?</span>
-            <span data-lang-panel="de" hidden aria-hidden="true">Bei welchen kleineren Reparaturen können wir helfen?</span>
+            <span data-lang-panel="hu">Miben tudunk segíteni javításban és szerelésben?</span>
+            <span data-lang-panel="de" hidden aria-hidden="true">Welche Reparaturen und Montagen übernehmen wir?</span>
           </h2>
           <p>
-            <span data-lang-panel="hu">A kisebb javítások akkor működnek jól, ha a feladatok pontosan láthatók, a hozzáférés rendezett, és a munkát nem kell több körben újraszervezni. A legtöbb teendő néhány fotóval és rövid leírással előkészíthető.</span>
-            <span data-lang-panel="de" hidden aria-hidden="true">Kleinere Reparaturen funktionieren am besten, wenn die Aufgaben sichtbar sind, der Zugang frei ist und der Besuch nicht mehrmals umorganisiert werden muss. Die meisten Artikel können mit ein paar Fotos und einer kurzen Beschreibung vorbereitet werden.</span>
+            <span data-lang-panel="hu">Az apró javítás akkor megy simán, ha pontosan látszik, mi a teendő, a bejutás meg van oldva, és nem kell többször átszervezni a kiszállást. A feladatok többsége pár fotóból és néhány mondatból előkészíthető.</span>
+            <span data-lang-panel="de" hidden aria-hidden="true">Kleine Reparaturen gelingen am besten, wenn klar ist, was zu tun ist, der Zugang geregelt ist und der Termin nicht mehrmals verschoben werden muss. Das meiste lässt sich mit ein paar Fotos und wenigen Sätzen vorbereiten.</span>
           </p>
         </div>
         <div class="grid three service-detail-grid">
           <article class="card maintenance-card" data-reveal>
             <span class="card-icon" aria-hidden="true">01</span>
-            <h3><span data-lang-panel="hu">Kisebb lakásjavítások</span><span data-lang-panel="de" hidden aria-hidden="true">Kleine Wohnungsreparaturen</span></h3>
-            <p><span data-lang-panel="hu">Kilazult elemek, apró sérülések, falnyomok, szegélyek, rögzítések és átadás előtt zavaró, de jól kezelhető hibák rendezése.</span><span data-lang-panel="de" hidden aria-hidden="true">Lose Gegenstände, kleine Mängel, Wandspuren, Verzierungen, Beschläge und sichtbare, aber beherrschbare Probleme vor der Übergabe oder Ankunft des Gastes.</span></p>
+            <h3><span data-lang-panel="hu">Apró javítások a lakásban</span><span data-lang-panel="de" hidden aria-hidden="true">Kleine Reparaturen in der Wohnung</span></h3>
+            <p><span data-lang-panel="hu">Meglazult alkatrészek, kis sérülések, falnyomok, szegélyek, rögzítések – mindaz, ami átadás előtt zavaró, de könnyen rendbe hozható.</span><span data-lang-panel="de" hidden aria-hidden="true">Gelockerte Teile, kleine Schäden, Spuren an der Wand, Leisten und Befestigungen – alles, was vor einer Übergabe oder Gästeankunft stört, aber gut zu beheben ist.</span></p>
           </article>
           <article class="card maintenance-card" data-reveal>
             <span class="card-icon" aria-hidden="true">02</span>
-            <h3><span data-lang-panel="hu">Bútorösszeszerelés és beállítás</span><span data-lang-panel="de" hidden aria-hidden="true">Möbelmontage und Anpassung</span></h3>
-            <p><span data-lang-panel="hu">Lapraszerelt bútorok, kisebb szekrények, ágyak, asztalok és praktikus lakberendezési elemek összeszerelése vagy igazítása.</span><span data-lang-panel="de" hidden aria-hidden="true">Montage oder Anpassung von zerlegbaren Möbeln, kleineren Schränken, Betten, Tischen und praktischen Innenelementen.</span></p>
+            <h3><span data-lang-panel="hu">Bútorok összeszerelése, igazítása</span><span data-lang-panel="de" hidden aria-hidden="true">Möbel aufbauen und nachjustieren</span></h3>
+            <p><span data-lang-panel="hu">Lapraszerelt bútorok, kisebb szekrények, ágyak, asztalok és egyéb praktikus berendezési tárgyak összerakása vagy beállítása.</span><span data-lang-panel="de" hidden aria-hidden="true">Aufbau oder Justierung von Möbeln aus dem Karton, kleineren Schränken, Betten, Tischen und anderen praktischen Einrichtungsgegenständen.</span></p>
           </article>
           <article class="card maintenance-card" data-reveal>
             <span class="card-icon" aria-hidden="true">03</span>
-            <h3><span data-lang-panel="hu">Polcok, karnisok és rögzítések</span><span data-lang-panel="de" hidden aria-hidden="true">Regale, Gardinenstangen und Befestigungen</span></h3>
-            <p><span data-lang-panel="hu">Polcok, képek, karnisok, kisebb konzolok és tartók felszerelése, a fal típusa és a használat alapján egyeztetve.</span><span data-lang-panel="de" hidden aria-hidden="true">Installation von Regalen, Bildern, Vorhangschienen, Halterungen und kleinen Stützen, besprochen hinsichtlich Wandtyp und Verwendungszweck.</span></p>
+            <h3><span data-lang-panel="hu">Polc, karnis, rögzítés</span><span data-lang-panel="de" hidden aria-hidden="true">Regale, Gardinenstangen, Befestigungen</span></h3>
+            <p><span data-lang-panel="hu">Polcok, képek, karnisok, kisebb konzolok és tartók felrakása – a falhoz és a várható terheléshez igazítva.</span><span data-lang-panel="de" hidden aria-hidden="true">Regale, Bilder, Vorhangschienen, kleine Konsolen und Halter – montiert passend zur Wand und zum geplanten Gebrauch.</span></p>
           </article>
           <article class="card maintenance-card" data-reveal>
             <span class="card-icon" aria-hidden="true">04</span>
-            <h3><span data-lang-panel="hu">Ajtók, kilincsek és kisebb vasalatok</span><span data-lang-panel="de" hidden aria-hidden="true">Türen, Griffe und Kleinteile</span></h3>
-            <p><span data-lang-panel="hu">Kilincs, zárkörnyéki apró hiba, ajtóigazítás, pánt, csavar vagy kisebb vasalat kezelése, ha a feladat nem igényel szakági cserét.</span><span data-lang-panel="de" hidden aria-hidden="true">Griffe, kleinere Probleme im Schlossbereich, Türverstellung, Scharniere, Schrauben oder kleine Reparaturen an Hardware, wenn die Aufgabe keinen Austausch durch einen Fachmann erfordert.</span></p>
+            <h3><span data-lang-panel="hu">Ajtó, kilincs, kisebb vasalatok</span><span data-lang-panel="de" hidden aria-hidden="true">Türen, Griffe und Beschläge</span></h3>
+            <p><span data-lang-panel="hu">Kilincs, zár körüli apró hiba, ajtóbeállítás, zsanér, csavar vagy kisebb vasalat – amíg nem kell hozzá szakember általi csere.</span><span data-lang-panel="de" hidden aria-hidden="true">Griffe, Kleinigkeiten rund ums Schloss, Türen einstellen, Scharniere, Schrauben oder kleine Beschläge – solange kein Austausch durch einen Fachbetrieb nötig ist.</span></p>
           </article>
           <article class="card maintenance-card" data-reveal>
             <span class="card-icon" aria-hidden="true">05</span>
-            <h3><span data-lang-panel="hu">Faljavítás és javítófestés</span><span data-lang-panel="de" hidden aria-hidden="true">Wandreparaturen und Ausbesserungen</span></h3>
-            <p><span data-lang-panel="hu">Tiplik, furatok, kisebb leverődések, vendég vagy bérlő utáni nyomok és javítófestés előkészítése bérbeadás, fotózás vagy beköltözés előtt.</span><span data-lang-panel="de" hidden aria-hidden="true">Dübel, kleine Löcher, Absplitterungen, Spuren von Gästen oder Mietern und Ausbesserungsvorbereitungen vor der Vermietung, Fotos oder dem Einzug.</span></p>
+            <h3><span data-lang-panel="hu">Falfoltozás, javítófestés</span><span data-lang-panel="de" hidden aria-hidden="true">Wandausbesserung und Nachstreichen</span></h3>
+            <p><span data-lang-panel="hu">Tipli- és fúrásnyomok, kisebb lepattanások, vendég vagy bérlő után maradt nyomok, javítófestés előkészítése kiadás, fotózás vagy beköltözés előtt.</span><span data-lang-panel="de" hidden aria-hidden="true">Dübel- und Bohrlöcher, kleine Abplatzer, Spuren von Gästen oder Mietern und das Vorbereiten von Ausbesserungen vor Vermietung, Fotoshooting oder Einzug.</span></p>
           </article>
           <article class="card maintenance-card" data-reveal>
             <span class="card-icon" aria-hidden="true">06</span>
-            <h3><span data-lang-panel="hu">Airbnb és távoli tulajdonosi támogatás</span><span data-lang-panel="de" hidden aria-hidden="true">Unterstützung für Airbnb und Eigentümer im Ausland</span></h3>
-            <p><span data-lang-panel="hu">Gyorsan listázható, fotókkal követhető javítások vendégváltás, bérlőváltás, irodai látogatás vagy tulajdonosi távollét esetén.</span><span data-lang-panel="de" hidden aria-hidden="true">Übersichtlich aufgelistete, fotodokumentierte Reparaturen bei Gästewechsel, Mieterauszug, Bürobesuchen oder Eigentümern, die nicht in Sopron sind.</span></p>
+            <h3><span data-lang-panel="hu">Airbnb-lakások és távol élő tulajdonosok</span><span data-lang-panel="de" hidden aria-hidden="true">Airbnb-Wohnungen und Eigentümer in der Ferne</span></h3>
+            <p><span data-lang-panel="hu">Gyorsan összeírható, képekkel dokumentált javítások vendég- vagy bérlőváltáskor, irodai látogatás előtt, vagy amikor a tulajdonos nincs a városban.</span><span data-lang-panel="de" hidden aria-hidden="true">Schnell aufgelistete, mit Fotos belegte Reparaturen beim Gäste- oder Mieterwechsel, vor Bürobesuchen oder wenn der Eigentümer nicht in der Stadt ist.</span></p>
           </article>
         </div>
       </div>
@@ -333,38 +342,38 @@
       <div class="maintenance-showcase-copy" data-reveal>
         <span class="section-index">02</span>
         <h2>
-          <span data-lang-panel="hu">Tipikus helyzetek, amikor egy megbízható ezermester sok időt spórol.</span>
-          <span data-lang-panel="de" hidden aria-hidden="true">Typische Situationen, in denen ein zuverlässiger Handwerker Zeit spart.</span>
+          <span data-lang-panel="hu">Helyzetek, amikor egy megbízható ezermester rengeteg időt spórol.</span>
+          <span data-lang-panel="de" hidden aria-hidden="true">Situationen, in denen ein verlässlicher Handwerker viel Zeit spart.</span>
         </h2>
         <p>
-          <span data-lang-panel="hu">Az ezermester szolgáltatás nem nagy felújításról szól, hanem azokról a praktikus hibákról, amelyek miatt egy lakás kevésbé rendezett, egy Airbnb kevésbé vendégkész, vagy egy iroda kevésbé professzionális.</span>
-          <span data-lang-panel="de" hidden aria-hidden="true">Dieser Reparaturservice ist keine große Renovierung. Es geht um praktische Punkte, durch die eine Wohnung unfertig wirkt, eine Airbnb-Unterkunft weniger gastbereit ist oder ein Büro weniger professionell erscheint.</span>
+          <span data-lang-panel="hu">Itt nem nagy felújításról van szó, hanem azokról a hétköznapi hibákról, amelyek miatt egy lakás befejezetlennek hat, egy Airbnb kevésbé várja kész állapotban a vendéget, egy iroda pedig kevésbé tűnik profinak.</span>
+          <span data-lang-panel="de" hidden aria-hidden="true">Hier geht es nicht um große Umbauten, sondern um die alltäglichen Kleinigkeiten, durch die eine Wohnung unfertig wirkt, ein Airbnb nicht ganz gästebereit ist oder ein Büro weniger professionell aussieht.</span>
         </p>
         <ul class="maintenance-list story-list">
-          <li><strong><span data-lang-panel="hu">Külföldi tulajdonosok</span><span data-lang-panel="de" hidden aria-hidden="true">Ausländische Eigentümer</span></strong><span data-lang-panel="hu">Távoli egyeztetés, fotók, hozzáférés és rövid feladatlista, hogy a Bécs környékén vagy másutt külföldön élő tulajdonosnak ne kelljen Sopronba utaznia egy apró javítás miatt.</span><span data-lang-panel="de" hidden aria-hidden="true">Koordination aus der Ferne, Fotos, Zugang und eine kurze Aufgabenliste, damit ein Eigentümer aus der Nähe von Wien oder anderswo im Ausland für eine kleine Reparatur nicht extra nach Sopron reisen muss.</span></li>
-          <li><strong><span data-lang-panel="hu">Airbnb-házigazdák</span><span data-lang-panel="de" hidden aria-hidden="true">Airbnb-Gastgeber</span></strong><span data-lang-panel="hu">Vendégváltás után előkerülő rögzítések, falnyomok, kilincsek, kisebb hibák és bemutatás előtti frissítések.</span><span data-lang-panel="de" hidden aria-hidden="true">Lose Beschläge, Wandspuren, Griffe, kleine Mängel und Nachbesserungen an der Präsentation, die nach Aufenthalten von Gästen entdeckt wurden.</span></li>
-          <li><strong><span data-lang-panel="hu">Irodák és ingatlankezelők</span><span data-lang-panel="de" hidden aria-hidden="true">Büros und Immobilienverwalter</span></strong><span data-lang-panel="hu">Rendezett, követhető segítség kisebb javításokhoz, amikor a helyszíni működés és az időzítés is fontos.</span><span data-lang-panel="de" hidden aria-hidden="true">Organisierte, nachverfolgbare Unterstützung für kleinere Reparaturen, bei denen es sowohl auf den Einsatz vor Ort als auch auf das Timing ankommt.</span></li>
-          <li><strong><span data-lang-panel="hu">Soproni lakók és tulajdonosok</span><span data-lang-panel="de" hidden aria-hidden="true">Einwohner und Eigentümer von Sopron</span></strong><span data-lang-panel="hu">Beköltözés, eladás, bérbeadás vagy szezonális rendbetétel előtt gyakran a kis javítások adják a legnagyobb látható különbséget.</span><span data-lang-panel="de" hidden aria-hidden="true">Vor dem Einzug, dem Verkauf, der Vermietung oder dem saisonalen Aufräumen machen kleine Reparaturen oft den größten sichtbaren Unterschied.</span></li>
+          <li><strong><span data-lang-panel="hu">Külföldön élő tulajdonosok</span><span data-lang-panel="de" hidden aria-hidden="true">Eigentümer im Ausland</span></strong><span data-lang-panel="hu">Egyeztetés távolról, képek, bejutás és egy rövid lista – így a Bécs környékén vagy máshol élő tulajdonosnak nem kell egy apró javítás miatt Sopronba autóznia.</span><span data-lang-panel="de" hidden aria-hidden="true">Absprache aus der Ferne, Fotos, Zugang und eine kurze Liste – damit Eigentümer aus dem Raum Wien oder von anderswo nicht wegen einer Kleinigkeit nach Sopron fahren müssen.</span></li>
+          <li><strong><span data-lang-panel="hu">Airbnb-vendéglátók</span><span data-lang-panel="de" hidden aria-hidden="true">Airbnb-Gastgeber</span></strong><span data-lang-panel="hu">Vendégek után feltűnő laza rögzítések, falnyomok, kilincsek, kisebb hibák és felfrissítés a következő bemutatás előtt.</span><span data-lang-panel="de" hidden aria-hidden="true">Lockere Beschläge, Wandspuren, Griffe, kleine Mängel und kleine Korrekturen am Gesamtbild, die nach einem Aufenthalt auffallen.</span></li>
+          <li><strong><span data-lang-panel="hu">Irodák és ingatlankezelők</span><span data-lang-panel="de" hidden aria-hidden="true">Büros und Hausverwaltungen</span></strong><span data-lang-panel="hu">Tervezett, nyomon követhető segítség apró javításokhoz, amikor a napi működés és az időpont is számít.</span><span data-lang-panel="de" hidden aria-hidden="true">Geplante, nachvollziehbare Hilfe bei Kleinreparaturen, wenn der laufende Betrieb und der Zeitpunkt zählen.</span></li>
+          <li><strong><span data-lang-panel="hu">Soproni lakók és tulajdonosok</span><span data-lang-panel="de" hidden aria-hidden="true">Soproner Bewohner und Eigentümer</span></strong><span data-lang-panel="hu">Beköltözés, eladás, kiadás vagy szezonális rendrakás előtt sokszor éppen az apró javításoktól látszik a legtöbb változás.</span><span data-lang-panel="de" hidden aria-hidden="true">Vor Einzug, Verkauf, Vermietung oder dem Saisonputz bringen oft gerade die kleinen Reparaturen den sichtbarsten Unterschied.</span></li>
         </ul>
       </div>
       <div class="maintenance-showcase-visuals" data-reveal aria-label="Illustrative handyman service examples">
         <figure class="showcase-photo showcase-photo-large">
-          <img src="../assets/handyman-services-wall-fixtures.jpg" alt="Illustrative example of fitting a picture frame on an apartment wall" loading="lazy" decoding="async">
-          <figcaption><strong><span data-lang-panel="hu">Rögzítések és felszerelés</span><span data-lang-panel="de" hidden aria-hidden="true">Ausstattung und Installation</span></strong><span data-lang-panel="hu">Képek, polcok, karnisok és kisebb tartók.</span><span data-lang-panel="de" hidden aria-hidden="true">Bilder, Regale, Vorhangschienen und kleine Stützen.</span></figcaption>
+          <img src="../assets/handyman-services-wall-fixtures.jpg" alt="Képkeret elhelyezése a falon" loading="lazy" decoding="async" srcset="../assets/handyman-services-wall-fixtures-480w.webp 480w, ../assets/handyman-services-wall-fixtures-800w.webp 800w, ../assets/handyman-services-wall-fixtures-1200w.webp 1200w, ../assets/handyman-services-wall-fixtures-1600w.webp 1600w" sizes="(max-width: 700px) 95vw, (max-width: 1200px) 95vw, 642px">
+          <figcaption><strong><span data-lang-panel="hu">Rögzítés, felszerelés</span><span data-lang-panel="de" hidden aria-hidden="true">Befestigen und Montieren</span></strong><span data-lang-panel="hu">Képek, polcok, karnisok, kisebb konzolok.</span><span data-lang-panel="de" hidden aria-hidden="true">Bilder, Regale, Vorhangschienen, kleine Halter.</span></figcaption>
         </figure>
         <div class="showcase-photo-row">
           <figure class="showcase-photo showcase-photo-small">
-            <img src="../assets/handyman-services-furniture-assembly.jpg" alt="Illustrative furniture assembly tools and instructions" loading="lazy" decoding="async">
-            <figcaption><strong><span data-lang-panel="hu">Bútorösszeszerelés</span><span data-lang-panel="de" hidden aria-hidden="true">Möbelmontage</span></strong><span data-lang-panel="hu">Lapraszerelt bútorok és beállítások.</span><span data-lang-panel="de" hidden aria-hidden="true">Fertig verpackte Möbel und Anpassungen.</span></figcaption>
+            <img src="../assets/handyman-services-furniture-assembly.jpg" alt="Fa bútor összeszerelése imbuszkulccsal" loading="lazy" decoding="async" srcset="../assets/handyman-services-furniture-assembly-480w.webp 480w, ../assets/handyman-services-furniture-assembly-800w.webp 800w, ../assets/handyman-services-furniture-assembly-1200w.webp 1200w, ../assets/handyman-services-furniture-assembly-1600w.webp 1600w" sizes="(max-width: 700px) 95vw, (max-width: 1200px) 50vw, 311px">
+            <figcaption><strong><span data-lang-panel="hu">Bútorok összerakása</span><span data-lang-panel="de" hidden aria-hidden="true">Möbelaufbau</span></strong><span data-lang-panel="hu">Lapraszerelt bútor, beállítás.</span><span data-lang-panel="de" hidden aria-hidden="true">Möbel aus dem Karton und Feineinstellung.</span></figcaption>
           </figure>
           <figure class="showcase-photo showcase-photo-small">
-            <img src="../assets/handyman-services-drywall-drill.jpg" alt="Illustrative drywall drilling for a small apartment maintenance task" loading="lazy" decoding="async">
-            <figcaption><strong><span data-lang-panel="hu">Fal és vasalat</span><span data-lang-panel="de" hidden aria-hidden="true">Wand und Hardware</span></strong><span data-lang-panel="hu">Furatok, rögzítések és kisebb javítások.</span><span data-lang-panel="de" hidden aria-hidden="true">Bohren, Beschläge und kleine Reparaturen.</span></figcaption>
+            <img src="../assets/handyman-services-drywall-drill.jpg" alt="Fúrás fehér falba munkakesztyűben" loading="lazy" decoding="async" srcset="../assets/handyman-services-drywall-drill-480w.webp 480w, ../assets/handyman-services-drywall-drill-800w.webp 800w, ../assets/handyman-services-drywall-drill-1200w.webp 1200w, ../assets/handyman-services-drywall-drill-1600w.webp 1600w" sizes="(max-width: 700px) 95vw, (max-width: 1200px) 50vw, 311px">
+            <figcaption><strong><span data-lang-panel="hu">Falak és vasalatok</span><span data-lang-panel="de" hidden aria-hidden="true">Wände und Beschläge</span></strong><span data-lang-panel="hu">Fúrás, rögzítés, apró javítás.</span><span data-lang-panel="de" hidden aria-hidden="true">Bohren, Befestigen, kleine Reparaturen.</span></figcaption>
           </figure>
         </div>
         <div class="showcase-note">
-          <span data-lang-panel="hu">A képek illusztratív példák: tipikus kisebb javítási és szerelési helyzeteket mutatnak, nem konkrét elkészült munkákat vagy ügyfélreferenciákat.</span>
-          <span data-lang-panel="de" hidden aria-hidden="true">Dies sind anschauliche Beispiele typischer Handwerkersituationen; sie werden nicht als abgeschlossene Kundenprojekte oder Referenzen dargestellt.</span>
+          <span data-lang-panel="hu">A fotók szemléltetésre szolgálnak: jellemző javítási és szerelési helyzeteket mutatnak, nem saját elvégzett munkákat vagy ügyfélreferenciákat.</span>
+          <span data-lang-panel="de" hidden aria-hidden="true">Die Fotos dienen der Veranschaulichung typischer Reparatur- und Montagesituationen – es sind keine abgeschlossenen Kundenaufträge oder Referenzen.</span>
         </div>
       </div>
     </section>
@@ -374,44 +383,44 @@
         <div class="section-head" data-reveal>
           <span class="section-index">03</span>
           <h2>
-            <span data-lang-panel="hu">Mit tartalmazhat az ezermester szolgáltatás soproni lakásoknál?</span>
-            <span data-lang-panel="de" hidden aria-hidden="true">Was Handwerkerleistungen in Sopron-Wohnungen umfassen</span>
+            <span data-lang-panel="hu">Mire számíthat egy soproni lakásban az ezermestertől?</span>
+            <span data-lang-panel="de" hidden aria-hidden="true">Was ein Handwerkereinsatz in einer Soproner Wohnung umfassen kann</span>
           </h2>
           <p>
-            <span data-lang-panel="hu">Egy jó ezermester látogatás nem csak a szerszámokról szól. A feladatlista, a fal típusa, a hozzáférés, a szükséges alkatrészek és a lakás használata együtt döntik el, milyen megoldás lesz tartós és praktikus.</span>
-            <span data-lang-panel="de" hidden aria-hidden="true">Bei einem guten Handwerkereinsatz geht es nicht nur um Werkzeug. Aufgabenliste, Wandbeschaffenheit, Zugang, benötigte Beschläge und die Nutzung der Wohnung bestimmen gemeinsam, welche Lösung praktisch und dauerhaft ist.</span>
+            <span data-lang-panel="hu">Egy jó kiszálláshoz nem csak szerszám kell. Hogy melyik megoldás lesz tartós és praktikus, azt a teendők listája, a fal anyaga, a bejutás, a szükséges alkatrészek és a lakás használata együtt dönti el.</span>
+            <span data-lang-panel="de" hidden aria-hidden="true">Für einen guten Einsatz braucht es mehr als Werkzeug. Welche Lösung hält und im Alltag funktioniert, hängt von der Aufgabenliste, dem Wandmaterial, dem Zugang, den benötigten Teilen und der Nutzung der Wohnung ab.</span>
           </p>
         </div>
         <div class="grid three service-detail-grid">
           <article class="card maintenance-card" data-reveal>
             <span class="card-icon" aria-hidden="true">07</span>
-            <h3><span data-lang-panel="hu">Bútorok és praktikus kiegészítők</span><span data-lang-panel="de" hidden aria-hidden="true">Möbel und praktische Beschläge</span></h3>
-            <p><span data-lang-panel="hu">Bútorösszeszerelés, meglazult elemek igazítása, kisebb polcok, kampók, képek és használati tárgyak felszerelése, ha a rögzítési pont és a terhelés reálisan kezelhető.</span><span data-lang-panel="de" hidden aria-hidden="true">Möbelmontage, das Nachjustieren loser Teile, kleine Regale, Haken, Bilder und praktische Beschläge, sofern Befestigungspunkt und zu erwartende Belastung realistisch eingeschätzt werden können.</span></p>
+            <h3><span data-lang-panel="hu">Bútorok és hasznos kiegészítők</span><span data-lang-panel="de" hidden aria-hidden="true">Möbel und nützliches Zubehör</span></h3>
+            <p><span data-lang-panel="hu">Összerakjuk a bútort, megszorítjuk, ami lötyög, és felkerülnek a polcok, akasztók, képek, hétköznapi tárgyak is – feltéve, hogy van hová és mekkora súllyal rögzíteni őket.</span><span data-lang-panel="de" hidden aria-hidden="true">Möbelaufbau, das Nachziehen wackeliger Teile, kleine Regale, Haken, Bilder und Alltagsgegenstände – sofern Befestigungspunkt und Belastung realistisch zu lösen sind.</span></p>
           </article>
           <article class="card maintenance-card" data-reveal>
             <span class="card-icon" aria-hidden="true">08</span>
-            <h3><span data-lang-panel="hu">Falra szerelés és TV-konzol egyeztetés</span><span data-lang-panel="de" hidden aria-hidden="true">Wandmontage und Planung von TV-Halterungen</span></h3>
-            <p><span data-lang-panel="hu">Polc, karnis, kisebb konzol vagy TV-konzol rögzítése előtt érdemes ellenőrizni a fal anyagát, a termék súlyát és a kívánt pozíciót. Ez különösen fontos Sopron óvárosának régebbi lakásainál.</span><span data-lang-panel="de" hidden aria-hidden="true">Vor der Montage eines Regals, einer Gardinenstange, einer kleinen Halterung oder einer TV-Halterung sollten Wandmaterial, Gewicht des Produkts und gewünschte Position geprüft werden. Das ist besonders in den älteren Gebäuden von Soprons Altstadt wichtig.</span></p>
+            <h3><span data-lang-panel="hu">Falra szerelés, TV-tartó</span><span data-lang-panel="de" hidden aria-hidden="true">Wandmontage und TV-Halterungen</span></h3>
+            <p><span data-lang-panel="hu">Polc, karnis, kisebb konzol vagy TV-tartó felszerelése előtt meg kell nézni, milyen a fal, mennyit nyom a tárgy, és hová kerülne. A soproni belváros régi lakásaiban ez különösen lényeges.</span><span data-lang-panel="de" hidden aria-hidden="true">Bevor ein Regal, eine Gardinenstange, eine kleine Konsole oder eine TV-Halterung an die Wand kommt, prüfen wir Wandmaterial, Gewicht und gewünschte Position. In den alten Häusern der Soproner Altstadt ist das besonders wichtig.</span></p>
           </article>
           <article class="card maintenance-card" data-reveal>
             <span class="card-icon" aria-hidden="true">09</span>
-            <h3><span data-lang-panel="hu">Karnisok, sínek és kisebb installációk</span><span data-lang-panel="de" hidden aria-hidden="true">Gardinenstangen, Schienen und kleinere Installationen</span></h3>
-            <p><span data-lang-panel="hu">Karnisok, sínek, kisebb fürdőszobai vagy konyhai kiegészítők és lakásdekorációs elemek felszerelése a felülethez és a napi használathoz igazítva.</span><span data-lang-panel="de" hidden aria-hidden="true">Gardinenstangen, Schienen, kleinere Bad- oder Küchenaccessoires sowie Elemente für das Erscheinungsbild der Wohnung können passend zur Oberfläche und zur täglichen Nutzung montiert werden.</span></p>
+            <h3><span data-lang-panel="hu">Karnis, sín, kisebb szerelvények</span><span data-lang-panel="de" hidden aria-hidden="true">Gardinenstangen, Schienen und kleine Installationen</span></h3>
+            <p><span data-lang-panel="hu">Karnisok, sínek, fürdőszobai és konyhai kiegészítők, dekorációs elemek felszerelése a felülethez és a mindennapi használathoz igazítva.</span><span data-lang-panel="de" hidden aria-hidden="true">Gardinenstangen, Schienen, Bad- und Küchenzubehör sowie dekorative Elemente – montiert passend zur Oberfläche und zum täglichen Gebrauch.</span></p>
           </article>
           <article class="card maintenance-card" data-reveal>
             <span class="card-icon" aria-hidden="true">10</span>
-            <h3><span data-lang-panel="hu">Ajtók, kilincsek és apró vasalatok</span><span data-lang-panel="de" hidden aria-hidden="true">Türen, Griffe und kleine Beschläge</span></h3>
-            <p><span data-lang-panel="hu">Kilincs, pánt, csavar, ütköző vagy zárkörnyéki kisebb igazítás akkor kezelhető ezermester munkaként, ha nem igényel zárcserét, biztonsági beavatkozást vagy szakági engedélyt.</span><span data-lang-panel="de" hidden aria-hidden="true">Griffe, Scharniere, Schrauben, Türstopper oder kleinere Anpassungen im Schlossbereich können zu Handwerksarbeiten gehören, sofern kein Schlossaustausch, keine Sicherheitsarbeiten oder regulierte Facheingriffe erforderlich sind.</span></p>
+            <h3><span data-lang-panel="hu">Ajtó, kilincs, apró vasalat</span><span data-lang-panel="de" hidden aria-hidden="true">Türen, Griffe und kleine Beschläge</span></h3>
+            <p><span data-lang-panel="hu">Kilincs, zsanér, csavar, ajtóütköző vagy kisebb igazítás a zár környékén – ezermesteri munkának számít, ha nem kell zárat cserélni, biztonsági beavatkozás vagy szakági engedély sem szükséges.</span><span data-lang-panel="de" hidden aria-hidden="true">Griffe, Scharniere, Schrauben, Türstopper oder kleine Anpassungen am Schloss sind Handwerkerarbeit, solange weder ein Schlosstausch noch Sicherheitsarbeiten oder genehmigungspflichtige Eingriffe nötig sind.</span></p>
           </article>
           <article class="card maintenance-card" data-reveal>
             <span class="card-icon" aria-hidden="true">11</span>
-            <h3><span data-lang-panel="hu">Kisebb falhibák és előkészítés</span><span data-lang-panel="de" hidden aria-hidden="true">Kleinere Wandschäden und Vorbereitung</span></h3>
-            <p><span data-lang-panel="hu">Furatok, tiplik, kisebb lepattanások és bérlő vagy vendég után látható nyomok javítása gyakran az első lépés egy rendezettebb lakás felé. Nagyobb felületnél a <a href="szobafestes-faljavitas-sopron.html">festés és faljavítás szolgáltatás</a> lehet a jobb irány.</span><span data-lang-panel="de" hidden aria-hidden="true">Kleine Löcher, Dübellöcher, Absplitterungen und sichtbare Spuren nach Mietern oder Gästen sind oft der erste Schritt zu einer gepflegteren Wohnung. Bei größeren Flächen ist meist der <a href="szobafestes-faljavitas-sopron.html">Maler- und Wandreparaturservice</a> die passendere Wahl.</span></p>
+            <h3><span data-lang-panel="hu">Kisebb falhibák, előkészítés</span><span data-lang-panel="de" hidden aria-hidden="true">Kleine Wandschäden und Vorbereitung</span></h3>
+            <p><span data-lang-panel="hu">A fúrás- és tiplinyomok, kisebb lepattanások, bérlők vagy vendégek után maradt foltok eltüntetése gyakran az első lépés a rendezettebb lakás felé. Ha nagyobb felületről van szó, a <a href="szobafestes-faljavitas-sopron.html">festés és faljavítás</a> a jobb választás.</span><span data-lang-panel="de" hidden aria-hidden="true">Bohrlöcher, Dübelreste, kleine Abplatzer und Spuren von Mietern oder Gästen zu beseitigen, ist oft der erste Schritt zu einer gepflegteren Wohnung. Bei größeren Flächen ist unser <a href="../painting-wall-repairs-sopron.html">Angebot für Malerarbeiten und Wandreparaturen</a> die bessere Wahl.</span></p>
           </article>
           <article class="card maintenance-card" data-reveal>
             <span class="card-icon" aria-hidden="true">12</span>
-            <h3><span data-lang-panel="hu">Bérlő- és vendégérkezés előtti javítások</span><span data-lang-panel="de" hidden aria-hidden="true">Reparaturen vor Mieter- oder Gästeankunft</span></h3>
-            <p><span data-lang-panel="hu">Bérlőváltás, Airbnb-vendég érkezése vagy tulajdonosi látogatás előtt a kis hibák gyorsan rontják az első benyomást. Ilyenkor az <a href="airbnb-karbantartas-sopron.html">Airbnb-karbantartás Sopronban</a> és a javítási feladatlista együtt működik jól.</span><span data-lang-panel="de" hidden aria-hidden="true">Vor einem Mieterwechsel, der Ankunft von Airbnb-Gästen oder einem Eigentümerbesuch können kleine Mängel den ersten Eindruck schnell trüben. In solchen Fällen ergänzen sich <a href="airbnb-karbantartas-sopron.html">Airbnb-Instandhaltung in Sopron</a> und eine klare Reparaturliste sehr gut.</span></p>
+            <h3><span data-lang-panel="hu">Javítás bérlő vagy vendég érkezése előtt</span><span data-lang-panel="de" hidden aria-hidden="true">Reparaturen vor Mieter- oder Gästeankunft</span></h3>
+            <p><span data-lang-panel="hu">Bérlőváltás, Airbnb-vendég érkezése vagy tulajdonosi látogatás előtt a kis hibák sokat rontanak az összképen. Ilyenkor jól kiegészíti egymást az <a href="airbnb-karbantartas-sopron.html">Airbnb-lakások soproni karbantartása</a> és egy világos javítási lista.</span><span data-lang-panel="de" hidden aria-hidden="true">Vor einem Mieterwechsel, der Ankunft von Airbnb-Gästen oder einem Besuch des Eigentümers trüben kleine Mängel schnell den Gesamteindruck. Dann passen die <a href="../airbnb-property-maintenance-sopron.html">Betreuung von Airbnb-Wohnungen in Sopron</a> und eine klare Reparaturliste gut zusammen.</span></p>
           </article>
         </div>
       </div>
@@ -421,21 +430,21 @@
       <div class="section-head" data-reveal>
         <span class="section-index">04</span>
         <h2>
-          <span data-lang-panel="hu">Ajánlat, munkatartalom és gyakorlati egyeztetés</span>
-          <span data-lang-panel="de" hidden aria-hidden="true">Angebote, Umfang und praktische Abstimmung</span>
+          <span data-lang-panel="hu">Ajánlat, munkatartalom, egyeztetés</span>
+          <span data-lang-panel="de" hidden aria-hidden="true">Angebot, Umfang und Absprache</span>
         </h2>
         <p>
-          <span data-lang-panel="hu">A kisebb javításoknál a jó előkészítés sok felesleges kört megspórol. Fotók, méretek, termékadatok és belépési információk alapján sokkal pontosabban látható, mi fér bele egy látogatásba.</span>
-          <span data-lang-panel="de" hidden aria-hidden="true">Bei kleineren Reparaturen erspart eine gute Vorbereitung unnötiges Hin und Her. Fotos, Maße, Produktangaben und Informationen zum Zugang machen es deutlich einfacher einzuschätzen, was sich in einem Besuch erledigen lässt.</span>
+          <span data-lang-panel="hu">Apró javításoknál a gondos előkészítés rengeteg fölösleges kört megspórol. Fotókból, méretekből, termékadatokból és a bejutás részleteiből sokkal pontosabban látszik, mennyi fér bele egy kiszállásba.</span>
+          <span data-lang-panel="de" hidden aria-hidden="true">Bei Kleinreparaturen spart gute Vorbereitung viel Hin und Her. Mit Fotos, Maßen, Produktangaben und Infos zum Zugang lässt sich viel genauer abschätzen, was ein einziger Termin schafft.</span>
         </p>
       </div>
       <div class="why-panel" data-reveal>
-        <div><h3><span data-lang-panel="hu">Mi befolyásolja az ajánlatot?</span><span data-lang-panel="de" hidden aria-hidden="true">Was beeinflusst das Angebot?</span></h3><p><span data-lang-panel="hu">A feladatok száma, a fal típusa, a rögzítés bonyolultsága, a szükséges alkatrészek, a lakás megközelíthetősége és az időzítés mind számít. Fix ár ígérete helyett a konkrét helyzet alapján érdemes egyeztetni.</span><span data-lang-panel="de" hidden aria-hidden="true">Anzahl der Aufgaben, Wandbeschaffenheit, Komplexität der Befestigung, benötigte Teile, Zugang zur Wohnung und Timing spielen alle eine Rolle. Statt Festpreise zu versprechen, ist es sinnvoller, die konkrete Situation zu besprechen.</span></p></div>
-        <div><h3><span data-lang-panel="hu">Külföldi tulajdonosok tipikus kérései</span><span data-lang-panel="de" hidden aria-hidden="true">Typische Anfragen ausländischer Eigentümer</span></h3><p><span data-lang-panel="hu">Távol élő tulajdonosok gyakran kérnek fotó alapján felmérhető kisebb javításokat, bérlőváltás előtti rendbetételt vagy koordinált feladatlistát. Összetettebb helyzetben a <a href="ingatlankezeles-kulfoldi-tulajdonosoknak-sopron.html">külföldi tulajdonosoknak szóló ingatlankezelési koordináció</a> adhat szélesebb keretet.</span><span data-lang-panel="de" hidden aria-hidden="true">Im Ausland lebende Eigentümer wünschen häufig kleine Reparaturen, die anhand von Fotos beurteilt werden können, Auffrischungsarbeiten vor dem Mietereinzug oder eine koordinierte Aufgabenliste. Für umfassendere Anliegen bietet die <a href="ingatlankezeles-kulfoldi-tulajdonosoknak-sopron.html">Immobilienverwaltungs-Koordination für ausländische Eigentümer</a> einen breiteren Rahmen.</span></p></div>
-        <div><h3><span data-lang-panel="hu">Sürgős kisebb javítások</span><span data-lang-panel="de" hidden aria-hidden="true">Dringende kleine Reparaturen</span></h3><p><span data-lang-panel="hu">Ha egy hiba vendég, bérlő vagy irodaérkezés előtt derül ki, a gyors egyeztetés sokat segít. A sürgős időpont mindig kapacitás, feladatméret és hozzáférés alapján tisztázható, túlzó ígéret nélkül.</span><span data-lang-panel="de" hidden aria-hidden="true">Tritt ein Problem vor dem Besuch eines Gastes, Mieters oder Büros auf, hilft eine schnelle Abstimmung. Dringende Termine werden stets anhand von Verfügbarkeit, Aufgabengröße und Zugang geklärt, ohne unrealistische Versprechen.</span></p></div>
-        <div><h3><span data-lang-panel="hu">Mi tartozhat bele?</span><span data-lang-panel="de" hidden aria-hidden="true">Was kann enthalten sein?</span></h3><p><span data-lang-panel="hu">Feladatlista pontosítása, kisebb szerelés, rögzítés, bútorigazítás, apró falhiba, kilincs vagy pánt beállítása, valamint fotós visszajelzés kérés szerint. Nagyobb, több szakágat érintő igénynél az <a href="ingatlan-karbantartas-sopron.html">ingatlan-karbantartási szolgáltatás</a> praktikusabb lehet.</span><span data-lang-panel="de" hidden aria-hidden="true">Dazu können Klärung des Leistungsumfangs, kleine Installationen, Montagen, Möbelanpassungen, kleinere Wandschäden, die Justierung von Griffen oder Scharnieren sowie Foto-Updates auf Wunsch gehören. Bei umfassenderem Bedarf über mehrere Gewerke hinweg ist der <a href="ingatlan-karbantartas-sopron.html">Immobilien-Instandhaltungsservice</a> oft die praktischere Wahl.</span></p></div>
-        <div><h3><span data-lang-panel="hu">Mi nem tartozik bele?</span><span data-lang-panel="de" hidden aria-hidden="true">Was ist nicht enthalten?</span></h3><p><span data-lang-panel="hu">Nem kezelünk úgy szakági munkát, mintha egyszerű javítás lenne: elektromos hibák, gáz, nagy vízszerelés, biztonsági zárak, teljes felújítás vagy nagyobb kivitelezés külön szakembert igényelhet. Takarításnál a <a href="takaritas-sopron.html">takarítási szolgáltatás</a>, kültéri munkánál a <a href="kertfenntartas-sopron.html">kertfenntartás</a> illeszkedik jobban.</span><span data-lang-panel="de" hidden aria-hidden="true">Fachspezifische Arbeiten werden nicht als einfache Reparatur behandelt: Elektrofehler, Gasarbeiten, größere Sanitärarbeiten, Sicherheitsschlösser, Komplettrenovierungen oder größere Bauleistungen erfordern in der Regel einen entsprechenden Fachbetrieb. Für die Reinigung ist der <a href="takaritas-sopron.html">Reinigungsservice</a> die passendere Wahl, für Außenarbeiten der <a href="kertfenntartas-sopron.html">Gartenpflegeservice</a>.</span></p></div>
-        <div><h3><span data-lang-panel="hu">Fotós visszajelzés és átadás</span><span data-lang-panel="de" hidden aria-hidden="true">Fotodokumentation und Übergabe</span></h3><p><span data-lang-panel="hu">Távoli tulajdonosoknál, Airbnb-lakásoknál és bérlőváltáskor a fotós visszajelzés segít ellenőrizni, mi történt a helyszínen. A lényeg a követhető folyamat, nem a túlmagyarázott adminisztráció.</span><span data-lang-panel="de" hidden aria-hidden="true">Für Eigentümer im Ausland, Airbnb-Wohnungen und Mieterwechsel hilft die Fotodokumentation, nachzuvollziehen, was vor Ort passiert ist. Ziel ist ein nachvollziehbarer Ablauf, kein unnötiger Verwaltungsaufwand.</span></p></div>
+        <div><h3><span data-lang-panel="hu">Mitől függ az ajánlat?</span><span data-lang-panel="de" hidden aria-hidden="true">Wovon hängt das Angebot ab?</span></h3><p><span data-lang-panel="hu">Számít, hány tételről van szó, milyen a fal, mennyire bonyolult a rögzítés, milyen alkatrész kell, hogyan lehet megközelíteni a lakást, és mikorra kell elkészülni. Fix ár helyett a konkrét helyzetet érdemes átbeszélni.</span><span data-lang-panel="de" hidden aria-hidden="true">Es zählt, wie viele Punkte es sind, wie die Wand beschaffen ist, wie aufwendig die Befestigung ist, welche Teile gebraucht werden, wie man zur Wohnung kommt und bis wann es fertig sein soll. Statt pauschaler Festpreise sprechen wir lieber über die konkrete Situation.</span></p></div>
+        <div><h3><span data-lang-panel="hu">Mit kérnek leggyakrabban a külföldi tulajdonosok?</span><span data-lang-panel="de" hidden aria-hidden="true">Was Eigentümer im Ausland häufig anfragen</span></h3><p><span data-lang-panel="hu">A távol élő tulajdonosok sokszor fotók alapján felmérhető apró javításokat, bérlőváltás előtti rendbetételt vagy összehangolt teendőlistát kérnek. Ha ennél összetettebb a helyzet, a <a href="ingatlankezeles-kulfoldi-tulajdonosoknak-sopron.html">külföldi tulajdonosoknak szóló ingatlankezelés</a> tágabb keretet ad.</span><span data-lang-panel="de" hidden aria-hidden="true">Eigentümer im Ausland wünschen sich häufig kleine Reparaturen, die sich anhand von Fotos einschätzen lassen, das Herrichten vor einem Mieterwechsel oder eine abgestimmte Aufgabenliste. Für komplexere Fälle bietet die <a href="../property-management-for-foreign-owners-sopron.html">Immobilienbetreuung für Eigentümer im Ausland</a> den passenden Rahmen.</span></p></div>
+        <div><h3><span data-lang-panel="hu">Sürgős apró javítások</span><span data-lang-panel="de" hidden aria-hidden="true">Kleinreparaturen, die eilen</span></h3><p><span data-lang-panel="hu">Ha a hiba vendég, bérlő vagy irodai látogatás előtt derül ki, sokat számít a gyors egyeztetés. A sürgős időpontot mindig a szabad kapacitás, a feladat mérete és a bejutás alapján beszéljük meg – túlzó ígéretek nélkül.</span><span data-lang-panel="de" hidden aria-hidden="true">Fällt ein Mangel kurz vor der Ankunft von Gästen, Mietern oder Besuchern im Büro auf, hilft eine schnelle Absprache. Kurzfristige Termine richten sich nach freier Kapazität, Umfang und Zugang – ohne leere Versprechen.</span></p></div>
+        <div><h3><span data-lang-panel="hu">Mi férhet bele?</span><span data-lang-panel="de" hidden aria-hidden="true">Was dazugehören kann</span></h3><p><span data-lang-panel="hu">A teendőlista pontosítása, kisebb szerelés, rögzítés, bútorigazítás, apró falhiba, kilincs vagy zsanér beállítása, illetve kérésre fotós visszajelzés. Ha nagyobb, több szakmát érintő munkáról van szó, az <a href="ingatlan-karbantartas-sopron.html">ingatlankarbantartás</a> lehet a praktikusabb út.</span><span data-lang-panel="de" hidden aria-hidden="true">Das Präzisieren der Aufgabenliste, kleine Montagen, Befestigungen, das Nachstellen von Möbeln, kleine Wandschäden, das Einstellen von Griffen oder Scharnieren und auf Wunsch ein Fotobericht. Bei größerem Bedarf über mehrere Gewerke ist die <a href="../property-maintenance-sopron.html">Immobilienpflege</a> oft der praktischere Weg.</span></p></div>
+        <div><h3><span data-lang-panel="hu">Mi nem fér bele?</span><span data-lang-panel="de" hidden aria-hidden="true">Was nicht dazugehört</span></h3><p><span data-lang-panel="hu">Szakági munkát nem kezelünk egyszerű javításként: villamos hiba, gáz, komolyabb vízszerelés, biztonsági zár, teljes felújítás vagy nagyobb kivitelezés esetén szakember kell. Takarításhoz a <a href="takaritas-sopron.html">takarítás</a>, kinti munkához a <a href="kertfenntartas-sopron.html">kertfenntartás</a> a jobb választás.</span><span data-lang-panel="de" hidden aria-hidden="true">Facharbeiten behandeln wir nicht wie eine einfache Reparatur: Elektrik, Gas, größere Sanitärarbeiten, Sicherheitsschlösser, Komplettsanierungen oder größere Bauarbeiten gehören in die Hände eines Fachbetriebs. Für die Reinigung passt unser <a href="../cleaning-services-sopron.html">Reinigungsangebot</a>, für Außenarbeiten die <a href="../garden-maintenance-sopron.html">Gartenpflege</a>.</span></p></div>
+        <div><h3><span data-lang-panel="hu">Képes visszajelzés, átadás</span><span data-lang-panel="de" hidden aria-hidden="true">Fotobericht und Übergabe</span></h3><p><span data-lang-panel="hu">Távol élő tulajdonosoknál, Airbnb-lakásoknál és bérlőváltáskor a képekből ellenőrizhető, mi történt a helyszínen. A cél egy követhető folyamat, nem a fölösleges papírmunka.</span><span data-lang-panel="de" hidden aria-hidden="true">Bei Eigentümern im Ausland, Airbnb-Wohnungen und Mieterwechseln zeigen die Fotos, was vor Ort passiert ist. Es geht um einen nachvollziehbaren Ablauf, nicht um überflüssigen Papierkram.</span></p></div>
       </div>
     </section>
 
@@ -443,14 +452,14 @@
       <div class="wrap">
         <div class="section-head" data-reveal>
           <span class="section-index">05</span>
-          <h2><span data-lang-panel="hu">Hogyan működik a folyamat?</span><span data-lang-panel="de" hidden aria-hidden="true">So funktioniert der Ablauf</span></h2>
-          <p><span data-lang-panel="hu">A kisebb javításoknál a legfontosabb, hogy már az elején világos legyen: mi a hiba, hol van, hogyan lehet hozzáférni, és mi a kívánt eredmény.</span><span data-lang-panel="de" hidden aria-hidden="true">Bei kleinen Reparaturen kommt es vor allem auf die Klarheit von Anfang an an: Wo liegt das Problem, wie funktioniert der Zugang und welches Ergebnis ist zu erwarten?</span></p>
+          <h2><span data-lang-panel="hu">Így zajlik a munka</span><span data-lang-panel="de" hidden aria-hidden="true">So läuft es ab</span></h2>
+          <p><span data-lang-panel="hu">Egy kis javításnál már az első üzenetből jó, ha kiderül, mi romlott el, a lakás melyik pontján, hogyan jutunk oda, és mit szeretne a végén látni.</span><span data-lang-panel="de" hidden aria-hidden="true">Bei Kleinreparaturen zählt vor allem, dass von Anfang an klar ist: Was ist kaputt, wo genau, wie kommt man hin und was soll am Ende herauskommen?</span></p>
         </div>
         <div class="process-grid">
-          <article class="card process-card" data-reveal><span class="num">1</span><h3><span data-lang-panel="hu">Fotók és rövid leírás</span><span data-lang-panel="de" hidden aria-hidden="true">Fotos und kurze Beschreibung</span></h3><p><span data-lang-panel="hu">Küldjön néhány fotót, címet vagy környéket, időzítést és hozzáférési információt. Ez segít eldönteni, mi készíthető elő előre.</span><span data-lang-panel="de" hidden aria-hidden="true">Senden Sie ein paar Fotos, Adresse oder Gegend, Zeitpunkt und Zugangsdaten. Dies hilft zu klären, was im Voraus vorbereitet werden kann.</span></p></article>
-          <article class="card process-card" data-reveal><span class="num">2</span><h3><span data-lang-panel="hu">Feladatlista és realitás</span><span data-lang-panel="de" hidden aria-hidden="true">Aufgabenliste und Machbarkeit</span></h3><p><span data-lang-panel="hu">Tisztázzuk, mely tételek kezelhetők kisebb javítási vagy szerelési feladatként, és hol lehet szükség más szakágra vagy külön egyeztetésre.</span><span data-lang-panel="de" hidden aria-hidden="true">Wir klären, welche Punkte für handwerkliche Arbeiten geeignet sind und wo möglicherweise ein weiterer Fachmann oder ein gesondertes Gespräch erforderlich ist.</span></p></article>
-          <article class="card process-card" data-reveal><span class="num">3</span><h3><span data-lang-panel="hu">Szervezett helyszíni munka</span><span data-lang-panel="de" hidden aria-hidden="true">Organisierter Besuch vor Ort</span></h3><p><span data-lang-panel="hu">A munka a jóváhagyott feladatlista alapján halad. Ha új tétel derül ki, azt külön jelezzük a munkatartalom módosítása előtt.</span><span data-lang-panel="de" hidden aria-hidden="true">Der Besuch folgt der genehmigten Aufgabenliste. Wenn ein neues Element erscheint, wird es besprochen, bevor sich der Umfang ändert.</span></p></article>
-          <article class="card process-card" data-reveal><span class="num">4</span><h3><span data-lang-panel="hu">Fotós visszajelzés</span><span data-lang-panel="de" hidden aria-hidden="true">Foto-Update</span></h3><p><span data-lang-panel="hu">Kérés szerint fotóval visszajelezzük a fontos részleteket, így távolról is látható, mi történt a helyszínen.</span><span data-lang-panel="de" hidden aria-hidden="true">Auf Wunsch können wichtige Details mit Fotos dokumentiert werden, sodass Sie aus der Ferne sehen können, was vor Ort passiert ist.</span></p></article>
+          <article class="card process-card" data-reveal><span class="num">1</span><h3><span data-lang-panel="hu">Képek és néhány mondat</span><span data-lang-panel="de" hidden aria-hidden="true">Fotos und ein paar Sätze</span></h3><p><span data-lang-panel="hu">Küldjön pár képet, a címet vagy a környéket, az időpontot és a bejutáshoz szükséges tudnivalókat. Ebből kiderül, mit tudunk előre előkészíteni.</span><span data-lang-panel="de" hidden aria-hidden="true">Schicken Sie ein paar Fotos, Adresse oder Gegend, den Wunschtermin und Infos zum Zugang. Daraus ergibt sich, was wir schon vorab vorbereiten können.</span></p></article>
+          <article class="card process-card" data-reveal><span class="num">2</span><h3><span data-lang-panel="hu">Lista és realitás</span><span data-lang-panel="de" hidden aria-hidden="true">Liste und Machbarkeit</span></h3><p><span data-lang-panel="hu">Megbeszéljük, mely tételek oldhatók meg apró javításként vagy szerelésként, és hol kell más szakember vagy külön egyeztetés.</span><span data-lang-panel="de" hidden aria-hidden="true">Wir klären, welche Punkte als Kleinreparatur oder Montage machbar sind und wo ein anderer Fachbetrieb oder ein eigenes Gespräch nötig ist.</span></p></article>
+          <article class="card process-card" data-reveal><span class="num">3</span><h3><span data-lang-panel="hu">Tervezett kiszállás</span><span data-lang-panel="de" hidden aria-hidden="true">Geplanter Einsatz vor Ort</span></h3><p><span data-lang-panel="hu">A munka a jóváhagyott lista szerint halad. Ha új tétel kerül elő, szólunk, mielőtt bővülne a munka.</span><span data-lang-panel="de" hidden aria-hidden="true">Gearbeitet wird nach der freigegebenen Liste. Kommt etwas Neues dazu, melden wir uns, bevor sich der Umfang ändert.</span></p></article>
+          <article class="card process-card" data-reveal><span class="num">4</span><h3><span data-lang-panel="hu">Képes visszajelzés</span><span data-lang-panel="de" hidden aria-hidden="true">Fotobericht</span></h3><p><span data-lang-panel="hu">Kérésre képekben mutatjuk meg a fontos részleteket, így messziről is látja, mi készült el.</span><span data-lang-panel="de" hidden aria-hidden="true">Auf Wunsch halten wir die wichtigen Details im Bild fest – so sehen Sie auch aus der Ferne, was erledigt wurde.</span></p></article>
         </div>
       </div>
     </section>
@@ -458,13 +467,13 @@
     <section class="section wrap why-section">
       <div class="section-head" data-reveal>
         <span class="section-index">06</span>
-        <h2><span data-lang-panel="hu">Miért a Sopron Property Services?</span><span data-lang-panel="de" hidden aria-hidden="true">Warum Sopron Property Services?</span></h2>
-        <p><span data-lang-panel="hu">A kisebb javítások értéke sokszor nem a munkaméretben, hanem a gyors, tiszta egyeztetésben és a rendezett kivitelezésben van.</span><span data-lang-panel="de" hidden aria-hidden="true">Der Wert kleiner Reparaturen liegt oft nicht in der Größe der Aufgabe, sondern in einer klaren Koordination und organisierten Ausführung.</span></p>
+        <h2><span data-lang-panel="hu">Miért válassza a Sopron Property Servicest?</span><span data-lang-panel="de" hidden aria-hidden="true">Warum Sopron Property Services?</span></h2>
+        <p><span data-lang-panel="hu">Az apró javítások értéke többnyire nem a munka nagyságában rejlik, hanem a gyors, világos egyeztetésben és a rendes kivitelezésben.</span><span data-lang-panel="de" hidden aria-hidden="true">Der Wert kleiner Reparaturen liegt selten im Umfang, sondern in schneller, klarer Absprache und sauberer Ausführung.</span></p>
       </div>
       <div class="why-panel" data-reveal>
-        <div><h3><span data-lang-panel="hu">Átlátható egyeztetés</span><span data-lang-panel="de" hidden aria-hidden="true">Klare Koordination</span></h3><p><span data-lang-panel="hu">A feladatokat magyarul vagy németül, röviden és érthetően lehet átbeszélni. Ez különösen hasznos, ha több szereplő érintett.</span><span data-lang-panel="de" hidden aria-hidden="true">Aufgaben können klar auf Ungarisch oder Deutsch besprochen werden. Das ist besonders hilfreich, wenn mehrere Personen beteiligt sind.</span></p></div>
-        <div><h3><span data-lang-panel="hu">Praktikus problémamegoldás</span><span data-lang-panel="de" hidden aria-hidden="true">Praktische Problemlösung</span></h3><p><span data-lang-panel="hu">A cél nem túlbonyolítani a kisebb hibákat, hanem reális, használható megoldást adni a helyszín és az időzítés alapján.</span><span data-lang-panel="de" hidden aria-hidden="true">Das Ziel besteht nicht darin, kleine Probleme zu verkomplizieren, sondern realistische, nützliche Lösungen basierend auf Ort und Zeitpunkt zu finden.</span></p></div>
-        <div><h3><span data-lang-panel="hu">Soproni fókusz</span><span data-lang-panel="de" hidden aria-hidden="true">Fokus auf Sopron</span></h3><p><span data-lang-panel="hu">A szolgáltatás az óvárosi lakásoktól a Lővér-nyaralókig, irodákig és Airbnb-ingatlanokig terjedő hétköznapi javítási igényekhez igazodik.</span><span data-lang-panel="de" hidden aria-hidden="true">Der Service ist auf den alltäglichen Reparaturbedarf abgestimmt – von Altstadtwohnungen über Ferienhäuser in den Lővér-Bergen bis zu Büros und Airbnb-Immobilien in ganz Sopron.</span></p></div>
+        <div><h3><span data-lang-panel="hu">Világos egyeztetés</span><span data-lang-panel="de" hidden aria-hidden="true">Klare Absprachen</span></h3><p><span data-lang-panel="hu">Magyarul vagy németül, röviden és érthetően beszéljük át a teendőket – ez sokat segít, ha többen is érintettek.</span><span data-lang-panel="de" hidden aria-hidden="true">Wir besprechen alles kurz und verständlich auf Deutsch oder Ungarisch – hilfreich, wenn mehrere Beteiligte im Spiel sind.</span></p></div>
+        <div><h3><span data-lang-panel="hu">Gyakorlatias hozzáállás</span><span data-lang-panel="de" hidden aria-hidden="true">Pragmatische Lösungen</span></h3><p><span data-lang-panel="hu">Nem bonyolítjuk túl az apró hibákat: a helyszínhez és az időponthoz igazodó, használható megoldást keresünk.</span><span data-lang-panel="de" hidden aria-hidden="true">Kleine Mängel machen wir nicht größer, als sie sind: Wir suchen eine brauchbare Lösung, die zu Ort und Termin passt.</span></p></div>
+        <div><h3><span data-lang-panel="hu">Sopronra szabva</span><span data-lang-panel="de" hidden aria-hidden="true">Zugeschnitten auf Sopron</span></h3><p><span data-lang-panel="hu">A belvárosi lakásoktól a lővéri nyaralókon át az irodákig és Airbnb-szállásokig – a hétköznapi javítanivalókhoz igazodunk.</span><span data-lang-panel="de" hidden aria-hidden="true">Von der Altstadtwohnung über das Ferienhaus im Lővér-Viertel bis zu Büros und Airbnb-Unterkünften – wir richten uns nach dem alltäglichen Reparaturbedarf.</span></p></div>
       </div>
     </section>
 
@@ -472,28 +481,28 @@
       <div class="wrap faq-layout">
         <div class="section-head" data-reveal>
           <span class="section-index">07</span>
-          <h2><span data-lang-panel="hu">Gyakori kérdések az ezermester szolgáltatásokról</span><span data-lang-panel="de" hidden aria-hidden="true">FAQ zum Hausmeisterservice</span></h2>
-          <p><span data-lang-panel="hu">Gyakorlati válaszok tulajdonosoknak, Airbnb-házigazdáknak, irodáknak és lakóknak.</span><span data-lang-panel="de" hidden aria-hidden="true">Praktische Antworten für Eigentümer, Airbnb-Gastgeber, Büros und Bewohner.</span></p>
+          <h2><span data-lang-panel="hu">Kérdések és válaszok az ezermester munkákról</span><span data-lang-panel="de" hidden aria-hidden="true">Häufige Fragen zum Handwerkerservice</span></h2>
+          <p><span data-lang-panel="hu">Kézzelfogható válaszok tulajdonosoknak, Airbnb-vendéglátóknak, irodáknak és lakóknak.</span><span data-lang-panel="de" hidden aria-hidden="true">Konkrete Antworten für Eigentümer, Airbnb-Gastgeber, Büros und Bewohner.</span></p>
         </div>
         <div class="faq-list" data-accordion-group="handyman-faq">
-          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Milyen kisebb javításokat vállalnak?</span><span data-lang-panel="de" hidden aria-hidden="true">Welche kleinen Reparaturen erledigen Sie?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Tipikus feladat lehet polc, karnis, kisebb rögzítés, bútorösszeszerelés, kilincs, ajtóigazítás, falnyom vagy apró szerelési hiba. A pontos vállalhatóság mindig a fotók, a helyszín és a hozzáférés alapján tisztázható.</span><span data-lang-panel="de" hidden aria-hidden="true">Zu den typischen Aufgaben gehören Regale, Vorhangschienen, Kleinbeschläge, Möbelmontage, Griffe, Türjustierung, Wandspuren und kleinere praktische Mängel. Die Machbarkeit wird anhand von Fotos, Lage und Zugang geklärt.</span></p></div></details>
-          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Dolgoznak külföldön élő tulajdonosokkal?</span><span data-lang-panel="de" hidden aria-hidden="true">Arbeiten Sie mit Eigentümern im Ausland?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Igen. Ha a bejutás megoldott és a feladat fotókkal jól bemutatható, sok kisebb javítás távolról is előkészíthető. Kérés szerint fotós visszajelzést is küldünk a fontos részletekről.</span><span data-lang-panel="de" hidden aria-hidden="true">Ja. Wenn der Zugang organisiert ist und die Aufgabe anhand von Fotos anschaulich dargestellt werden kann, können viele kleine Reparaturen aus der Ferne vorbereitet werden. Auf Anfrage können Fotoaktualisierungen für wichtige Details zugesandt werden.</span></p></div></details>
-          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Segítenek Airbnb vendégváltás után?</span><span data-lang-panel="de" hidden aria-hidden="true">Können Sie nach dem Gästewechsel bei Airbnb helfen?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Igen, gyakoriak a vendégváltás után látható apró hibák: kilazult rögzítések, falnyomok, sérült kiegészítők vagy gyors beállítások. Rövid határidőnél a kapacitást és a feladat méretét külön egyeztetjük.</span><span data-lang-panel="de" hidden aria-hidden="true">Ja. Häufige Probleme nach dem Gästewechsel sind lockere Beschläge, Wandflecken, beschädigtes Zubehör oder schnelle Anpassungen. Kurze Fristen werden je nach Kapazität und Aufgabenumfang bestätigt.</span></p></div></details>
-          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Vállalnak bútorösszeszerelést?</span><span data-lang-panel="de" hidden aria-hidden="true">Montieren Sie Möbel?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Igen, kisebb lapraszerelt bútorok és praktikus lakberendezési elemek összeszerelésében lehet egyeztetni. Nagyobb, egyedi vagy több szakágat érintő munkáknál előzetes pontosítás szükséges.</span><span data-lang-panel="de" hidden aria-hidden="true">Ja, kleinere, zerlegbare Möbel und praktische Einrichtungsgegenstände können besprochen werden. Größere, individuelle oder gewerkübergreifende Arbeiten bedürfen einer Vorabklärung.</span></p></div></details>
-          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Fel tudnak szerelni polcot vagy karnist?</span><span data-lang-panel="de" hidden aria-hidden="true">Können Regale oder Vorhangschienen montiert werden?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Igen, ha a fal típusa, a kívánt hely és a rögzítendő elem ismert. Érdemes fotót küldeni a falról, a termékről és a használati célról, mert ezek alapján dönthető el, mire kell készülni.</span><span data-lang-panel="de" hidden aria-hidden="true">Ja, wenn der Wandtyp, die vorgesehene Position und das zu befestigende Objekt klar sind. Fotos der Wand, des Produkts und des Verwendungszwecks helfen zu verdeutlichen, welche Vorbereitungen erforderlich sind.</span></p></div></details>
-          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Fel tudnak szerelni TV-konzolt?</span><span data-lang-panel="de" hidden aria-hidden="true">Können Sie eine TV-Halterung montieren?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">TV-konzol rögzítése akkor egyeztethető, ha ismert a fal típusa, a konzol, a készülék mérete és a kívánt pozíció. Régi, porózus vagy bizonytalan falnál előfordulhat, hogy más rögzítési megoldásra vagy külön szakemberre van szükség.</span><span data-lang-panel="de" hidden aria-hidden="true">Die Montage einer TV-Halterung kann besprochen werden, wenn Wandbeschaffenheit, Halterung, Bildschirmgröße und gewünschte Position bekannt sind. Bei älteren, instabilen oder unklaren Wänden kann eine andere Befestigungsmethode oder Fachunterstützung nötig sein.</span></p></div></details>
-          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Lehet fúrni régi soproni falakba?</span><span data-lang-panel="de" hidden aria-hidden="true">Können Sie in ältere Wände von Sopron-Wohnungen bohren?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Sopron óvárosának sok régebbi lakásában vegyes falazat, vakolat vagy korábbi javítás található, ezért a fúrást mindig óvatosan kell kezelni. Fotók és a rögzítendő tárgy alapján előre jobban látható, milyen tipli vagy megoldás lehet ésszerű.</span><span data-lang-panel="de" hidden aria-hidden="true">Viele ältere Wohnungen in Soprons Altstadt haben gemischtes Mauerwerk, Putz oder frühere Ausbesserungen, weshalb beim Bohren Vorsicht geboten ist. Fotos und Angaben zum zu montierenden Gegenstand helfen zu klären, welcher Dübel oder welche Lösung sinnvoll sein könnte.</span></p></div></details>
-          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Vállalnak zárjavítást vagy villanyszerelést?</span><span data-lang-panel="de" hidden aria-hidden="true">Führen Sie Schlossreparaturen oder Elektroarbeiten durch?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Kisebb kilincs, pánt, csavar vagy zárkörnyéki praktikus hiba egyeztethető. Zárcsere, biztonsági zár, elektromos hiba vagy szakági engedélyhez kötött munka esetén külön szakemberre lehet szükség.</span><span data-lang-panel="de" hidden aria-hidden="true">Kleinere Probleme mit Griffen, Scharnieren, Schrauben oder dem Schlossbereich können besprochen werden. Der Austausch von Schlössern, Sicherheitsschlössern, elektrische Störungen oder vorgeschriebene Facharbeiten erfordern möglicherweise einen engagierten Fachmann.</span></p></div></details>
-          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Hogyan kérjek ajánlatot?</span><span data-lang-panel="de" hidden aria-hidden="true">Wie kann ich ein Angebot anfragen?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Küldjön WhatsAppon néhány fotót, rövid leírást, címet vagy környéket, valamint azt, mikor lenne ideális a munka. Ha több apró feladat van, érdemes listába rendezni őket.</span><span data-lang-panel="de" hidden aria-hidden="true">Senden Sie ein paar Fotos per WhatsApp mit einer kurzen Beschreibung, der Adresse oder dem Gebiet sowie dem gewünschten Termin. Bei mehreren kleinen Aufgaben hilft es, diese übersichtlich aufzulisten.</span></p></div></details>
-          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Mit készítsek elő a helyszíni munka előtt?</span><span data-lang-panel="de" hidden aria-hidden="true">Was sollte ich vor dem Besuch vorbereiten?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Hasznos, ha előre megvan a feladatlista, a fotók, az alkatrészek vagy termékek, a pontos cím, a parkolási vagy bejutási információ, és az, hogy ki tud dönteni a helyszínen. Ez különösen fontos, ha a tulajdonos nem Sopronban tartózkodik.</span><span data-lang-panel="de" hidden aria-hidden="true">Hilfreich ist es, die Aufgabenliste, Fotos, Teile oder Produkte, die genaue Adresse, Angaben zu Parkmöglichkeiten oder Zugang sowie die vor Ort entscheidungsbefugte Person vorzubereiten. Das ist besonders wichtig, wenn der Eigentümer nicht in Sopron ist.</span></p></div></details>
-          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Hogyan érdemes több apró javítást összeírni?</span><span data-lang-panel="de" hidden aria-hidden="true">Wie sollte ich mehrere kleine Reparaturposten zusammenfassen?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">A legjobb egy rövid, sorszámozott lista fotókkal: melyik helyiségben van a hiba, mi a kívánt eredmény, és van-e határidő. Így látható, mi fér bele egy látogatásba, és mi igényel külön egyeztetést.</span><span data-lang-panel="de" hidden aria-hidden="true">Am besten eignet sich eine kurze, nummerierte Liste mit Fotos: in welchem Raum das Problem ist, welches Ergebnis erwartet wird und ob es einen Termin gibt. So wird deutlicher, was sich in einem Besuch erledigen lässt und was gesondert besprochen werden sollte.</span></p></div></details>
-          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Segítenek bérlő érkezése előtt előkészíteni a lakást?</span><span data-lang-panel="de" hidden aria-hidden="true">Können Sie eine Wohnung vor dem Einzug eines Mieters vorbereiten?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Igen, kisebb javítási listával, rögzítések ellenőrzésével, falnyomok előkészítésével és praktikus beállításokkal lehet segíteni. Ha takarítás, festés vagy többféle karbantartás is kell, a kapcsolódó szolgáltatásokat érdemes együtt egyeztetni.</span><span data-lang-panel="de" hidden aria-hidden="true">Ja, eine kleine Reparaturliste, die Prüfung von Beschlägen, die Ausbesserung von Wandspuren und praktische Anpassungen können vor dem Einzug eines Mieters hilfreich sein. Wenn zusätzlich Reinigung, Malerarbeiten oder umfassendere Instandhaltung nötig sind, sollten die entsprechenden Leistungen gemeinsam koordiniert werden.</span></p></div></details>
-          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Lehet németül egyeztetni?</span><span data-lang-panel="de" hidden aria-hidden="true">Ist Kommunikation auf Deutsch möglich?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Igen. A feladatok, fotók, hozzáférés és következő lépések magyarul vagy németül is egyeztethetők. Ez különösen hasznos külföldi tulajdonosoknál és nemzetközi irodáknál.</span><span data-lang-panel="de" hidden aria-hidden="true">Ja. Aufgaben, Fotos, Zugang und nächste Schritte können auf Ungarisch oder Deutsch abgestimmt werden. Das ist besonders für ausländische Eigentümer und internationale Büros hilfreich.</span></p></div></details>
-          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Küldenek fotókat az elkészült munkáról?</span><span data-lang-panel="de" hidden aria-hidden="true">Schicken Sie Fotos nach der Arbeit?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Kérés szerint igen. A fotós visszajelzés különösen akkor praktikus, ha a tulajdonos, kezelő vagy kapcsolattartó nincs a helyszínen a munka idején.</span><span data-lang-panel="de" hidden aria-hidden="true">Ja, auf Anfrage. Fotoaktualisierungen sind besonders praktisch, wenn der Eigentümer, Manager oder Ansprechpartner während der Arbeiten nicht vor Ort ist.</span></p></div></details>
-          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Kell biztosítanom alkatrészeket vagy rögzítőelemeket?</span><span data-lang-panel="de" hidden aria-hidden="true">Muss ich Teile oder Beschläge selbst bereitstellen?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Ha konkrét terméket kell felszerelni, általában jó, ha az már a helyszínen van a saját csavarjaival, sablonjával és leírásával. Ha bizonytalan, előre fotó alapján érdemes egyeztetni, mire lehet szükség.</span><span data-lang-panel="de" hidden aria-hidden="true">Wenn ein bestimmtes Produkt montiert werden soll, ist es meist am besten, wenn es bereits vor Ort ist – samt Schrauben, Schablone und Anleitung. Falls Sie unsicher sind, helfen Fotos im Vorfeld zu klären, was benötigt wird.</span></p></div></details>
-          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Hogyan kezelik a sürgős kisebb javításokat?</span><span data-lang-panel="de" hidden aria-hidden="true">Wie werden dringende kleine Reparaturen gehandhabt?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Sürgős esetben először azt tisztázzuk, hogy a hiba pontosan mi, be lehet-e jutni a lakásba, és reálisan megoldható-e kis javításként. Ha szakági vagy nagyobb beavatkozás szükséges, azt nem kezeljük egyszerű ezermester feladatként.</span><span data-lang-panel="de" hidden aria-hidden="true">Bei dringenden Anfragen wird zunächst geklärt, worum genau es sich handelt, ob Zugang möglich ist und ob sich das Problem realistisch als kleine Reparatur lösen lässt. Ist Fachpersonal oder eine größere Maßnahme erforderlich, wird die Aufgabe nicht als einfache Handwerkerarbeit behandelt.</span></p></div></details>
-          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Mi nem tartozik az ezermester munkák közé?</span><span data-lang-panel="de" hidden aria-hidden="true">Was fällt nicht in den Bereich der Handwerkerarbeiten?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Nem ezermester feladat a teljes felújítás, nagyobb víz- vagy villanyszerelés, gázhoz kapcsolódó munka, biztonsági záras beavatkozás vagy olyan javítás, amely engedélyhez, speciális szakemberhez vagy komolyabb kivitelezéshez kötött.</span><span data-lang-panel="de" hidden aria-hidden="true">Komplettrenovierungen, größere Sanitär- oder Elektroarbeiten, Arbeiten an Gasleitungen, Eingriffe an Sicherheitsschlössern sowie jede Reparatur, die eine Zulassung, ein Fachgewerk oder größere Bauleistungen erfordert, liegen außerhalb des Handwerkerbereichs.</span></p></div></details>
-          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Mikor érdemes kisebb javítás helyett nagyobb karbantartást kérni?</span><span data-lang-panel="de" hidden aria-hidden="true">Wann sollte ich eine umfassendere Wartung statt handwerklicher Arbeit anfordern?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Ha több helyiséget érintő festés, nagyobb faljavítás, rendszeres ellenőrzés, kertgondozás vagy összetett átadás előtti munka szükséges, az ingatlankarbantartási szolgáltatás lehet praktikusabb. Ilyenkor a feladatokat egy szélesebb listába érdemes rendezni.</span><span data-lang-panel="de" hidden aria-hidden="true">Wenn der Auftrag mehrere Räume streichen, größere Wandreparaturen, regelmäßige Kontrollen, Gartenpflege oder einen größeren Umfang vor der Übergabe umfasst, ist der Hauswartungsdienst möglicherweise praktischer. In diesem Fall werden die Aufgaben am besten in einer größeren Liste organisiert.</span></p></div></details>
+          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Milyen apró javításokat vállalnak?</span><span data-lang-panel="de" hidden aria-hidden="true">Welche Kleinreparaturen übernehmen Sie?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Jellemzően polcot, karnist, kisebb rögzítést, bútor-összeszerelést, kilincset, ajtóbeállítást, falnyomot vagy apró szerelési hibát. Hogy pontosan mit tudunk vállalni, az a fotók, a helyszín és a bejutás alapján derül ki.</span><span data-lang-panel="de" hidden aria-hidden="true">Typisch sind Regale, Vorhangschienen, kleine Befestigungen, Möbelaufbau, Griffe, das Einstellen von Türen, Wandspuren und kleinere Montagemängel. Was genau machbar ist, zeigen Fotos, Lage und Zugang.</span></p></div></details>
+          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Külföldön élő tulajdonosoknak is dolgoznak?</span><span data-lang-panel="de" hidden aria-hidden="true">Betreuen Sie auch Eigentümer, die im Ausland leben?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Igen. Ha a bejutás meg van oldva, és a feladat jól látszik a képeken, sok apró javítás távolról is előkészíthető. Kérésre fotókat küldünk a fontos részletekről.</span><span data-lang-panel="de" hidden aria-hidden="true">Ja. Ist der Zugang organisiert und die Aufgabe auf Fotos gut zu erkennen, lassen sich viele Kleinreparaturen aus der Ferne vorbereiten. Auf Wunsch senden wir Fotos der wichtigen Details.</span></p></div></details>
+          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Airbnb-vendégek távozása után is segítenek?</span><span data-lang-panel="de" hidden aria-hidden="true">Helfen Sie nach der Abreise von Airbnb-Gästen?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Igen, vendégek után gyakran előkerülnek apróságok: meglazult rögzítés, falnyom, sérült kiegészítő vagy gyors beállítás. Szoros határidőnél a kapacitást és a munka nagyságát külön megbeszéljük.</span><span data-lang-panel="de" hidden aria-hidden="true">Ja. Nach Gästen fallen oft Kleinigkeiten auf: lockere Beschläge, Flecken an der Wand, beschädigtes Zubehör oder kleine Einstellarbeiten. Bei knappen Fristen klären wir Kapazität und Umfang gesondert.</span></p></div></details>
+          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Bútort is összeszerelnek?</span><span data-lang-panel="de" hidden aria-hidden="true">Bauen Sie auch Möbel auf?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Igen, kisebb lapraszerelt bútorok és praktikus berendezési tárgyak összerakását meg lehet beszélni. Nagyobb, egyedi vagy több szakmát érintő munkánál előbb pontosítani kell a részleteket.</span><span data-lang-panel="de" hidden aria-hidden="true">Ja, kleinere Möbel aus dem Karton und praktische Einrichtungsgegenstände bauen wir nach Absprache auf. Bei größeren, individuellen oder gewerkeübergreifenden Arbeiten klären wir die Details vorab.</span></p></div></details>
+          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Polcot vagy karnist is felszerelnek?</span><span data-lang-panel="de" hidden aria-hidden="true">Montieren Sie Regale oder Vorhangschienen?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Igen, ha tudjuk, milyen a fal, hová kerülne, és mit kell rögzíteni. Érdemes képet küldeni a falról, a termékről és arról, mire használná, mert ebből látszik, mire kell felkészülni.</span><span data-lang-panel="de" hidden aria-hidden="true">Ja, wenn Wandart, Position und das zu befestigende Teil bekannt sind. Fotos von Wand, Produkt und Verwendungszweck zeigen, worauf wir uns einstellen müssen.</span></p></div></details>
+          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">TV-tartót is fel tudnak tenni?</span><span data-lang-panel="de" hidden aria-hidden="true">Bringen Sie auch TV-Halterungen an?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Igen, ha ismerjük a fal anyagát, a tartót, a készülék méretét és a kívánt helyet. Régi, porózus vagy bizonytalan falnál előfordulhat, hogy másféle rögzítés vagy szakember kell.</span><span data-lang-panel="de" hidden aria-hidden="true">Ja, wenn Wandmaterial, Halterung, Bildschirmgröße und gewünschte Position bekannt sind. Bei alten, bröseligen oder unklaren Wänden kann eine andere Befestigung oder ein Fachbetrieb nötig sein.</span></p></div></details>
+          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Régi soproni falakba is lehet fúrni?</span><span data-lang-panel="de" hidden aria-hidden="true">Kann man in alte Soproner Wände bohren?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">A soproni belváros régebbi lakásaiban gyakori a vegyes falazat, a többrétegű vakolat vagy a korábbi javítás, ezért itt óvatosan kell fúrni. Fotókból és a rögzítendő tárgyból előre jobban látszik, milyen tipli vagy megoldás lesz célszerű.</span><span data-lang-panel="de" hidden aria-hidden="true">In älteren Wohnungen der Soproner Altstadt stößt man oft auf Mischmauerwerk, mehrere Putzschichten oder alte Ausbesserungen – hier wird vorsichtig gebohrt. Fotos und Angaben zum Gegenstand zeigen vorab, welcher Dübel oder welche Lösung sinnvoll ist.</span></p></div></details>
+          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Zárat vagy villanyt is javítanak?</span><span data-lang-panel="de" hidden aria-hidden="true">Reparieren Sie auch Schlösser oder Elektrik?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Kisebb kilincs-, zsanér-, csavar- vagy zár körüli hibát meg lehet beszélni. Zárcsere, biztonsági zár, villamos hiba vagy engedélyhez kötött szakmunka esetén viszont szakember kell.</span><span data-lang-panel="de" hidden aria-hidden="true">Kleinere Probleme mit Griffen, Scharnieren, Schrauben oder rund ums Schloss besprechen wir gern. Schlosstausch, Sicherheitsschlösser, Elektrikfehler oder genehmigungspflichtige Facharbeiten gehören dagegen zu einem Fachbetrieb.</span></p></div></details>
+          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Hogyan kérhetek ajánlatot?</span><span data-lang-panel="de" hidden aria-hidden="true">Wie bekomme ich ein Angebot?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Küldjön WhatsAppon pár képet, néhány mondatos leírást, a címet vagy a környéket, és azt, mikor lenne jó a munka. Több apró feladatnál érdemes listába szedni őket.</span><span data-lang-panel="de" hidden aria-hidden="true">Schicken Sie per WhatsApp ein paar Fotos, eine kurze Beschreibung, Adresse oder Gegend und Ihren Wunschtermin. Bei mehreren Kleinigkeiten hilft eine Liste.</span></p></div></details>
+          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Mit készítsek elő a kiszállás előtt?</span><span data-lang-panel="de" hidden aria-hidden="true">Was sollte ich vor dem Termin vorbereiten?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Jó, ha kéznél van a teendők listája, a fotók, az alkatrészek vagy termékek, a pontos cím, a parkolással és bejutással kapcsolatos tudnivalók, és tudjuk, ki dönthet a helyszínen. Ez főleg akkor fontos, ha a tulajdonos nincs Sopronban.</span><span data-lang-panel="de" hidden aria-hidden="true">Hilfreich sind die Aufgabenliste, Fotos, die benötigten Teile oder Produkte, die genaue Adresse, Hinweise zu Parken und Zugang und wer vor Ort entscheiden darf. Das ist besonders wichtig, wenn der Eigentümer nicht in Sopron ist.</span></p></div></details>
+          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Hogyan írjam össze a sok apró javítást?</span><span data-lang-panel="de" hidden aria-hidden="true">Wie liste ich mehrere Kleinigkeiten am besten auf?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Egy rövid, számozott lista fotókkal a legjobb: melyik helyiségben mi a hiba, mi legyen az eredmény, és van-e határidő. Így kiderül, mi fér bele egy kiszállásba, és miről kell külön beszélni.</span><span data-lang-panel="de" hidden aria-hidden="true">Am besten eine kurze, nummerierte Liste mit Fotos: in welchem Raum, was soll passieren und gibt es eine Frist? So sieht man, was ein Termin schafft und was gesondert besprochen werden sollte.</span></p></div></details>
+          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Előkészítik a lakást a bérlő érkezésére?</span><span data-lang-panel="de" hidden aria-hidden="true">Bereiten Sie eine Wohnung auf den Einzug neuer Mieter vor?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Igen: egy rövid javítási listával, a rögzítések átnézésével, a falnyomok előkészítésével és praktikus beállításokkal. Ha takarítás, festés vagy többféle karbantartás is kell, ezeket érdemes egyszerre egyeztetni.</span><span data-lang-panel="de" hidden aria-hidden="true">Ja – mit einer kurzen Reparaturliste, dem Prüfen der Beschläge, dem Vorbereiten von Wandausbesserungen und praktischen Einstellarbeiten. Sind auch Reinigung, Anstrich oder weitere Instandhaltung nötig, stimmen wir das am besten gemeinsam ab.</span></p></div></details>
+          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Németül is lehet egyeztetni?</span><span data-lang-panel="de" hidden aria-hidden="true">Kann ich mich auf Deutsch verständigen?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Igen. A teendőket, a fotókat, a bejutást és a következő lépéseket magyarul és németül is meg tudjuk beszélni – főleg külföldi tulajdonosoknak és nemzetközi irodáknak hasznos.</span><span data-lang-panel="de" hidden aria-hidden="true">Ja. Aufgaben, Fotos, Zugang und nächste Schritte besprechen wir auf Deutsch oder Ungarisch – praktisch vor allem für Eigentümer im Ausland und internationale Büros.</span></p></div></details>
+          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Kapok fotót a kész munkáról?</span><span data-lang-panel="de" hidden aria-hidden="true">Bekomme ich Fotos nach der Arbeit?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Ha kéri, igen. A képes visszajelzés akkor különösen hasznos, ha a tulajdonos, a kezelő vagy a kapcsolattartó nem tud ott lenni a munka idején.</span><span data-lang-panel="de" hidden aria-hidden="true">Gern, wenn Sie das wünschen. Ein Fotobericht ist besonders praktisch, wenn Eigentümer, Verwaltung oder Ansprechpartner während der Arbeit nicht vor Ort sein können.</span></p></div></details>
+          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Nekem kell beszereznem az alkatrészeket, rögzítőket?</span><span data-lang-panel="de" hidden aria-hidden="true">Muss ich Teile oder Befestigungsmaterial besorgen?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Ha konkrét terméket kell felszerelni, legjobb, ha az már a helyszínen van a csavarjaival, sablonjával és leírásával együtt. Ha bizonytalan, fotó alapján előre megbeszéljük, mire lesz szükség.</span><span data-lang-panel="de" hidden aria-hidden="true">Soll ein bestimmtes Produkt montiert werden, liegt es am besten schon mit Schrauben, Schablone und Anleitung bereit. Sind Sie unsicher, klären wir anhand von Fotos vorab, was gebraucht wird.</span></p></div></details>
+          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Mi történik, ha sürgős az apró javítás?</span><span data-lang-panel="de" hidden aria-hidden="true">Was passiert, wenn eine Kleinreparatur eilt?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Ilyenkor először tisztázzuk, mi pontosan a hiba, be lehet-e jutni a lakásba, és valóban apró javításként megoldható-e. Ha szakember vagy nagyobb beavatkozás kell, nem kezeljük egyszerű ezermesteri feladatként.</span><span data-lang-panel="de" hidden aria-hidden="true">Zuerst klären wir, was genau defekt ist, ob man in die Wohnung kommt und ob es sich realistisch als Kleinreparatur lösen lässt. Braucht es einen Fachbetrieb oder einen größeren Eingriff, behandeln wir es nicht als einfache Handwerkerarbeit.</span></p></div></details>
+          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Mi az, ami már nem ezermesteri munka?</span><span data-lang-panel="de" hidden aria-hidden="true">Was gehört nicht mehr zum Handwerkerservice?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Nem ide tartozik a teljes felújítás, a nagyobb víz- vagy villanyszerelés, a gázzal kapcsolatos munka, a biztonsági zárak szerelése, sem az olyan javítás, amelyhez engedély, speciális szakember vagy komolyabb kivitelezés kell.</span><span data-lang-panel="de" hidden aria-hidden="true">Nicht dazu gehören Komplettsanierungen, größere Sanitär- oder Elektroarbeiten, alles rund um Gas, Arbeiten an Sicherheitsschlössern sowie Reparaturen, die eine Genehmigung, einen spezialisierten Fachbetrieb oder größere Bauleistungen erfordern.</span></p></div></details>
+          <details class="faq" name="handyman-faq" data-reveal><summary><h3><span data-lang-panel="hu">Mikor jobb apró javítás helyett nagyobb karbantartást kérni?</span><span data-lang-panel="de" hidden aria-hidden="true">Wann ist umfassendere Instandhaltung die bessere Wahl?</span></h3><span class="disclosure-icon">+</span></summary><div class="faq-answer"><p><span data-lang-panel="hu">Ha több szobát kell festeni, nagyobb faljavítás, rendszeres ellenőrzés, kertgondozás vagy összetett átadás előtti munka is szükséges, praktikusabb az ingatlankarbantartás. Ilyenkor a teendőket egy bővebb listába rendezzük.</span><span data-lang-panel="de" hidden aria-hidden="true">Wenn mehrere Räume gestrichen werden müssen, größere Wandreparaturen, regelmäßige Kontrollen, Gartenpflege oder umfangreichere Arbeiten vor einer Übergabe anstehen, ist die Immobilienpflege praktischer. Dann fassen wir alles in einer größeren Liste zusammen.</span></p></div></details>
         </div>
       </div>
     </section>
@@ -502,8 +511,8 @@
       <div class="contact service-contact" data-reveal>
         <div class="contact-copy">
           <span class="eyebrow"><span data-lang-panel="hu">Következő lépés</span><span data-lang-panel="de" hidden aria-hidden="true">Nächster Schritt</span></span>
-          <h2><span data-lang-panel="hu">Küldjön néhány fotót, és nézzük meg, mi oldható meg praktikus javítási vagy szerelési feladatként.</span><span data-lang-panel="de" hidden aria-hidden="true">Schicken Sie ein paar Fotos und lassen Sie uns sehen, was als praktische Handwerkeraufgabe erledigt werden kann.</span></h2>
-          <p><span data-lang-panel="hu">Egy rövid üzenet is elég: fotók, helyszín vagy környék, a szükséges időzítés, hozzáférés és a javítás célja. Válaszban segítünk tisztázni a következő ésszerű lépést.</span><span data-lang-panel="de" hidden aria-hidden="true">Eine kurze Nachricht genügt: Fotos, Adresse oder Gegend, Zeitpunkt, Anfahrt und das Ziel der Reparatur. Als Antwort helfen wir bei der Klärung des nächsten sinnvollen Schrittes.</span></p>
+          <h2><span data-lang-panel="hu">Küldjön pár fotót, és megnézzük, mi oldható meg praktikus javításként vagy szerelésként.</span><span data-lang-panel="de" hidden aria-hidden="true">Schicken Sie ein paar Fotos – wir sehen uns an, was sich als praktische Reparatur oder Montage lösen lässt.</span></h2>
+          <p><span data-lang-panel="hu">Néhány sor is elég: képek, helyszín vagy környék, a kívánt időpont, a bejutás és hogy mit szeretne elérni a javítással. Válaszunkban megmondjuk, mi legyen a következő lépés.</span><span data-lang-panel="de" hidden aria-hidden="true">Ein paar Zeilen genügen: Fotos, Ort oder Gegend, Wunschtermin, Zugang und was die Reparatur bewirken soll. In unserer Antwort schlagen wir den nächsten sinnvollen Schritt vor.</span></p>
           <div class="contact-points">
             <span data-lang-panel="hu">2-3 fotó</span><span data-lang-panel="de" hidden aria-hidden="true">2-3 Fotos</span>
             <span data-lang-panel="hu">Soproni cím vagy környék</span><span data-lang-panel="de" hidden aria-hidden="true">Adresse oder Gegend in Sopron</span>
@@ -518,7 +527,7 @@
           <a class="text-btn" href="ingatlan-karbantartas-sopron.html"><span data-lang-panel="hu">Ingatlankarbantartási oldal</span><span data-lang-panel="de" hidden aria-hidden="true">Seite zur Immobilienverwaltung</span></a>
           <a class="text-btn" href="szobafestes-faljavitas-sopron.html"><span data-lang-panel="hu">Fest&eacute;s &eacute;s faljav&iacute;t&aacute;s</span><span data-lang-panel="de" hidden aria-hidden="true">Malerarbeiten und Wandreparaturen</span></a>
           <a class="text-btn" href="index.html#contact"><span data-lang-panel="hu">Kapcsolat a főoldalon</span><span data-lang-panel="de" hidden aria-hidden="true">Kontaktbereich der Startseite</span></a>
-          <small><span data-lang-panel="hu">Elsődleges terület: Sopron és közvetlen környéke. Magyar és német egyeztetés.</span><span data-lang-panel="de" hidden aria-hidden="true">Hauptgebiet: Sopron und nahe Umgebung. Kommunikation auf Ungarisch und Deutsch.</span></small>
+          <small><span data-lang-panel="hu">Fő működési terület: Sopron és a közvetlen környék. Egyeztetés magyarul és németül.</span><span data-lang-panel="de" hidden aria-hidden="true">Einsatzgebiet: Sopron und die nähere Umgebung. Verständigung auf Deutsch und Ungarisch.</span></small>
         </div>
       </div>
     </section>
@@ -527,7 +536,7 @@
   <footer class="footer wrap">
     <div>
       <strong>Sopron Property Services</strong>
-      <p><span data-lang-panel="hu">Ezermester jellegű kisebb javítások, szerelési munkák, faljavítás és ingatlankarbantartás Sopronban, magyar és német egyeztetéssel.</span><span data-lang-panel="de" hidden aria-hidden="true">Kleinere Reparaturen, Montagen, Wandreparaturen und Immobilieninstandhaltung in Sopron, mit ungarischer und deutscher Abstimmung.</span></p>
+      <p><span data-lang-panel="hu">Apró javítások, szerelések, faljavítás és ingatlankarbantartás Sopronban – magyarul és németül is egyeztetve.</span><span data-lang-panel="de" hidden aria-hidden="true">Kleinreparaturen, Montagen, Wandausbesserungen und Immobilienpflege in Sopron – Absprache auf Deutsch oder Ungarisch.</span></p>
           <p class="legal-line"><a href="impresszum.html" class="text-btn"><span data-lang-panel="hu">Impresszum</span><span data-lang-panel="de" hidden aria-hidden="true">Impressum</span></a> · <span data-lang-panel="hu">© 2026 Sopron Property Services. Minden jog fenntartva.</span><span data-lang-panel="de" hidden aria-hidden="true">© 2026 Sopron Property Services. Alle Rechte vorbehalten.</span></p>
     </div>
     <a href="index.html" class="text-btn"><span data-lang-panel="hu">Vissza a főoldalra</span><span data-lang-panel="de" hidden aria-hidden="true">Zurück zur Startseite</span></a>

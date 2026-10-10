@@ -220,7 +220,7 @@ const stylesBaseSource = fs.readFileSync("styles-base.css", "utf8");
 const germanHome = fs.readFileSync("index.html", "utf8");
 const hungarianHome = fs.readFileSync("hu/index.html", "utf8");
 
-assert.match(scriptSource, /const assetBuildId = "card-row-fix-v1-2026-08-24-02"/);
+assert.match(scriptSource, /const assetBuildId = "(?:[a-z0-9-]+|__ASSET_VERSION__)"/);
 assert.doesNotMatch(scriptSource, /insertAdjacentElement\("afterend", languageSelector\)/);
 assert.doesNotMatch(scriptSource, /mobileTools\.insertBefore\(languageSelector/);
 assert.match(scriptSource, /languageSelectorTrigger/);
@@ -264,10 +264,10 @@ assert.equal(fs.existsSync("script-core.js"), false, "script-core.js must be del
 // content fields had German copy sitting in their `hu` slot (the audience
 // section heading, and the "Neglected yard or garden" situation card). Pin
 // the fixed, now-static values so they cannot silently regress.
-assert.match(fs.readFileSync("index.html", "utf8"), /Für wen ist das nützlich\?/);
-assert.match(fs.readFileSync("index.html", "utf8"), /Vernachlässigter Hof oder Garten/);
+assert.match(fs.readFileSync("index.html", "utf8"), /Für wen lohnt sich das\?/);
+assert.match(fs.readFileSync("index.html", "utf8"), /Verwilderter Garten oder Hof/);
 assert.match(fs.readFileSync("hu/index.html", "utf8"), /Kiknek hasznos\?/);
-assert.match(fs.readFileSync("hu/index.html", "utf8"), /Elhanyagolt udvar vagy kert/);
+assert.match(fs.readFileSync("hu/index.html", "utf8"), /Elhanyagolt kert vagy udvar/);
 
 // Broader sweep: no `hu:`-labeled field in script.js's ported project/service
 // data (projects, services, problemDetails — the on-demand modal/gallery
@@ -430,7 +430,7 @@ assert.doesNotMatch(
   assert.match(html, /script\.js\?v=__ASSET_VERSION__/, `${file}: script.js must use the version placeholder`);
 });
 const pagesWorkflow = fs.readFileSync(".github/workflows/pages.yml", "utf8");
-assert.match(pagesWorkflow, /ASSET_VERSION="\$\(cat styles\.css styles-base\.css script\.js \| sha256sum/, "the deploy workflow must compute the asset version from actual file content, not a hand-written string");
+assert.match(pagesWorkflow, /ASSET_VERSION="\$\(cat styles\.css styles-base\.css script\.js(?: assets\/\*)? \| sha256sum/, "the deploy workflow must compute the asset version from actual file content, not a hand-written string");
 assert.match(pagesWorkflow, /sed -i "s\/__ASSET_VERSION__\/\$ASSET_VERSION\/g"/, "the deploy workflow must substitute the version placeholder across every copied file");
 
 // Regression tests for the "homepage DE/HU / Fotos / Sopron card row overflows

@@ -1,0 +1,927 @@
+{
+  "airbnb-bedroom.jpg": {
+    "height": 1067,
+    "sha256": "7b8bc14c3fe6131a6ddfb6c5000f9d921c2ab0541ab1fd37c84adc8073ea8145",
+    "variants": [
+      "airbnb-bedroom-480w.webp",
+      "airbnb-bedroom-800w.webp",
+      "airbnb-bedroom-1200w.webp",
+      "airbnb-bedroom-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "airbnb-before-turnover-matched.jpg": {
+    "height": 1067,
+    "sha256": "9fd725f80d8f3a64589269197ac323af942ebbfe9bb990f9c40909fece64ff04",
+    "variants": [
+      "airbnb-before-turnover-matched-480w.webp",
+      "airbnb-before-turnover-matched-800w.webp",
+      "airbnb-before-turnover-matched-1200w.webp",
+      "airbnb-before-turnover-matched-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "airbnb-living-room.jpg": {
+    "height": 1067,
+    "sha256": "9d25bf07870c34942324b386bd19d805e30bb3d2f582841531633222a8558605",
+    "variants": [
+      "airbnb-living-room-480w.webp",
+      "airbnb-living-room-800w.webp",
+      "airbnb-living-room-1200w.webp",
+      "airbnb-living-room-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "apartment-wall-refresh.jpg": {
+    "height": 800,
+    "sha256": "a0c0d5da95e7784807b90ea403f2cdfb703c9874f522e676fc9f553e387c56be",
+    "variants": [
+      "apartment-wall-refresh-480w.webp",
+      "apartment-wall-refresh-800w.webp",
+      "apartment-wall-refresh-1200w.webp",
+      "apartment-wall-refresh-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "cleaning-services-apartment-counter.jpg": {
+    "height": 1067,
+    "sha256": "cbc099a14c2258aa97431baa3c06f69162d0ea8f94cd0181239dd53f4d41ff0e",
+    "variants": [
+      "cleaning-services-apartment-counter-480w.webp",
+      "cleaning-services-apartment-counter-800w.webp",
+      "cleaning-services-apartment-counter-1200w.webp",
+      "cleaning-services-apartment-counter-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "cleaning-services-floor-sweeping.jpg": {
+    "height": 1068,
+    "sha256": "23c1c28d050eaab3ee01b2deeb9c3e03bc3d871abcf107a754bfd975a323c153",
+    "variants": [
+      "cleaning-services-floor-sweeping-480w.webp",
+      "cleaning-services-floor-sweeping-800w.webp",
+      "cleaning-services-floor-sweeping-1200w.webp",
+      "cleaning-services-floor-sweeping-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "cleaning-services-hero-kitchen.jpg": {
+    "height": 1600,
+    "sha256": "4121419e9ba4c424c613320b5085dd25d909d9eec64db3f3b8085f3bafc9a9bd",
+    "variants": [
+      "cleaning-services-hero-kitchen-480w.webp",
+      "cleaning-services-hero-kitchen-800w.webp",
+      "cleaning-services-hero-kitchen-1200w.webp",
+      "cleaning-services-hero-kitchen-1201w.webp"
+    ],
+    "width": 1201
+  },
+  "cleaning-services-interior.jpg": {
+    "height": 1272,
+    "sha256": "b5281dd2ed65f212d4db6b3e04545b9f061fdeec18214514e05c5abe05d2c031",
+    "variants": [
+      "cleaning-services-interior-480w.webp",
+      "cleaning-services-interior-800w.webp",
+      "cleaning-services-interior-1200w.webp",
+      "cleaning-services-interior-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "cleaning-services-move-out-room.jpg": {
+    "height": 1068,
+    "sha256": "5cc30344b80f065fd716bfdc0369568bd5fdd18106bc0652139666a68b2c168e",
+    "variants": [
+      "cleaning-services-move-out-room-480w.webp",
+      "cleaning-services-move-out-room-800w.webp",
+      "cleaning-services-move-out-room-1200w.webp",
+      "cleaning-services-move-out-room-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "cleaning-services-office-desk.jpg": {
+    "height": 1067,
+    "sha256": "afb37e2663a4aae9c8419cc392cbc31fa94bc96f7416ed03d227d655806ff308",
+    "variants": [
+      "cleaning-services-office-desk-480w.webp",
+      "cleaning-services-office-desk-800w.webp",
+      "cleaning-services-office-desk-1200w.webp",
+      "cleaning-services-office-desk-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "cleaning-services-renovation-vacuum.jpg": {
+    "height": 1600,
+    "sha256": "4b2f7b3fd057cdcf576d132744aa08899544687e31e4ec90f45e4a5e1c46877f",
+    "variants": [
+      "cleaning-services-renovation-vacuum-480w.webp",
+      "cleaning-services-renovation-vacuum-800w.webp",
+      "cleaning-services-renovation-vacuum-1067w.webp"
+    ],
+    "width": 1067
+  },
+  "courtyard-before-entrance.jpg": {
+    "height": 1067,
+    "sha256": "faef5803a7fd935f11924b9d78f0de5ec13b89c7393aca945698c6e49a7ad157",
+    "variants": [
+      "courtyard-before-entrance-480w.webp",
+      "courtyard-before-entrance-800w.webp",
+      "courtyard-before-entrance-1200w.webp",
+      "courtyard-before-entrance-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "courtyard-before-overgrown-lawn.jpg": {
+    "height": 1067,
+    "sha256": "83a73f8d588c9a2980fa133a7afad7d675285be1d81788e42e2c43fb3f60a439",
+    "variants": [
+      "courtyard-before-overgrown-lawn-480w.webp",
+      "courtyard-before-overgrown-lawn-800w.webp",
+      "courtyard-before-overgrown-lawn-1200w.webp",
+      "courtyard-before-overgrown-lawn-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "courtyard-before-overgrown-wall.jpg": {
+    "height": 1067,
+    "sha256": "a6db37640d964618ed32b70e7f76d2c7a330ccbb4d966d46c01760cdc62df208",
+    "variants": [
+      "courtyard-before-overgrown-wall-480w.webp",
+      "courtyard-before-overgrown-wall-800w.webp",
+      "courtyard-before-overgrown-wall-1200w.webp",
+      "courtyard-before-overgrown-wall-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "courtyard-garden-1.jpg": {
+    "height": 900,
+    "sha256": "10e229afea831afcb97457f9047966e243dc82acc0dba1f18234010bdb523268",
+    "variants": [
+      "courtyard-garden-1-480w.webp",
+      "courtyard-garden-1-800w.webp",
+      "courtyard-garden-1-1200w.webp",
+      "courtyard-garden-1-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "courtyard-garden-2.jpg": {
+    "height": 900,
+    "sha256": "6be242f0b4733cc94bd95189096db2c4dbae80d740b5eb3013f5ae0d10ddaf9f",
+    "variants": [
+      "courtyard-garden-2-480w.webp",
+      "courtyard-garden-2-800w.webp",
+      "courtyard-garden-2-1200w.webp",
+      "courtyard-garden-2-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "courtyard-garden-3.jpg": {
+    "height": 1067,
+    "sha256": "1f54405335ebb6f1d642a7eedb33199b38527c3abab074fd3719089eac35b85c",
+    "variants": [
+      "courtyard-garden-3-480w.webp",
+      "courtyard-garden-3-800w.webp",
+      "courtyard-garden-3-1200w.webp",
+      "courtyard-garden-3-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "courtyard-process-green-waste.jpg": {
+    "height": 1067,
+    "sha256": "ab52acc2eaf396281114045a93a248477d03dbe838b5e8ad1daf3ba67f252fc3",
+    "variants": [
+      "courtyard-process-green-waste-480w.webp",
+      "courtyard-process-green-waste-800w.webp",
+      "courtyard-process-green-waste-1200w.webp",
+      "courtyard-process-green-waste-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "courtyard-process-hedge-trimming.jpg": {
+    "height": 1067,
+    "sha256": "4b7a788766f2291392743093fc0bb3cfd654942e67530203ba64d0e55f0ce58e",
+    "variants": [
+      "courtyard-process-hedge-trimming-480w.webp",
+      "courtyard-process-hedge-trimming-800w.webp",
+      "courtyard-process-hedge-trimming-1200w.webp",
+      "courtyard-process-hedge-trimming-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "courtyard-process-mowing.jpg": {
+    "height": 1067,
+    "sha256": "b8927f91fc2a609ec435a0b933c7c139495e6fcda742b7a96319908f19fa1005",
+    "variants": [
+      "courtyard-process-mowing-480w.webp",
+      "courtyard-process-mowing-800w.webp",
+      "courtyard-process-mowing-1200w.webp",
+      "courtyard-process-mowing-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "courtyard-process-shrub-pruning.jpg": {
+    "height": 1067,
+    "sha256": "795d30e06c8c82e5fe22eeac3191fbecdba493daefa90f74fe066314951ca247",
+    "variants": [
+      "courtyard-process-shrub-pruning-480w.webp",
+      "courtyard-process-shrub-pruning-800w.webp",
+      "courtyard-process-shrub-pruning-1200w.webp",
+      "courtyard-process-shrub-pruning-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "drywall-before-matched.jpg": {
+    "height": 1067,
+    "sha256": "ef2d01aaa4ef06293c0661a3d4702f7087d3285d1170c24fcfb6925ea3923298",
+    "variants": [
+      "drywall-before-matched-480w.webp",
+      "drywall-before-matched-800w.webp",
+      "drywall-before-matched-1200w.webp",
+      "drywall-before-matched-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "finished-room-1.jpg": {
+    "height": 1067,
+    "sha256": "ec7dd0ddcc84761802e1e79ef5253a0220191d11746da4b4442df8c9398a2a40",
+    "variants": [
+      "finished-room-1-480w.webp",
+      "finished-room-1-800w.webp",
+      "finished-room-1-1200w.webp",
+      "finished-room-1-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "finished-room-2.jpg": {
+    "height": 1067,
+    "sha256": "e63739cc96e8c1ed75de9b8b04468fb984c7e50d9564b7828b05fdf8a789dd28",
+    "variants": [
+      "finished-room-2-480w.webp",
+      "finished-room-2-800w.webp",
+      "finished-room-2-1200w.webp",
+      "finished-room-2-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "gallery-airbnb-after-1.jpg": {
+    "height": 1068,
+    "sha256": "8fce4accc100f201c6254adb51a6e89dd750e1a63d2da831f4290706a54da0fe",
+    "variants": [
+      "gallery-airbnb-after-1-480w.webp",
+      "gallery-airbnb-after-1-800w.webp",
+      "gallery-airbnb-after-1-1200w.webp",
+      "gallery-airbnb-after-1-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "gallery-airbnb-after-2.jpg": {
+    "height": 900,
+    "sha256": "0e155bf95ff787e70f07118ae91618955253ad8c209a0cab44f2ace58aa72a23",
+    "variants": [
+      "gallery-airbnb-after-2-480w.webp",
+      "gallery-airbnb-after-2-800w.webp",
+      "gallery-airbnb-after-2-1200w.webp",
+      "gallery-airbnb-after-2-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "gallery-airbnb-after-3.jpg": {
+    "height": 1068,
+    "sha256": "ab7054e12f59b7c6185b7e6efbbc146d70dfaf40fd9bfb5d9389928785b771cd",
+    "variants": [
+      "gallery-airbnb-after-3-480w.webp",
+      "gallery-airbnb-after-3-800w.webp",
+      "gallery-airbnb-after-3-1200w.webp",
+      "gallery-airbnb-after-3-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "gallery-airbnb-after-4.jpg": {
+    "height": 1067,
+    "sha256": "0f955db54574b6a2f7de7653a6c2dc78a052865093d713f5f7f3ff5743cedf88",
+    "variants": [
+      "gallery-airbnb-after-4-480w.webp",
+      "gallery-airbnb-after-4-800w.webp",
+      "gallery-airbnb-after-4-1200w.webp",
+      "gallery-airbnb-after-4-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "gallery-airbnb-before-1.jpg": {
+    "height": 1600,
+    "sha256": "e8c26ae912472a2ef68c9eb444e0211b057c75fceaa891a6f8c7ba8ba1b2ae6e",
+    "variants": [
+      "gallery-airbnb-before-1-480w.webp",
+      "gallery-airbnb-before-1-800w.webp",
+      "gallery-airbnb-before-1-1200w.webp"
+    ],
+    "width": 1200
+  },
+  "gallery-airbnb-process-1.jpg": {
+    "height": 1600,
+    "sha256": "c43f08737a065e6f5e8b4f107a042314b45f067878040216b2473013fad87ff2",
+    "variants": [
+      "gallery-airbnb-process-1-480w.webp",
+      "gallery-airbnb-process-1-800w.webp",
+      "gallery-airbnb-process-1-1067w.webp"
+    ],
+    "width": 1067
+  },
+  "gallery-drywall-after-1.jpg": {
+    "height": 1600,
+    "sha256": "394dbc862c264fdfd607313dbee2d8ca3fd8cd405d953a5b1832bab85f8f6f0b",
+    "variants": [
+      "gallery-drywall-after-1-480w.webp",
+      "gallery-drywall-after-1-800w.webp",
+      "gallery-drywall-after-1-1199w.webp"
+    ],
+    "width": 1199
+  },
+  "gallery-drywall-before-1.jpg": {
+    "height": 1067,
+    "sha256": "79a414fdefd8de07656c93129ceedeeb03d81f6a0a661f42e87c0cb185ff6e29",
+    "variants": [
+      "gallery-drywall-before-1-480w.webp",
+      "gallery-drywall-before-1-800w.webp",
+      "gallery-drywall-before-1-1200w.webp",
+      "gallery-drywall-before-1-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "gallery-drywall-before-2.jpg": {
+    "height": 1600,
+    "sha256": "416e8f11af9e6f9debd542ce4ef6dac2897121e765bbd104fb9c3bfe87e90eab",
+    "variants": [
+      "gallery-drywall-before-2-480w.webp",
+      "gallery-drywall-before-2-800w.webp",
+      "gallery-drywall-before-2-1068w.webp"
+    ],
+    "width": 1068
+  },
+  "gallery-drywall-process-1.jpg": {
+    "height": 1600,
+    "sha256": "4f5f76e98b3b85d8d253b8c68b0eebffadd6ff537b5da78d04c0b67f76bca6ac",
+    "variants": [
+      "gallery-drywall-process-1-480w.webp",
+      "gallery-drywall-process-1-800w.webp",
+      "gallery-drywall-process-1-1067w.webp"
+    ],
+    "width": 1067
+  },
+  "gallery-drywall-process-2.jpg": {
+    "height": 1600,
+    "sha256": "a9d81f84eb8bfbeb9816d2a64870303276b7b970186b06cd1a0456d962d51199",
+    "variants": [
+      "gallery-drywall-process-2-480w.webp",
+      "gallery-drywall-process-2-800w.webp",
+      "gallery-drywall-process-2-1067w.webp"
+    ],
+    "width": 1067
+  },
+  "gallery-drywall-process-3.jpg": {
+    "height": 1067,
+    "sha256": "b439b864a5311fffdcc8866b79628889db83180c997d09f0d93588875847e468",
+    "variants": [
+      "gallery-drywall-process-3-480w.webp",
+      "gallery-drywall-process-3-800w.webp",
+      "gallery-drywall-process-3-1200w.webp",
+      "gallery-drywall-process-3-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "gallery-drywall-process-4.jpg": {
+    "height": 1200,
+    "sha256": "e01aff7a1aa3d6978bde41d3fec1d6c810e62dd93ff7c0c9f735a39d5127e97a",
+    "variants": [
+      "gallery-drywall-process-4-480w.webp",
+      "gallery-drywall-process-4-800w.webp",
+      "gallery-drywall-process-4-1200w.webp",
+      "gallery-drywall-process-4-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "gallery-drywall-process-5.jpg": {
+    "height": 1600,
+    "sha256": "2b5b5704bd5349d299a07d2058072c69d3e3942e59ce61ecd0bd132f42a4a7fc",
+    "variants": [
+      "gallery-drywall-process-5-480w.webp",
+      "gallery-drywall-process-5-800w.webp",
+      "gallery-drywall-process-5-1067w.webp"
+    ],
+    "width": 1067
+  },
+  "gallery-drywall-process-6.jpg": {
+    "height": 1600,
+    "sha256": "27584dc62f64de8b6c0cfe197445885264384a5074fc55d5a9789fc55003bb88",
+    "variants": [
+      "gallery-drywall-process-6-480w.webp",
+      "gallery-drywall-process-6-800w.webp",
+      "gallery-drywall-process-6-1067w.webp"
+    ],
+    "width": 1067
+  },
+  "gallery-handyman-after-1.jpg": {
+    "height": 1067,
+    "sha256": "c0111b0754906d56e8b342914a736daa89be5d417fd7453da374ada42cefc291",
+    "variants": [
+      "gallery-handyman-after-1-480w.webp",
+      "gallery-handyman-after-1-800w.webp",
+      "gallery-handyman-after-1-1200w.webp",
+      "gallery-handyman-after-1-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "gallery-handyman-after-2.jpg": {
+    "height": 1068,
+    "sha256": "ae6ce211c8157a6b6290332f70b8561367a19ce5153fa0443044fcd1f1505a1f",
+    "variants": [
+      "gallery-handyman-after-2-480w.webp",
+      "gallery-handyman-after-2-800w.webp",
+      "gallery-handyman-after-2-1200w.webp",
+      "gallery-handyman-after-2-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "gallery-handyman-after-3.jpg": {
+    "height": 1067,
+    "sha256": "484730c6d6c069a47b59d11626660346ff8a013202b2644fa18f52072bce0732",
+    "variants": [
+      "gallery-handyman-after-3-480w.webp",
+      "gallery-handyman-after-3-800w.webp",
+      "gallery-handyman-after-3-1200w.webp",
+      "gallery-handyman-after-3-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "gallery-handyman-after-4.jpg": {
+    "height": 1067,
+    "sha256": "b0115a7ac7bdfdefeba55b573002665c15a7b115bdefae3b2d0314bd906c8e2f",
+    "variants": [
+      "gallery-handyman-after-4-480w.webp",
+      "gallery-handyman-after-4-800w.webp",
+      "gallery-handyman-after-4-1200w.webp",
+      "gallery-handyman-after-4-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "gallery-handyman-after-5.jpg": {
+    "height": 1067,
+    "sha256": "e6a6bce9bfee8124454abe021bac144aa2c1a1d9718fca914ac132b0840a4b4d",
+    "variants": [
+      "gallery-handyman-after-5-480w.webp",
+      "gallery-handyman-after-5-800w.webp",
+      "gallery-handyman-after-5-1200w.webp",
+      "gallery-handyman-after-5-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "gallery-handyman-before-1.jpg": {
+    "height": 1600,
+    "sha256": "296745f8e36130a9cb6910b15b311424d6bcd440657f650d1c85e8d02977057c",
+    "variants": [
+      "gallery-handyman-before-1-480w.webp",
+      "gallery-handyman-before-1-800w.webp",
+      "gallery-handyman-before-1-1067w.webp"
+    ],
+    "width": 1067
+  },
+  "gallery-handyman-before-2.jpg": {
+    "height": 1600,
+    "sha256": "f434fd3e55f0626d40bd53a6470e8cfa488a37d03af367e138c7d34b1d6f88ff",
+    "variants": [
+      "gallery-handyman-before-2-480w.webp",
+      "gallery-handyman-before-2-800w.webp",
+      "gallery-handyman-before-2-1199w.webp"
+    ],
+    "width": 1199
+  },
+  "gallery-handyman-process-1.jpg": {
+    "height": 1068,
+    "sha256": "2594d6d221fbb834bb6f63e978b06aa1c3452cfcb36a87445159e8426c2f4040",
+    "variants": [
+      "gallery-handyman-process-1-480w.webp",
+      "gallery-handyman-process-1-800w.webp",
+      "gallery-handyman-process-1-1200w.webp",
+      "gallery-handyman-process-1-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "gallery-handyman-process-2.jpg": {
+    "height": 1067,
+    "sha256": "f9c0b39e5f534be9c33e3632a947bc319896c811176e79c8db2b05735d9c9dc2",
+    "variants": [
+      "gallery-handyman-process-2-480w.webp",
+      "gallery-handyman-process-2-800w.webp",
+      "gallery-handyman-process-2-1200w.webp",
+      "gallery-handyman-process-2-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "gallery-office-after-1.jpg": {
+    "height": 1067,
+    "sha256": "839ce66887c025fac0496236eb7ea76b518935c35251c561356d8252b25105e8",
+    "variants": [
+      "gallery-office-after-1-480w.webp",
+      "gallery-office-after-1-800w.webp",
+      "gallery-office-after-1-1200w.webp",
+      "gallery-office-after-1-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "gallery-office-after-2.jpg": {
+    "height": 1068,
+    "sha256": "07725102c558b9571b487b37c8499143f66e06fc900de661d3fae42dbec51680",
+    "variants": [
+      "gallery-office-after-2-480w.webp",
+      "gallery-office-after-2-800w.webp",
+      "gallery-office-after-2-1200w.webp",
+      "gallery-office-after-2-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "gallery-office-after-3.jpg": {
+    "height": 1068,
+    "sha256": "8f5e69d09650a0e32e2e710b95e24365aa691421b5ba46043ad87d25ed2fffee",
+    "variants": [
+      "gallery-office-after-3-480w.webp",
+      "gallery-office-after-3-800w.webp",
+      "gallery-office-after-3-1200w.webp",
+      "gallery-office-after-3-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "gallery-office-before-1.jpg": {
+    "height": 1600,
+    "sha256": "a48ef975fc272088fffc8de989bf17e040d7e011e47dd9f78e9be17f4e3397a9",
+    "variants": [
+      "gallery-office-before-1-480w.webp",
+      "gallery-office-before-1-800w.webp",
+      "gallery-office-before-1-1067w.webp"
+    ],
+    "width": 1067
+  },
+  "gallery-office-before-2.jpg": {
+    "height": 900,
+    "sha256": "50bdd21726b79e03ad9d6dd050715d5f90bad5b4f654ff3dbcdcafa95a8459cc",
+    "variants": [
+      "gallery-office-before-2-480w.webp",
+      "gallery-office-before-2-800w.webp",
+      "gallery-office-before-2-1200w.webp",
+      "gallery-office-before-2-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "gallery-office-process-1.jpg": {
+    "height": 1068,
+    "sha256": "89384d3a0b723c1f01e15ec496f85a64e5d0d682081e71f900dc4f672766e203",
+    "variants": [
+      "gallery-office-process-1-480w.webp",
+      "gallery-office-process-1-800w.webp",
+      "gallery-office-process-1-1200w.webp",
+      "gallery-office-process-1-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "gallery-painting-before-1.jpg": {
+    "height": 900,
+    "sha256": "7284f03249aa9a18a5c5db245f1858e0c60dc34c7c491b419201f697059d7803",
+    "variants": [
+      "gallery-painting-before-1-480w.webp",
+      "gallery-painting-before-1-800w.webp",
+      "gallery-painting-before-1-1200w.webp",
+      "gallery-painting-before-1-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "gallery-painting-before-2.jpg": {
+    "height": 1067,
+    "sha256": "ee6e2229c6780d573ba2f65064ebc7d517d4c43d52a9f5d24de0bf277a84a3c5",
+    "variants": [
+      "gallery-painting-before-2-480w.webp",
+      "gallery-painting-before-2-800w.webp",
+      "gallery-painting-before-2-1200w.webp",
+      "gallery-painting-before-2-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "gallery-painting-process-1.jpg": {
+    "height": 1068,
+    "sha256": "077b123810fcc5dd49b50656eddd13992047136fc65a7c15c4dc3d94da668527",
+    "variants": [
+      "gallery-painting-process-1-480w.webp",
+      "gallery-painting-process-1-800w.webp",
+      "gallery-painting-process-1-1200w.webp",
+      "gallery-painting-process-1-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "gallery-painting-process-2.jpg": {
+    "height": 1600,
+    "sha256": "6d09276445736211f794a61d1fe3fb576f866afda6b46bb770e26a687921e035",
+    "variants": [
+      "gallery-painting-process-2-480w.webp",
+      "gallery-painting-process-2-800w.webp",
+      "gallery-painting-process-2-1067w.webp"
+    ],
+    "width": 1067
+  },
+  "gallery-painting-process-3.jpg": {
+    "height": 1600,
+    "sha256": "d4afc505c640de35dfda0280431a2ef40cb47dedb1398b1a7f11b3fdbc0b7ef1",
+    "variants": [
+      "gallery-painting-process-3-480w.webp",
+      "gallery-painting-process-3-800w.webp",
+      "gallery-painting-process-3-1067w.webp"
+    ],
+    "width": 1067
+  },
+  "gallery-painting-process-4.jpg": {
+    "height": 1206,
+    "sha256": "e4fb7c48f86dd636f41752b9353f08e0fb26cf47b7bf292dc789f79d2db51792",
+    "variants": [
+      "gallery-painting-process-4-480w.webp",
+      "gallery-painting-process-4-800w.webp",
+      "gallery-painting-process-4-1200w.webp",
+      "gallery-painting-process-4-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "garden-maintenance-hedge-trimming.jpg": {
+    "height": 1067,
+    "sha256": "67299dc973e9c087c9b222b2e643375fafe24a5de84b98005c7bb12fc62ff1cb",
+    "variants": [
+      "garden-maintenance-hedge-trimming-480w.webp",
+      "garden-maintenance-hedge-trimming-800w.webp",
+      "garden-maintenance-hedge-trimming-1200w.webp",
+      "garden-maintenance-hedge-trimming-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "garden-maintenance-hero-garden.jpg": {
+    "height": 1067,
+    "sha256": "c655f42bff06fb97d02daf0bfbde2e47edb6c67f1702fa87feb902b222e5cb37",
+    "variants": [
+      "garden-maintenance-hero-garden-480w.webp",
+      "garden-maintenance-hero-garden-800w.webp",
+      "garden-maintenance-hero-garden-1200w.webp",
+      "garden-maintenance-hero-garden-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "garden-maintenance-lawn-trimming.jpg": {
+    "height": 1067,
+    "sha256": "f61595df7f813a7b7e8ad8c38314cd007cd2556aa0d0da55e2463bbe268ccc89",
+    "variants": [
+      "garden-maintenance-lawn-trimming-480w.webp",
+      "garden-maintenance-lawn-trimming-800w.webp",
+      "garden-maintenance-lawn-trimming-1200w.webp",
+      "garden-maintenance-lawn-trimming-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "garden-maintenance-leaf-cleanup.jpg": {
+    "height": 1600,
+    "sha256": "e00a64d48155a279db8b4961a8fc1d9c14141dc94e46c7faf77a468ce1f0f284",
+    "variants": [
+      "garden-maintenance-leaf-cleanup-480w.webp",
+      "garden-maintenance-leaf-cleanup-800w.webp",
+      "garden-maintenance-leaf-cleanup-1067w.webp"
+    ],
+    "width": 1067
+  },
+  "garden-maintenance-residential-front-garden.jpg": {
+    "height": 1062,
+    "sha256": "ccbf7e7fd803584c1fbd97b99752313a0ac080a45f13ee87bb8ae0864dff36e9",
+    "variants": [
+      "garden-maintenance-residential-front-garden-480w.webp",
+      "garden-maintenance-residential-front-garden-800w.webp",
+      "garden-maintenance-residential-front-garden-1200w.webp",
+      "garden-maintenance-residential-front-garden-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "garden-maintenance-residential-hedge.jpg": {
+    "height": 1483,
+    "sha256": "867ecc05351888d5168f98105887b57ad62557e2870ab63bf77b1b470afc55fe",
+    "variants": [
+      "garden-maintenance-residential-hedge-480w.webp",
+      "garden-maintenance-residential-hedge-800w.webp",
+      "garden-maintenance-residential-hedge-1200w.webp",
+      "garden-maintenance-residential-hedge-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "handyman-before-matched.jpg": {
+    "height": 1067,
+    "sha256": "58c2ba1d37fb06f69383dd35e53ca334912333420eec8273675fbf8914bfd7dd",
+    "variants": [
+      "handyman-before-matched-480w.webp",
+      "handyman-before-matched-800w.webp",
+      "handyman-before-matched-1200w.webp",
+      "handyman-before-matched-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "handyman-services-drywall-drill.jpg": {
+    "height": 1067,
+    "sha256": "676678cbe86c0baf97453a2f368fd521704d6b3fdfa1ce9e482f3ee1679eea13",
+    "variants": [
+      "handyman-services-drywall-drill-480w.webp",
+      "handyman-services-drywall-drill-800w.webp",
+      "handyman-services-drywall-drill-1200w.webp",
+      "handyman-services-drywall-drill-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "handyman-services-furniture-assembly.jpg": {
+    "height": 1067,
+    "sha256": "20d089a4843ca61c8a67b9dcd250b83113fea8da42404a9fd00287facad42691",
+    "variants": [
+      "handyman-services-furniture-assembly-480w.webp",
+      "handyman-services-furniture-assembly-800w.webp",
+      "handyman-services-furniture-assembly-1200w.webp",
+      "handyman-services-furniture-assembly-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "handyman-services-hero-drilling.jpg": {
+    "height": 1600,
+    "sha256": "6e437c0233982153d423a6f8a500c4ff213c0b60980d6c15ec4884e36b0bb5fc",
+    "variants": [
+      "handyman-services-hero-drilling-480w.webp",
+      "handyman-services-hero-drilling-800w.webp",
+      "handyman-services-hero-drilling-1067w.webp"
+    ],
+    "width": 1067
+  },
+  "handyman-services-wall-fixtures.jpg": {
+    "height": 900,
+    "sha256": "378c46a09239abd5bba037ed380e50c1009c0d5b38f2bcff0ac3b86d4041fd23",
+    "variants": [
+      "handyman-services-wall-fixtures-480w.webp",
+      "handyman-services-wall-fixtures-800w.webp",
+      "handyman-services-wall-fixtures-1200w.webp",
+      "handyman-services-wall-fixtures-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "office-before-touchup-matched.jpg": {
+    "height": 1067,
+    "sha256": "4ec7fdb679ff4e17a0b800d75ec093395169d9cdd32baf0099b5794d923e3918",
+    "variants": [
+      "office-before-touchup-matched-480w.webp",
+      "office-before-touchup-matched-800w.webp",
+      "office-before-touchup-matched-1200w.webp",
+      "office-before-touchup-matched-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "office-finished-1.jpg": {
+    "height": 1067,
+    "sha256": "611d7e5c8bdfcdd253f8e0dd17fd07f445b3b3425013adce0e34d0a07b484453",
+    "variants": [
+      "office-finished-1-480w.webp",
+      "office-finished-1-800w.webp",
+      "office-finished-1-1200w.webp",
+      "office-finished-1-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "office-finished-2.jpg": {
+    "height": 1067,
+    "sha256": "d54b3adbb552d95a2662164044a19b8c66f84743362349c725fd62a139389f49",
+    "variants": [
+      "office-finished-2-480w.webp",
+      "office-finished-2-800w.webp",
+      "office-finished-2-1200w.webp",
+      "office-finished-2-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "office-finished-3.jpg": {
+    "height": 1067,
+    "sha256": "32c878573addbd492e6518e614369dab5fc3f4946656ff008cc58943ffab1f63",
+    "variants": [
+      "office-finished-3-480w.webp",
+      "office-finished-3-800w.webp",
+      "office-finished-3-1200w.webp",
+      "office-finished-3-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "office-process-wall-touchup.jpg": {
+    "height": 1067,
+    "sha256": "78cf77a4b6f505ac2b42965af3ec8e3fd71ee2a9ee428a14020f683e92137d4d",
+    "variants": [
+      "office-process-wall-touchup-480w.webp",
+      "office-process-wall-touchup-800w.webp",
+      "office-process-wall-touchup-1200w.webp",
+      "office-process-wall-touchup-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "paint-showcase-galaxy-night-mural.jpg": {
+    "height": 1067,
+    "sha256": "aefe13f7d90358e1036239c58fdf3531819f6d27905245f461c4d4be9a6db9fb",
+    "variants": [
+      "paint-showcase-galaxy-night-mural-480w.webp",
+      "paint-showcase-galaxy-night-mural-800w.webp",
+      "paint-showcase-galaxy-night-mural-1200w.webp",
+      "paint-showcase-galaxy-night-mural-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "painting-before-matched.jpg": {
+    "height": 1067,
+    "sha256": "ef951ac84086c8a91657b4b4e4fd1cf76518ebd3d12e73297f009a09dbfd3174",
+    "variants": [
+      "painting-before-matched-480w.webp",
+      "painting-before-matched-800w.webp",
+      "painting-before-matched-1200w.webp",
+      "painting-before-matched-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "painting-wall-repairs-apartment-painting.jpg": {
+    "height": 1600,
+    "sha256": "bca0d72d42727e61ab5a5d1977823c5b4d4cc5ab32f54ca4fa3e6e7028148823",
+    "variants": [
+      "painting-wall-repairs-apartment-painting-480w.webp",
+      "painting-wall-repairs-apartment-painting-800w.webp",
+      "painting-wall-repairs-apartment-painting-1068w.webp"
+    ],
+    "width": 1068
+  },
+  "painting-wall-repairs-hero-roller.jpg": {
+    "height": 1600,
+    "sha256": "a071c33e2b65779f68b997b20e08be25647802d0473ffc51a21a416536bb3f74",
+    "variants": [
+      "painting-wall-repairs-hero-roller-480w.webp",
+      "painting-wall-repairs-hero-roller-800w.webp",
+      "painting-wall-repairs-hero-roller-1068w.webp"
+    ],
+    "width": 1068
+  },
+  "painting-wall-repairs-plastering.jpg": {
+    "height": 1600,
+    "sha256": "e04b71221608f9a79128b8543263c79cedcf87ca540342008701ea7d3cbbdd73",
+    "variants": [
+      "painting-wall-repairs-plastering-480w.webp",
+      "painting-wall-repairs-plastering-800w.webp",
+      "painting-wall-repairs-plastering-1068w.webp"
+    ],
+    "width": 1068
+  },
+  "painting-wall-repairs-roller-detail.jpg": {
+    "height": 1600,
+    "sha256": "2f55117b2380471a4f76dd1c0ba33175a07d56fa900a8ab370d1d878096642c8",
+    "variants": [
+      "painting-wall-repairs-roller-detail-480w.webp",
+      "painting-wall-repairs-roller-detail-800w.webp",
+      "painting-wall-repairs-roller-detail-1200w.webp"
+    ],
+    "width": 1200
+  },
+  "painting-wall-repairs-spackle-smoothing.jpg": {
+    "height": 1068,
+    "sha256": "e975d54bc64bc40468acee2387869ff4ad2ae240f627c8d6d39de9840abcd194",
+    "variants": [
+      "painting-wall-repairs-spackle-smoothing-480w.webp",
+      "painting-wall-repairs-spackle-smoothing-800w.webp",
+      "painting-wall-repairs-spackle-smoothing-1200w.webp",
+      "painting-wall-repairs-spackle-smoothing-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "painting-wall-repairs-trowel-finish.jpg": {
+    "height": 1600,
+    "sha256": "bfdbe92e1847868ccb2ba84f65517dd396c38aef01cd26dfade6a4ea6dff020f",
+    "variants": [
+      "painting-wall-repairs-trowel-finish-480w.webp",
+      "painting-wall-repairs-trowel-finish-800w.webp",
+      "painting-wall-repairs-trowel-finish-1068w.webp"
+    ],
+    "width": 1068
+  },
+  "property-maintenance-drywall-sanding.jpg": {
+    "height": 1067,
+    "sha256": "39a6603c0ad71f25267d3403ff4a6ce330083a5582e7e0d71743eea72398788f",
+    "variants": [
+      "property-maintenance-drywall-sanding-480w.webp",
+      "property-maintenance-drywall-sanding-800w.webp",
+      "property-maintenance-drywall-sanding-1200w.webp",
+      "property-maintenance-drywall-sanding-1600w.webp"
+    ],
+    "width": 1600
+  },
+  "property-maintenance-hero-painting.jpg": {
+    "height": 1067,
+    "sha256": "1681def5e845d274781085a9298f90cfa2111ea812a982de486382bf81d3baa1",
+    "variants": [
+      "property-maintenance-hero-painting-480w.webp",
+      "property-maintenance-hero-painting-800w.webp",
+      "property-maintenance-hero-painting-1200w.webp",
+      "property-maintenance-hero-painting-1600w.webp"
+    ],
+    "width": 1600
+  }
+}
