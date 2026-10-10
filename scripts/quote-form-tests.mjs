@@ -256,6 +256,9 @@ assert.match(scriptSource, /const initHomePage = \(\) => \{/, "the homepage must
 const initHomePageBody = scriptSource.match(/const initHomePage = \(\) => \{([\s\S]*?)\n {2}\};/)?.[1];
 assert.ok(initHomePageBody, "could not locate initHomePage body to inspect");
 assert.match(initHomePageBody, /bindQuoteForms\(\);/, "initHomePage must bind the quote form directly, with no readiness gate needed");
+// The home hero figure is styled as zoomable (data-hero-lightbox, cursor: zoom-in); without
+// this call it looked clickable but did nothing.
+assert.match(initHomePageBody, /bindHeroLightbox\(\);/, "initHomePage must bind the hero image lightbox");
 assert.doesNotMatch(fs.readFileSync("index.html", "utf8"), /<script[^>]*script-core/, "index.html must not load script-core.js");
 assert.doesNotMatch(fs.readFileSync("hu/index.html", "utf8"), /<script[^>]*script-core/, "hu/index.html must not load script-core.js");
 assert.equal(fs.existsSync("script-core.js"), false, "script-core.js must be deleted, not merely stop being referenced");

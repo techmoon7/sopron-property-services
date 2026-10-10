@@ -1,253 +1,261 @@
-import fs from "node:fs";
-import path from "node:path";
-
-const root = process.cwd();
-const site = "https://sopronpropertyservices.hu";
-const routes = {
-  home: { de: "/", hu: "/hu/" },
-  maintenance: { de: "/property-maintenance-sopron.html", hu: "/hu/ingatlan-karbantartas-sopron.html" },
-  handyman: { de: "/handyman-services-sopron.html", hu: "/hu/ezermester-sopron.html" },
-  painting: { de: "/painting-wall-repairs-sopron.html", hu: "/hu/szobafestes-faljavitas-sopron.html" },
-  gardde: { de: "/garden-maintenance-sopron.html", hu: "/hu/kertfenntartas-sopron.html" },
-  cleaning: { de: "/cleaning-services-sopron.html", hu: "/hu/takaritas-sopron.html" },
-  airbnb: { de: "/airbnb-property-maintenance-sopron.html", hu: "/hu/airbnb-karbantartas-sopron.html" },
-  foreignOwners: {
-    de: "/property-management-for-foreign-owners-sopron.html",
-    hu: "/hu/ingatlankezeles-kulfoldi-tulajdonosoknak-sopron.html",
-  },
-  impresszum: { de: "/impresszum.html", hu: "/hu/impresszum.html" },
-};
-
-const pages = Object.entries(routes).flatMap(([key, value]) =>
-  ["de", "hu"].map((lang) => {
-    const urlPath = value[lang];
-    const file =
-      urlPath === "/"
-        ? "index.html"
-        : urlPath === "/hu/"
-          ? "hu/index.html"
-          : urlPath.replace(/^\//, "");
-    return { key, lang, path: urlPath, file, url: `${site}${urlPath}` };
-  })
-);
-
-const errors = [];
-const fail = (message) => errors.push(message);
-const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
-const attr = (tag, name) => tag.match(new RegExp(`\\s${name}=["']([^"']*)["']`, "i"))?.[1] || "";
-const tags = (html, pattern) => [...html.matchAll(pattern)].map((match) => match[0]);
-const contentAttr = (html, selector) => html.match(selector)?.[1] || "";
-const stripTags = (html) => html.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<style[\s\S]*?<\/style>/gi, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-
-const decodeEntities = (text) =>
-  text
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
-    .replace(/&([a-z]+);/gi, (entity, name) => ({ eacute: "é", aacute: "á", iacute: "í", oacute: "ó", uacute: "ú", ouml: "ö", uuml: "ü" })[name] || entity);
-const normalizeText = (text) => decodeEntities(text).replace(/\s+/g, " ").trim();
-const languages = Object.keys(routes.home);
-const defaultLanguage = languages[0];
-const alternatesByUrl = new Map();
-
-const routeByPath = new Map();
-pages.forEach((page) => {
-  routeByPath.set(page.path, page);
-  if (page.path === "/") routeByPath.set("/index.html", page);
-  if (page.path === "/hu/") routeByPath.set("/hu/index.html", page);
-});
-
-const internalFileForHref = (fromFile, href) => {
-  if (!href || href.startsWith("#")) return null;
-  if (/^(tel:|mailto:|sms:|whatsapp:|javascript:)/i.test(href)) return null;
-  if (/^https?:\/\//i.test(href) && !href.startsWith(site)) return null;
-
-  let raw = href.startsWith(site) ? href.slice(site.length) || "/" : href;
-  raw = raw.split("#")[0].split("?")[0];
-  if (!raw) return null;
-
-  if (raw.startsWith("/")) {
-    const route = routeByPath.get(raw);
-    if (route) return route.file;
-    return raw.replace(/^\//, "");
-  }
-
-  const resolved = path
-    .normalize(path.join(path.dirname(fromFile), raw))
-    .replaceAll(path.sep, "/");
-  const route = [...routeByPath.values()].find((page) => page.file === resolved);
-  return route?.file || resolved;
-};
-
-for (const page of pages) {
-  if (!fs.existsSync(path.join(root, page.file))) fail(`${page.file}: file missing`);
-  const html = read(page.file);
-  const head = html.match(/<head[\s\S]*?<\/head>/i)?.[0] || "";
-  const body = html.match(/<body[\s\S]*?<\/body>/i)?.[0] || "";
-
-  const htmlTag = html.match(/<html[^>]*>/i)?.[0] || "";
-  if (attr(htmlTag, "lang") !== page.lang) fail(`${page.file}: html lang is not ${page.lang}`);
-  if (attr(htmlTag, "data-page-language") !== page.lang) fail(`${page.file}: data-page-language is not ${page.lang}`);
-
-  const titleCount = tags(head, /<title[\s\S]*?<\/title>/gi).length;
-  if (titleCount !== 1) fail(`${page.file}: expected exactly one title, found ${titleCount}`);
-  const title = contentAttr(head, /<title>([\s\S]*?)<\/title>/i);
-  if (!title.trim()) fail(`${page.file}: title is empty`);
-
-  const descriptions = tags(head, /<meta\s+name=["']description["'][^>]*>/gi);
-  if (descriptions.length !== 1) fail(`${page.file}: expected exactly one meta description, found ${descriptions.length}`);
-  if (!attr(descriptions[0] || "", "content").trim()) fail(`${page.file}: meta description is empty`);
-  if (/<meta\s+name=["']keywords["']/i.test(head)) fail(`${page.file}: meta keywords must not be present`);
-
-  const robots = tags(head, /<meta\s+name=["']robots["'][^>]*>/gi);
-  if (robots.length !== 1 || !/index,\s*follow/i.test(attr(robots[0] || "", "content"))) fail(`${page.file}: robots meta must be index, follow`);
-
-  const canonicals = tags(head, /<link\s+rel=["']canonical["'][^>]*>/gi);
-  if (canonicals.length !== 1 || attr(canonicals[0] || "", "href") !== page.url) fail(`${page.file}: canonical mismatch`);
-
-  const pageAlternates = {};
-  for (const tag of tags(head, /<link\s+rel=["']alternate["'][^>]*hreflang=["'][^"']+["'][^>]*>/gi)) {
-    pageAlternates[attr(tag, "hreflang")] = attr(tag, "href");
-  }
-  alternatesByUrl.set(page.url, pageAlternates);
-  for (const lang of languages) {
-    if (pageAlternates[lang] !== `${site}${routes[page.key][lang]}`) fail(`${page.file}: missing ${lang} hreflang`);
-  }
-  if (pageAlternates["x-default"] !== `${site}${routes[page.key][defaultLanguage]}`) fail(`${page.file}: missing x-default hreflang`);
-
-  const h1s = tags(body, /<h1\b[\s\S]*?<\/h1>/gi);
-  if (h1s.length !== 1) fail(`${page.file}: expected exactly one H1, found ${h1s.length}`);
-  if (h1s[0] && !stripTags(h1s[0])) fail(`${page.file}: H1 is empty`);
-
-  const jsonScripts = [...head.matchAll(/<script\s+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)].map((match) => match[1]);
-  if (!jsonScripts.length && page.key !== "impresszum") fail(`${page.file}: missing JSON-LD`);
-  const jsonTypes = [];
-  const graphNodes = [];
-  for (const jsonText of jsonScripts) {
-    try {
-      const parsed = JSON.parse(jsonText);
-      const graph = parsed["@graph"] || [parsed];
-      graph.forEach((node) => {
-        graphNodes.push(node);
-        [].concat(node["@type"]).forEach((type) => jsonTypes.push(type));
-      });
-    } catch (error) {
-      fail(`${page.file}: invalid JSON-LD (${error.message})`);
-    }
-  }
-  const businessTypes = ["LocalBusiness", "HomeAndConstructionBusiness"];
-  const business = graphNodes.find((node) => [].concat(node["@type"]).some((type) => businessTypes.includes(type)));
-  if (page.key === "impresszum") {
-    // Legal notice page: its content is maintained separately and carries no schema.
-  } else {
-    if (!business) fail(`${page.file}: missing LocalBusiness / HomeAndConstructionBusiness schema`);
-    else {
-      for (const field of ["name", "url", "telephone", "email", "description", "areaServed"]) {
-        const value = business[field];
-        if (!value || (Array.isArray(value) && !value.length)) fail(`${page.file}: business schema missing ${field}`);
-      }
-      if (business.url !== `${site}/`) fail(`${page.file}: business schema url must be the site root`);
-      if (business.address) fail(`${page.file}: business schema must not contain an address (none is published)`);
-    }
-    for (const node of graphNodes) {
-      if (node["@type"] === "Service" && node.inLanguage && !String(node.inLanguage).startsWith(page.lang)) {
-        fail(`${page.file}: Service inLanguage ${node.inLanguage} does not match page language ${page.lang}`);
-      }
-    }
-  }
-  if (page.key === "home") {
-    if (!jsonTypes.includes("WebSite")) fail(`${page.file}: homepage missing WebSite schema`);
-  } else if (page.key !== "impresszum") {
-    if (!jsonTypes.includes("Service")) fail(`${page.file}: service page missing Service schema`);
-    if (!jsonTypes.includes("BreadcrumbList")) fail(`${page.file}: service page missing BreadcrumbList schema`);
-    if (/<details\b[^>]*class=["'][^"']*faq/i.test(body) && !jsonTypes.includes("FAQPage")) {
-      fail(`${page.file}: visible FAQ exists but FAQPage schema is missing`);
-    }
-  }
-  // Every FAQ entry in the structured data must be visible on the page in the page language.
-  const visibleText = normalizeText(
-    stripTags(body.replace(/<span data-lang-panel="([a-z-]+)"[^>]*>[\s\S]*?<\/span>/gi, (span, lang) => (lang === page.lang ? span : " ")))
-  );
-  for (const node of graphNodes.filter((item) => item["@type"] === "FAQPage")) {
-    for (const question of node.mainEntity || []) {
-      if (!visibleText.includes(normalizeText(question.name || ""))) fail(`${page.file}: FAQ schema question not visible: ${question.name}`);
-      const answer = normalizeText(question.acceptedAnswer?.text || "");
-      if (!answer || !visibleText.includes(answer)) fail(`${page.file}: FAQ schema answer not visible for: ${question.name}`);
-    }
-  }
-
-  for (const link of tags(html, /<a\b[^>]*href=["'][^"']*["'][^>]*>/gi)) {
-    const href = attr(link, "href");
-    if (!href || href === "#") fail(`${page.file}: empty or bare hash link`);
-    const target = internalFileForHref(page.file, href);
-    if (target && !fs.existsSync(path.join(root, target))) fail(`${page.file}: broken internal href ${href} -> ${target}`);
-  }
-
-  for (const image of tags(html, /<img\b[^>]*>/gi)) {
-    const isDecorative = attr(image, "aria-hidden") === "true";
-    const hasAltAttribute = /\salt=["']/.test(image);
-    if (!hasAltAttribute && !isDecorative) fail(`${page.file}: image missing alt attribute`);
-    const src = attr(image, "src");
-    const target = internalFileForHref(page.file, src);
-    if (target && !fs.existsSync(path.join(root, target))) fail(`${page.file}: missing local image ${src} -> ${target}`);
-    for (const candidate of attr(image, "srcset").split(",").map((entry) => entry.trim().split(/\s+/)[0]).filter(Boolean)) {
-      const candidateFile = internalFileForHref(page.file, candidate);
-      if (candidateFile && !fs.existsSync(path.join(root, candidateFile))) fail(`${page.file}: missing srcset image ${candidate}`);
-    }
-  }
-}
-
-for (const [url, alternates] of alternatesByUrl) {
-  for (const [lang, target] of Object.entries(alternates)) {
-    if (lang === "x-default") continue;
-    const back = alternatesByUrl.get(target);
-    if (!back) fail(`${url}: hreflang ${lang} points to unknown page ${target}`);
-    else if (!Object.values(back).includes(url)) fail(`${url}: hreflang ${lang} -> ${target} is not reciprocal`);
-  }
-}
-
-const sitemap = read("sitemap.xml");
-if (!sitemap.startsWith('<?xml version="1.0" encoding="UTF-8"?>')) fail("sitemap.xml: missing XML declaration");
-{
-  const stack = [];
-  const allowed = new Set(["urlset", "url", "loc", "lastmod", "changefreq", "priority"]);
-  for (const match of sitemap.replace(/^<\?xml[^>]*\?>/, "").matchAll(/<(\/?)([a-zA-Z]+)[^>]*?(\/?)>/g)) {
-    const [, closing, name, selfClosing] = match;
-    if (!allowed.has(name)) fail(`sitemap.xml: unexpected element <${name}>`);
-    if (selfClosing) continue;
-    if (!closing) stack.push(name);
-    else if (stack.pop() !== name) fail(`sitemap.xml: mismatched closing tag </${name}>`);
-  }
-  if (stack.length) fail(`sitemap.xml: unclosed elements ${stack.join(", ")}`);
-  if (/&(?!amp;|lt;|gt;|quot;|apos;)/.test(sitemap)) fail("sitemap.xml: unescaped ampersand");
-  for (const match of sitemap.matchAll(/<lastmod>(.*?)<\/lastmod>/g)) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(match[1])) fail(`sitemap.xml: invalid lastmod ${match[1]}`);
-  }
-  if ((sitemap.match(/<url>/g) || []).length !== (sitemap.match(/<loc>/g) || []).length) fail("sitemap.xml: every <url> needs exactly one <loc>");
-}
-const sitemapUrls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
-const expectedUrls = pages.map((page) => page.url);
-const duplicateUrls = sitemapUrls.filter((url, index) => sitemapUrls.indexOf(url) !== index);
-if (duplicateUrls.length) fail(`sitemap.xml: duplicate URLs: ${duplicateUrls.join(", ")}`);
-for (const expected of expectedUrls) {
-  if (!sitemapUrls.includes(expected)) fail(`sitemap.xml: missing ${expected}`);
-}
-for (const url of sitemapUrls) {
-  if (!expectedUrls.includes(url)) fail(`sitemap.xml: unexpected ${url}`);
-}
-
-const robots = read("robots.txt");
-if (!/Sitemap:\s*https:\/\/sopronpropertyservices\.hu\/sitemap\.xml/i.test(robots)) fail("robots.txt: missing sitemap directive");
-if (/Disallow:\s*\/hu/i.test(robots)) fail("robots.txt: /hu is blocked");
-
-if (errors.length) {
-  console.error(`SEO audit failed with ${errors.length} issue(s):`);
-  errors.forEach((error) => console.error(`- ${error}`));
-  process.exit(1);
-}
-
-console.log(`SEO audit passed for ${pages.length} indexable pages.`);
+import fs from "node:fs";
+import path from "node:path";
+
+const root = process.cwd();
+const site = "https://sopronpropertyservices.hu";
+const routes = {
+  home: { de: "/", hu: "/hu/" },
+  maintenance: { de: "/property-maintenance-sopron.html", hu: "/hu/ingatlan-karbantartas-sopron.html" },
+  handyman: { de: "/handyman-services-sopron.html", hu: "/hu/ezermester-sopron.html" },
+  painting: { de: "/painting-wall-repairs-sopron.html", hu: "/hu/szobafestes-faljavitas-sopron.html" },
+  gardde: { de: "/garden-maintenance-sopron.html", hu: "/hu/kertfenntartas-sopron.html" },
+  cleaning: { de: "/cleaning-services-sopron.html", hu: "/hu/takaritas-sopron.html" },
+  airbnb: { de: "/airbnb-property-maintenance-sopron.html", hu: "/hu/airbnb-karbantartas-sopron.html" },
+  foreignOwners: {
+    de: "/property-management-for-foreign-owners-sopron.html",
+    hu: "/hu/ingatlankezeles-kulfoldi-tulajdonosoknak-sopron.html",
+  },
+  impresszum: { de: "/impresszum.html", hu: "/hu/impresszum.html" },
+};
+
+const pages = Object.entries(routes).flatMap(([key, value]) =>
+  ["de", "hu"].map((lang) => {
+    const urlPath = value[lang];
+    const file =
+      urlPath === "/"
+        ? "index.html"
+        : urlPath === "/hu/"
+          ? "hu/index.html"
+          : urlPath.replace(/^\//, "");
+    return { key, lang, path: urlPath, file, url: `${site}${urlPath}` };
+  })
+);
+
+const errors = [];
+const fail = (message) => errors.push(message);
+const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
+const attr = (tag, name) => tag.match(new RegExp(`\\s${name}=["']([^"']*)["']`, "i"))?.[1] || "";
+const tags = (html, pattern) => [...html.matchAll(pattern)].map((match) => match[0]);
+const contentAttr = (html, selector) => html.match(selector)?.[1] || "";
+const stripTags = (html) => html.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<style[\s\S]*?<\/style>/gi, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+
+const decodeEntities = (text) =>
+  text
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
+    .replace(/&([a-z]+);/gi, (entity, name) => ({ eacute: "é", aacute: "á", iacute: "í", oacute: "ó", uacute: "ú", ouml: "ö", uuml: "ü" })[name] || entity);
+const normalizeText = (text) => decodeEntities(text).replace(/\s+/g, " ").trim();
+const languages = Object.keys(routes.home);
+const defaultLanguage = languages[0];
+const alternatesByUrl = new Map();
+const seenTitles = new Map();
+const seenDescriptions = new Map();
+
+const routeByPath = new Map();
+pages.forEach((page) => {
+  routeByPath.set(page.path, page);
+  if (page.path === "/") routeByPath.set("/index.html", page);
+  if (page.path === "/hu/") routeByPath.set("/hu/index.html", page);
+});
+
+const internalFileForHref = (fromFile, href) => {
+  if (!href || href.startsWith("#")) return null;
+  if (/^(tel:|mailto:|sms:|whatsapp:|javascript:)/i.test(href)) return null;
+  if (/^https?:\/\//i.test(href) && !href.startsWith(site)) return null;
+
+  let raw = href.startsWith(site) ? href.slice(site.length) || "/" : href;
+  raw = raw.split("#")[0].split("?")[0];
+  if (!raw) return null;
+
+  if (raw.startsWith("/")) {
+    const route = routeByPath.get(raw);
+    if (route) return route.file;
+    return raw.replace(/^\//, "");
+  }
+
+  const resolved = path
+    .normalize(path.join(path.dirname(fromFile), raw))
+    .replaceAll(path.sep, "/");
+  const route = [...routeByPath.values()].find((page) => page.file === resolved);
+  return route?.file || resolved;
+};
+
+for (const page of pages) {
+  if (!fs.existsSync(path.join(root, page.file))) fail(`${page.file}: file missing`);
+  const html = read(page.file);
+  const head = html.match(/<head[\s\S]*?<\/head>/i)?.[0] || "";
+  const body = html.match(/<body[\s\S]*?<\/body>/i)?.[0] || "";
+
+  const htmlTag = html.match(/<html[^>]*>/i)?.[0] || "";
+  if (attr(htmlTag, "lang") !== page.lang) fail(`${page.file}: html lang is not ${page.lang}`);
+  if (attr(htmlTag, "data-page-language") !== page.lang) fail(`${page.file}: data-page-language is not ${page.lang}`);
+
+  const titleCount = tags(head, /<title[\s\S]*?<\/title>/gi).length;
+  if (titleCount !== 1) fail(`${page.file}: expected exactly one title, found ${titleCount}`);
+  const title = contentAttr(head, /<title>([\s\S]*?)<\/title>/i);
+  if (!title.trim()) fail(`${page.file}: title is empty`);
+
+  seenTitles.set(title.trim(), [...(seenTitles.get(title.trim()) || []), page.file]);
+  const descriptions = tags(head, /<meta\s+name=["']description["'][^>]*>/gi);
+  const descriptionText = attr(descriptions[0] || "", "content").trim();
+  seenDescriptions.set(descriptionText, [...(seenDescriptions.get(descriptionText) || []), page.file]);
+  if (descriptions.length !== 1) fail(`${page.file}: expected exactly one meta description, found ${descriptions.length}`);
+  if (!attr(descriptions[0] || "", "content").trim()) fail(`${page.file}: meta description is empty`);
+  if (/<meta\s+name=["']keywords["']/i.test(head)) fail(`${page.file}: meta keywords must not be present`);
+
+  const robots = tags(head, /<meta\s+name=["']robots["'][^>]*>/gi);
+  if (robots.length !== 1 || !/index,\s*follow/i.test(attr(robots[0] || "", "content"))) fail(`${page.file}: robots meta must be index, follow`);
+
+  const canonicals = tags(head, /<link\s+rel=["']canonical["'][^>]*>/gi);
+  if (canonicals.length !== 1 || attr(canonicals[0] || "", "href") !== page.url) fail(`${page.file}: canonical mismatch`);
+
+  const pageAlternates = {};
+  for (const tag of tags(head, /<link\s+rel=["']alternate["'][^>]*hreflang=["'][^"']+["'][^>]*>/gi)) {
+    pageAlternates[attr(tag, "hreflang")] = attr(tag, "href");
+  }
+  alternatesByUrl.set(page.url, pageAlternates);
+  for (const lang of languages) {
+    if (pageAlternates[lang] !== `${site}${routes[page.key][lang]}`) fail(`${page.file}: missing ${lang} hreflang`);
+  }
+  if (pageAlternates["x-default"] !== `${site}${routes[page.key][defaultLanguage]}`) fail(`${page.file}: missing x-default hreflang`);
+
+  const h1s = tags(body, /<h1\b[\s\S]*?<\/h1>/gi);
+  if (h1s.length !== 1) fail(`${page.file}: expected exactly one H1, found ${h1s.length}`);
+  if (h1s[0] && !stripTags(h1s[0])) fail(`${page.file}: H1 is empty`);
+
+  const jsonScripts = [...head.matchAll(/<script\s+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)].map((match) => match[1]);
+  if (!jsonScripts.length && page.key !== "impresszum") fail(`${page.file}: missing JSON-LD`);
+  const jsonTypes = [];
+  const graphNodes = [];
+  for (const jsonText of jsonScripts) {
+    try {
+      const parsed = JSON.parse(jsonText);
+      const graph = parsed["@graph"] || [parsed];
+      graph.forEach((node) => {
+        graphNodes.push(node);
+        [].concat(node["@type"]).forEach((type) => jsonTypes.push(type));
+      });
+    } catch (error) {
+      fail(`${page.file}: invalid JSON-LD (${error.message})`);
+    }
+  }
+  const businessTypes = ["LocalBusiness", "HomeAndConstructionBusiness"];
+  const business = graphNodes.find((node) => [].concat(node["@type"]).some((type) => businessTypes.includes(type)));
+  if (page.key === "impresszum") {
+    // Legal notice page: its content is maintained separately and carries no schema.
+  } else {
+    if (!business) fail(`${page.file}: missing LocalBusiness / HomeAndConstructionBusiness schema`);
+    else {
+      for (const field of ["name", "url", "telephone", "email", "description", "areaServed"]) {
+        const value = business[field];
+        if (!value || (Array.isArray(value) && !value.length)) fail(`${page.file}: business schema missing ${field}`);
+      }
+      if (business.url !== `${site}/`) fail(`${page.file}: business schema url must be the site root`);
+      if (business.address) fail(`${page.file}: business schema must not contain an address (none is published)`);
+    }
+    for (const node of graphNodes) {
+      // schema.org: inLanguage is not a property of Service (validator error); the page
+      // language is already given by <html lang> and hreflang.
+      if (node["@type"] === "Service" && "inLanguage" in node) fail(`${page.file}: Service must not carry inLanguage`);
+    }
+  }
+  if (page.key === "home") {
+    if (!jsonTypes.includes("WebSite")) fail(`${page.file}: homepage missing WebSite schema`);
+  } else if (page.key !== "impresszum") {
+    if (!jsonTypes.includes("Service")) fail(`${page.file}: service page missing Service schema`);
+    if (!jsonTypes.includes("BreadcrumbList")) fail(`${page.file}: service page missing BreadcrumbList schema`);
+    if (/<details\b[^>]*class=["'][^"']*faq/i.test(body) && !jsonTypes.includes("FAQPage")) {
+      fail(`${page.file}: visible FAQ exists but FAQPage schema is missing`);
+    }
+  }
+  // Every FAQ entry in the structured data must be visible on the page in the page language.
+  const visibleText = normalizeText(
+    stripTags(body.replace(/<span data-lang-panel="([a-z-]+)"[^>]*>[\s\S]*?<\/span>/gi, (span, lang) => (lang === page.lang ? span : " ")))
+  );
+  for (const node of graphNodes.filter((item) => item["@type"] === "FAQPage")) {
+    for (const question of node.mainEntity || []) {
+      if (!visibleText.includes(normalizeText(question.name || ""))) fail(`${page.file}: FAQ schema question not visible: ${question.name}`);
+      const answer = normalizeText(question.acceptedAnswer?.text || "");
+      if (!answer || !visibleText.includes(answer)) fail(`${page.file}: FAQ schema answer not visible for: ${question.name}`);
+    }
+  }
+
+  for (const link of tags(html, /<a\b[^>]*href=["'][^"']*["'][^>]*>/gi)) {
+    const href = attr(link, "href");
+    if (!href || href === "#") fail(`${page.file}: empty or bare hash link`);
+    const target = internalFileForHref(page.file, href);
+    if (target && !fs.existsSync(path.join(root, target))) fail(`${page.file}: broken internal href ${href} -> ${target}`);
+  }
+
+  for (const image of tags(html, /<img\b[^>]*>/gi)) {
+    const isDecorative = attr(image, "aria-hidden") === "true";
+    const hasAltAttribute = /\salt=["']/.test(image);
+    if (!hasAltAttribute && !isDecorative) fail(`${page.file}: image missing alt attribute`);
+    const src = attr(image, "src");
+    const target = internalFileForHref(page.file, src);
+    if (target && !fs.existsSync(path.join(root, target))) fail(`${page.file}: missing local image ${src} -> ${target}`);
+    for (const candidate of attr(image, "srcset").split(",").map((entry) => entry.trim().split(/\s+/)[0]).filter(Boolean)) {
+      const candidateFile = internalFileForHref(page.file, candidate);
+      if (candidateFile && !fs.existsSync(path.join(root, candidateFile))) fail(`${page.file}: missing srcset image ${candidate}`);
+    }
+  }
+}
+
+for (const [label, seen] of [["title", seenTitles], ["meta description", seenDescriptions]]) {
+  for (const [value, files] of seen) if (files.length > 1) fail(`duplicate ${label} "${value.slice(0, 60)}" on ${files.join(", ")}`);
+}
+for (const [url, alternates] of alternatesByUrl) {
+  for (const [lang, target] of Object.entries(alternates)) {
+    if (lang === "x-default") continue;
+    const back = alternatesByUrl.get(target);
+    if (!back) fail(`${url}: hreflang ${lang} points to unknown page ${target}`);
+    else if (!Object.values(back).includes(url)) fail(`${url}: hreflang ${lang} -> ${target} is not reciprocal`);
+  }
+}
+
+const sitemap = read("sitemap.xml");
+if (!sitemap.startsWith('<?xml version="1.0" encoding="UTF-8"?>')) fail("sitemap.xml: missing XML declaration");
+{
+  const stack = [];
+  const allowed = new Set(["urlset", "url", "loc", "lastmod", "changefreq", "priority"]);
+  for (const match of sitemap.replace(/^<\?xml[^>]*\?>/, "").matchAll(/<(\/?)([a-zA-Z]+)[^>]*?(\/?)>/g)) {
+    const [, closing, name, selfClosing] = match;
+    if (!allowed.has(name)) fail(`sitemap.xml: unexpected element <${name}>`);
+    if (selfClosing) continue;
+    if (!closing) stack.push(name);
+    else if (stack.pop() !== name) fail(`sitemap.xml: mismatched closing tag </${name}>`);
+  }
+  if (stack.length) fail(`sitemap.xml: unclosed elements ${stack.join(", ")}`);
+  if (/&(?!amp;|lt;|gt;|quot;|apos;)/.test(sitemap)) fail("sitemap.xml: unescaped ampersand");
+  for (const match of sitemap.matchAll(/<lastmod>(.*?)<\/lastmod>/g)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(match[1])) fail(`sitemap.xml: invalid lastmod ${match[1]}`);
+  }
+  if ((sitemap.match(/<url>/g) || []).length !== (sitemap.match(/<loc>/g) || []).length) fail("sitemap.xml: every <url> needs exactly one <loc>");
+}
+const sitemapUrls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
+const expectedUrls = pages.map((page) => page.url);
+const duplicateUrls = sitemapUrls.filter((url, index) => sitemapUrls.indexOf(url) !== index);
+if (duplicateUrls.length) fail(`sitemap.xml: duplicate URLs: ${duplicateUrls.join(", ")}`);
+for (const expected of expectedUrls) {
+  if (!sitemapUrls.includes(expected)) fail(`sitemap.xml: missing ${expected}`);
+}
+for (const url of sitemapUrls) {
+  if (!expectedUrls.includes(url)) fail(`sitemap.xml: unexpected ${url}`);
+}
+
+const robots = read("robots.txt");
+if (!/Sitemap:\s*https:\/\/sopronpropertyservices\.hu\/sitemap\.xml/i.test(robots)) fail("robots.txt: missing sitemap directive");
+if (/Disallow:\s*\/hu/i.test(robots)) fail("robots.txt: /hu is blocked");
+
+if (errors.length) {
+  console.error(`SEO audit failed with ${errors.length} issue(s):`);
+  errors.forEach((error) => console.error(`- ${error}`));
+  process.exit(1);
+}
+
+console.log(`SEO audit passed for ${pages.length} indexable pages.`);
