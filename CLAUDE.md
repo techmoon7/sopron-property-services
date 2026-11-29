@@ -25,3 +25,7 @@ Ezek a szabályok minden munkamenetre érvényesek ebben a repóban.
 - A Csabdi cím az impresszumban és az adatkezelési tájékoztatóban szerepelhet (ott jogilag kötelező), máshol tilos (schema, kapcsolat, lábléc, meta, térkép).
 - A cég Sopronban és környékén dolgozik, szolgáltatási területtel, utcai cím nélkül.
 - Google-profil link: [később adom meg]
+
+## Későbbi feladatok
+
+- **Impressum-oldalak, tablet: a nyitott mobilmenü alja levágódik.** Az `impresszum.html` és a `hu/impresszum.html` oldalon magas képernyőn (pl. 820×1180) a menübeli telefongomb (`.nav-mobile-tools`) nem látszik és nem koppintható. Ok: a `.header` `backdrop-filter: blur(16px)` stílusa miatt a `position: fixed` `.nav` panel a fejléchez igazodik, nem a képernyőhöz. Nyitott menünél a `html`/`body` `overflow: hidden` (`styles.css`, `html.nav-menu-open, body.nav-menu-open`), és rövid oldalon a body (kb. 917 px) alacsonyabb a képernyőnél, ezért a panel a body aljánál levágódik. A hiba az 1. javítási kör előtt is megvolt.
