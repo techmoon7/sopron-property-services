@@ -637,6 +637,13 @@
       uk: "Закрити меню",
       "zh-CN": "关闭菜单",
     },
+    menuLabel: {
+      hu: "Menü",
+      en: "Menu",
+      de: "Menü",
+      uk: "Меню",
+      "zh-CN": "菜单",
+    },
     services: {
       hu: "Szolgáltatások",
       en: "Services",
@@ -1192,7 +1199,7 @@
       menuToggle.type = "button";
       menuToggle.setAttribute("aria-controls", navId);
       menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.innerHTML = '<span aria-hidden="true"></span><span class="sr-only">Menu</span>';
+      menuToggle.innerHTML = `<span aria-hidden="true"></span><span class="sr-only">${t("menuLabel", lang)}</span>`;
       header.insertBefore(menuToggle, nav);
     }
     menuToggle.setAttribute("aria-label", t("menuOpen", lang));
