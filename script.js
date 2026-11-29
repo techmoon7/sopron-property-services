@@ -5025,18 +5025,58 @@
       return;
     }
 
+    const pending = new Set(items);
+    let sweepFrame = 0;
+
+    const reveal = (item) => {
+      if (!pending.delete(item)) return;
+      item.classList.add("visible");
+      observer.unobserve(item);
+      if (!pending.size) stopRevealSweep();
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
+          reveal(entry.target);
         });
       },
       { threshold: 0.16 }
     );
 
+    // The 0.16 threshold alone can never be reached by a block that is more than about
+    // six viewports tall (e.g. the contact form or a photo gallery on a landscape phone),
+    // and a fast scroll or a hash jump can move past a block between two observer samples.
+    // revealSweep therefore also shows a block once its visible part covers 16% of its own
+    // height or of the viewport height, whichever is smaller (the same rule as the
+    // threshold for ordinary blocks), or once the page has been scrolled past it.
+    const revealSweep = () => {
+      sweepFrame = 0;
+      const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+      pending.forEach((item) => {
+        const rect = item.getBoundingClientRect();
+        if (!rect.width && !rect.height) return;
+        const visibleHeight = Math.min(rect.bottom, viewportHeight) - Math.max(rect.top, 0);
+        if (rect.bottom <= 0 || visibleHeight >= Math.min(rect.height, viewportHeight) * 0.16) reveal(item);
+      });
+    };
+    const requestRevealSweep = () => {
+      if (!sweepFrame) sweepFrame = window.requestAnimationFrame(revealSweep);
+    };
+    const stopRevealSweep = () => {
+      window.removeEventListener("scroll", requestRevealSweep);
+      window.removeEventListener("resize", requestRevealSweep);
+      window.removeEventListener("orientationchange", requestRevealSweep);
+      if (sweepFrame) window.cancelAnimationFrame(sweepFrame);
+      sweepFrame = 0;
+    };
+
     items.forEach((item) => observer.observe(item));
+    window.addEventListener("scroll", requestRevealSweep, { passive: true });
+    window.addEventListener("resize", requestRevealSweep, { passive: true });
+    window.addEventListener("orientationchange", requestRevealSweep, { passive: true });
+    requestRevealSweep();
   };
 
   const initStandalonePage = () => {
