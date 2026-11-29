@@ -40,6 +40,7 @@ jobs:
           mkdir -p _site
           cp \
             index.html \
+            404.html \
             impresszum.html \
             property-maintenance-sopron.html \
             handyman-services-sopron.html \
@@ -95,6 +96,13 @@ jobs:
           grep -F "<script src=\"script.js?v=$ASSET_VERSION\" defer></script>" _site/index.html
           grep -F "<link rel=\"stylesheet\" href=\"../styles.css?v=$ASSET_VERSION\">" _site/hu/index.html
           grep -F "<script src=\"../script.js?v=$ASSET_VERSION\" defer></script>" _site/hu/index.html
+          test -s _site/404.html
+          grep -F '<meta name="robots" content="noindex">' _site/404.html
+          grep -F "<link rel=\"stylesheet\" href=\"/styles.css?v=$ASSET_VERSION\">" _site/404.html
+          if grep -q 'script.js' _site/404.html; then
+            echo "::error::404.html must not load script.js"
+            exit 1
+          fi
           test -s _site/impresszum.html
           test -s _site/property-maintenance-sopron.html
           test -s _site/handyman-services-sopron.html
