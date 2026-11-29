@@ -5014,6 +5014,9 @@
   };
 
   const initStandaloneReveals = () => {
+    // Tell the inline <head> bootstrap that the reveal logic is running, so its
+    // safety timeout does not un-hide content (see html.sps-reveal in styles-base.css).
+    document.documentElement.classList.add("sps-reveal-ready");
     const items = document.querySelectorAll("[data-reveal]");
     if (!items.length) return;
 

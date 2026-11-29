@@ -2110,10 +2110,17 @@ details[open] .disclosure-link span {
   display: none;
 }
 
+/* Scroll reveal: content is visible by default. It is only hidden while the inline
+   <head> bootstrap has set html.sps-reveal (JS is running); script.js then adds
+   .visible. Without JS, or if script.js fails to load, throws before the reveal
+   logic starts, or has not started within 4s, the content stays visible. */
 [data-reveal] {
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+html.sps-reveal [data-reveal]:not(.visible) {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity 0.65s ease, transform 0.65s ease;
 }
 
 .visible {
@@ -2666,7 +2673,8 @@ details[open] .disclosure-link span {
     animation-iteration-count: 1 !important;
   }
 
-  [data-reveal] {
+  [data-reveal],
+  html.sps-reveal [data-reveal]:not(.visible) {
     opacity: 1;
     transform: none;
   }
