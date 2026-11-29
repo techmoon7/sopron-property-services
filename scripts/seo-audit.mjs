@@ -256,6 +256,212 @@ for (const url of sitemapUrls) {
   if (!expectedUrls.includes(url)) fail(`sitemap.xml: unexpected ${url}`);
 }
 
+// ---------------------------------------------------------------------------------------
+// Regression guards for the no-JS / broken-JS, reveal, language-label, privacy-link and
+// 404 fixes. Every page file (indexable pages, legal pages and 404.html) is checked.
+// ---------------------------------------------------------------------------------------
+const htmlFiles = [
+  ...fs.readdirSync(root).filter((name) => name.endsWith(".html")),
+  ...fs.readdirSync(path.join(root, "hu")).filter((name) => name.endsWith(".html")).map((name) => `hu/${name}`),
+].sort();
+const scriptJs = read("script.js");
+const baseCss = read("styles-base.css");
+const mainCss = read("styles.css");
+const langOf = (html) => attr(html.match(/<html[^>]*>/i)?.[0] || "", "lang");
+
+// Minimal CSS rule parser (prelude + body + enclosing at-rules), comments stripped.
+const cssRules = (css) => {
+  const rules = [];
+  const stack = [];
+  let prelude = "";
+  for (let index = 0; index < css.length; index += 1) {
+    const char = css[index];
+    if (char === "/" && css[index + 1] === "*") {
+      index = css.indexOf("*/", index + 2) + 1;
+      continue;
+    }
+    if (char === "{") {
+      stack.push({ prelude: prelude.trim(), start: index + 1 });
+      prelude = "";
+    } else if (char === "}") {
+      const block = stack.pop();
+      if (block) rules.push({ prelude: block.prelude, body: css.slice(block.start, index), parents: stack.map((item) => item.prelude) });
+      prelude = "";
+    } else if (char === ";" && !stack.length) {
+      prelude = "";
+    } else {
+      prelude += char;
+    }
+  }
+  return rules;
+};
+
+// 1) Scroll reveal must never leave content invisible without JS or if script.js fails:
+// [data-reveal] is hidden only under html.sps-reveal, which an inline <head> bootstrap sets
+// and removes again if script.js fails to load, throws before the reveal logic starts, or
+// the reveal logic has not started within 4s.
+for (const file of htmlFiles) {
+  const html = read(file);
+  if (!/<[^>]*\sdata-reveal(?=[\s>=\/])/i.test(html)) continue;
+  const head = html.match(/<head[\s\S]*?<\/head>/i)?.[0] || "";
+  const scripts = [...head.matchAll(/<script>([\s\S]*?)<\/script>/gi)];
+  const bootstrap = scripts.find((match) => match[1].includes('"sps-reveal"'));
+  if (!bootstrap) {
+    fail(`${file}: uses data-reveal but the sps-reveal bootstrap is missing from <head>`);
+    continue;
+  }
+  for (const needle of ["sps-reveal-ready", "setTimeout(off,4000)", 'addEventListener("error"', "e.filename"]) {
+    if (!bootstrap[1].includes(needle)) fail(`${file}: sps-reveal bootstrap is incomplete (missing ${needle})`);
+  }
+  const firstStylesheet = head.search(/<link\s+rel=["']stylesheet["']/i);
+  if (firstStylesheet >= 0 && bootstrap.index > firstStylesheet) fail(`${file}: sps-reveal bootstrap must come before the stylesheet`);
+}
+if (/(^|[}\s])\[data-reveal\]\s*\{[^}]*opacity:\s*0[;\s}]/.test(baseCss)) fail("styles-base.css: [data-reveal] must not be hidden unconditionally (use html.sps-reveal)");
+if (!/html\.sps-reveal \[data-reveal\]:not\(\.visible\)\s*\{[^}]*opacity:\s*0/.test(baseCss)) fail("styles-base.css: missing html.sps-reveal [data-reveal]:not(.visible) hiding rule");
+for (const css of [["styles.css", mainCss], ["styles-base.css", baseCss]]) {
+  for (const rule of cssRules(css[1])) {
+    if (/\[data-reveal\]/.test(rule.prelude) && !/sps-reveal/.test(rule.prelude) && /opacity:\s*0[;\s]/.test(rule.body) && !rule.parents.some((parent) => /prefers-reduced-motion/.test(parent))) {
+      fail(`${css[0]}: rule "${rule.prelude}" hides [data-reveal] outside html.sps-reveal`);
+    }
+  }
+}
+{
+  const revealInits = (scriptJs.match(/querySelectorAll\("\[data-reveal\]"\)/g) || []).length;
+  const readyMarks = (scriptJs.match(/classList\.add\("sps-reveal-ready"\)/g) || []).length;
+  if (!revealInits || readyMarks < revealInits) fail("script.js: every reveal initialiser must add sps-reveal-ready");
+}
+
+// 2) Blocks taller than the viewport (contact form, galleries on a landscape phone) never
+// reach a plain IntersectionObserver threshold, so the reveal logic needs the scroll sweep.
+{
+  const start = scriptJs.indexOf("const initStandaloneReveals = () => {");
+  const body = start >= 0 ? scriptJs.slice(start, scriptJs.indexOf("\n  };\n", start)) : "";
+  if (!body) fail("script.js: initStandaloneReveals not found");
+  else {
+    for (const needle of [
+      'addEventListener("scroll", requestRevealSweep',
+      'addEventListener("resize", requestRevealSweep',
+      'addEventListener("orientationchange", requestRevealSweep',
+      "Math.min(rect.height, viewportHeight)",
+      "rect.bottom <= 0",
+    ]) {
+      if (!body.includes(needle)) fail(`script.js: reveal sweep for tall blocks is missing (${needle})`);
+    }
+  }
+}
+
+// 3) Header navigation fallback (no JS / script.js failed): the plain link list must exist,
+// and script.js must still set the marker that switches the fallback off.
+{
+  const prefix = 'html:not(.sps-reveal) .header[data-nav-enhanced="true"]:not([data-nav-events-bound])';
+  const rules = cssRules(mainCss);
+  const find = (selector) => rules.filter((rule) => rule.prelude.split(",").map((item) => item.trim()).includes(selector));
+  const navRule = find(`${prefix} .nav`)[0];
+  if (!navRule) fail("styles.css: header navigation fallback rule is missing");
+  else for (const declaration of ["position: static", "display: flex", "visibility: visible", "pointer-events: auto", "opacity: 1"]) {
+    if (!navRule.body.includes(declaration)) fail(`styles.css: header navigation fallback must set ${declaration}`);
+  }
+  for (const control of [".nav-toggle", ".nav-dropdown-toggle", ".mobile-nav-chrome", ".nav-mobile-language", ".nav-mobile-tools"]) {
+    if (!find(`${prefix} ${control}`).some((rule) => /display:\s*none/.test(rule.body))) fail(`styles.css: navigation fallback must hide the JS-only ${control}`);
+  }
+  if (!find(`${prefix} .nav-dropdown-menu`).some((rule) => /display:\s*contents/.test(rule.body))) fail("styles.css: navigation fallback must flatten the services dropdown");
+  if (!scriptJs.includes('header.dataset.navEventsBound = "true"')) fail("script.js: enhanceHeaderNavigation must mark the header with data-nav-events-bound");
+}
+
+// 3b) Mobile/tablet navigation (<= 1120px): the closed dropdown must never be invisible but
+// tappable. Only the open state (.nav-open / .open) or the no-JS fallback may make it visible.
+for (const rule of cssRules(mainCss)) {
+  if (!rule.parents.some((parent) => /@media\s*\(max-width:\s*1120px\)/.test(parent))) continue;
+  for (const selector of rule.prelude.split(",").map((item) => item.trim())) {
+    if (!/\.nav-dropdown-menu$/.test(selector) || /\.nav-open|\.open\b|html:not\(\.sps-reveal\)/.test(selector)) continue;
+    if (/visibility:\s*visible/.test(rule.body) || /pointer-events:\s*auto/.test(rule.body)) {
+      fail(`styles.css: closed mobile dropdown "${selector}" must not set visibility: visible / pointer-events: auto`);
+    }
+  }
+}
+
+// 4) Every page links to the privacy notice in its footer (except the notice itself).
+{
+  const privacyFile = "hu/adatkezelesi-tajekoztato.html";
+  for (const file of htmlFiles) {
+    if (file === privacyFile) continue;
+    const html = read(file);
+    const footer = html.match(/<footer\b[\s\S]*?<\/footer>/i)?.[0] || "";
+    const linked = tags(footer, /<a\b[^>]*href=["'][^"']*["'][^>]*>/gi).some((tag) => internalFileForHref(file, attr(tag, "href")) === privacyFile);
+    if (!linked) fail(`${file}: footer must link to the privacy notice (${privacyFile})`);
+  }
+}
+
+// 5-7) Labels in the page language: no German/English leftovers on Hungarian pages, no
+// Hungarian phone labels on German pages, no English aria-labels or screen-reader texts.
+{
+  const phoneLabels = {
+    de: ["+36 20 667 1832", "Telefonnummer kopieren", "Jetzt anrufen"],
+    hu: ["+36 20 667 1832", "Telefonszám másolása", "Hívás indítása"],
+  };
+  const englishLeftovers = [
+    /aria-label="(Primary navigation|Main navigation|Service highlights|[^"]* highlights|Illustrative [^"]*|[^"]*homepage)"/,
+    /class="sr-only">Menu</,
+    /<span>Photos?<\/span>/,
+  ];
+  for (const file of htmlFiles.filter((name) => name !== "404.html")) {
+    const html = read(file);
+    const lang = langOf(html);
+    for (const pattern of englishLeftovers) {
+      const match = html.match(pattern);
+      if (match) fail(`${file}: English leftover: ${match[0]}`);
+    }
+    if (lang === "hu") {
+      const match = html.match(/<span>Fotos<\/span>/);
+      if (match) fail(`${file}: German label on a Hungarian page: ${match[0]}`);
+    }
+    for (const match of html.matchAll(/<a\b[^>]*\sdata-phone-label(?:=["'][^"']*["'])?[^>]*>([^<]*)<\/a>/gi)) {
+      const text = match[1].trim();
+      if (!phoneLabels[lang]?.includes(text)) fail(`${file}: phone button label "${text}" is not in the page language (${lang})`);
+    }
+  }
+  if (/class="sr-only">Menu</.test(scriptJs)) fail("script.js: the menu button screen-reader text must come from the menuLabel translation");
+}
+
+// 8) 404 page: GitHub Pages serves /404.html for every missing URL (also under /hu/). It must
+// exist, stay out of the index and the sitemap, use root-absolute paths only, and work
+// without JavaScript (no script.js, no data-reveal).
+{
+  const notFoundFile = "404.html";
+  if (!fs.existsSync(path.join(root, notFoundFile))) fail(`${notFoundFile}: file missing`);
+  else {
+    const html = read(notFoundFile);
+    const head = html.match(/<head[\s\S]*?<\/head>/i)?.[0] || "";
+    const robotsTags = tags(head, /<meta\s+name=["']robots["'][^>]*>/gi);
+    if (robotsTags.length !== 1 || !/\bnoindex\b/i.test(attr(robotsTags[0] || "", "content"))) fail(`${notFoundFile}: robots meta must be noindex`);
+    if (/<link\s+rel=["']canonical["']/i.test(head)) fail(`${notFoundFile}: must not carry a canonical`);
+    if (/<link\s+rel=["']alternate["'][^>]*hreflang/i.test(head)) fail(`${notFoundFile}: must not carry hreflang alternates`);
+    if (/<script\b[^>]*\ssrc=["'][^"']*script\.js/i.test(html)) fail(`${notFoundFile}: must not load script.js`);
+    if (/\sdata-reveal(?=[\s>=\/])/.test(html)) fail(`${notFoundFile}: must not use data-reveal`);
+    const h1Count = tags(html, /<h1\b[\s\S]*?<\/h1>/gi).length;
+    if (h1Count !== 1) fail(`${notFoundFile}: expected exactly one H1, found ${h1Count}`);
+    for (const tag of tags(html, /<(?:a|link|script|img)\b[^>]*(?:href|src)=["'][^"']*["'][^>]*>/gi)) {
+      const value = attr(tag, "href") || attr(tag, "src");
+      if (/^(https?:|tel:|mailto:|#)/i.test(value)) continue;
+      if (!value.startsWith("/")) fail(`${notFoundFile}: path must be root-absolute: ${value}`);
+      const target = value.split("#")[0].split("?")[0];
+      const file = target.endsWith("/") ? `${target.slice(1)}index.html` : target.slice(1);
+      if (!fs.existsSync(path.join(root, file))) fail(`${notFoundFile}: broken link ${value}`);
+    }
+  }
+  if (sitemapUrls.some((url) => /\/404(\.html)?$/.test(url))) fail("sitemap.xml: 404 page must not be listed");
+}
+
+// Deploy file list: every root-level .html page must be copied by the Pages workflow
+// (a page missing from the explicit cp list is silently not deployed), and hu/ as a whole.
+{
+  const workflow = read(".github/workflows/pages.yml");
+  for (const file of htmlFiles.filter((name) => !name.includes("/"))) {
+    if (!new RegExp(`^\\s+${file.replace(/\./g, "\\.")} \\\\$`, "m").test(workflow)) fail(`.github/workflows/pages.yml: ${file} is missing from the cp file list`);
+  }
+  if (!/cp -R hu _site\/hu/.test(workflow)) fail(".github/workflows/pages.yml: hu/ is not copied");
+}
+
 const robots = read("robots.txt");
 if (!/Sitemap:\s*https:\/\/sopronpropertyservices\.hu\/sitemap\.xml/i.test(robots)) fail("robots.txt: missing sitemap directive");
 if (/Disallow:\s*\/hu/i.test(robots)) fail("robots.txt: /hu is blocked");

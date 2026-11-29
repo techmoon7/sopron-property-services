@@ -4599,3 +4599,86 @@ body:not(.service-page) .project-card.rich.featured .body {
     visibility: hidden;
   }
 }
+
+/* Header navigation fallback: no JavaScript, or script.js failed / has not started.
+   html.sps-reveal is set by the inline <head> bootstrap while JS runs and removed again
+   if script.js fails to load, throws before the reveal logic starts or has not started
+   within 4s; script.js marks the header with data-nav-events-bound once it has built the
+   menu. So these rules never apply while the enhanced menu works, and otherwise turn the
+   navigation into a plain, wrapping link list on a second header row (all widths). */
+html:not(.sps-reveal) .header[data-nav-enhanced="true"]:not([data-nav-events-bound]) {
+  position: relative;
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+
+html:not(.sps-reveal) .header[data-nav-enhanced="true"]:not([data-nav-events-bound]) .brand {
+  order: 1;
+}
+
+html:not(.sps-reveal) .header[data-nav-enhanced="true"]:not([data-nav-events-bound]) .actions,
+html:not(.sps-reveal) .header[data-nav-enhanced="true"]:not([data-nav-events-bound]) .header-actions {
+  order: 2;
+  margin-left: auto;
+}
+
+/* Controls that only work with script.js (hamburger, dropdown toggle, mobile menu
+   heading/close button, in-menu language list and phone button). */
+html:not(.sps-reveal) .header[data-nav-enhanced="true"]:not([data-nav-events-bound]) .nav-toggle,
+html:not(.sps-reveal) .header[data-nav-enhanced="true"]:not([data-nav-events-bound]) .nav-dropdown-toggle,
+html:not(.sps-reveal) .header[data-nav-enhanced="true"]:not([data-nav-events-bound]) .mobile-nav-chrome,
+html:not(.sps-reveal) .header[data-nav-enhanced="true"]:not([data-nav-events-bound]) .nav-mobile-language,
+html:not(.sps-reveal) .header[data-nav-enhanced="true"]:not([data-nav-events-bound]) .nav-mobile-tools {
+  display: none;
+}
+
+html:not(.sps-reveal) .header[data-nav-enhanced="true"]:not([data-nav-events-bound]) .nav {
+  position: static;
+  order: 3;
+  display: flex;
+  flex: 1 1 100%;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0 18px;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  transition: none;
+  visibility: visible;
+}
+
+/* The services dropdown becomes part of the plain list. */
+html:not(.sps-reveal) .header[data-nav-enhanced="true"]:not([data-nav-events-bound]) .nav-dropdown,
+html:not(.sps-reveal) .header[data-nav-enhanced="true"]:not([data-nav-events-bound]) .nav-dropdown-menu {
+  display: contents;
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+html:not(.sps-reveal) .header[data-nav-enhanced="true"]:not([data-nav-events-bound]) .nav a {
+  display: inline-flex;
+  width: auto;
+  min-width: 0;
+  min-height: 44px;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  white-space: nowrap;
+}
