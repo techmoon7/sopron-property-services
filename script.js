@@ -915,6 +915,17 @@
     return `${basePath}${path}`;
   };
   const navigationLanguage = () => (currentLang() === "hu" ? "hu" : routeLanguage() === "hu" ? "hu" : "de");
+  // Each URL carries only its own language: JS-built elements get the data-text-* attribute
+  // of the page language only (applyPageLanguage reads data-text-hu or data-text-de).
+  const setPageLanguageText = (node, hu, de) => {
+    if (navigationLanguage() === "hu") {
+      node.dataset.textHu = hu;
+      delete node.dataset.textDe;
+    } else {
+      node.dataset.textDe = de;
+      delete node.dataset.textHu;
+    }
+  };
   let activeLanguage = routeLanguage() || storedLanguage() || browserLanguage() || fallbackLanguage;
   if (!storedLanguage()) persistLanguage(activeLanguage);
 
@@ -1316,8 +1327,7 @@
       const overviewHref = navigationLanguage() === "hu" ? "/hu/#services" : "/#services";
       const overview = overviewLink || document.createElement("a");
       overview.href = overviewHref;
-      overview.dataset.textHu = uiText.servicesOverview.hu;
-      overview.dataset.textDe = uiText.servicesOverview.de;
+      setPageLanguageText(overview, uiText.servicesOverview.hu, uiText.servicesOverview.de);
       overview.textContent = t("servicesOverview", lang);
       overview.setAttribute("role", "menuitem");
       overview.removeAttribute("aria-current");
@@ -1331,8 +1341,7 @@
           document.createElement("a");
         link.href = routeHref(item.key, navigationLanguage());
         link.dataset.serviceNavItem = item.key;
-        link.dataset.textHu = item.hu;
-        link.dataset.textDe = item.de;
+        setPageLanguageText(link, item.hu, item.de);
         link.dataset[item.dataset] = "true";
         link.textContent = lang === "hu" ? item.hu : lang === "de" ? item.de : translatePhrase(item.de, lang);
         link.setAttribute("role", "menuitem");
@@ -1597,20 +1606,24 @@
     document.querySelectorAll("[data-lang-panel]").forEach((panel) => {
       const panelLang = panel.dataset.langPanel;
       const hasExactPanel = !!panel.parentElement?.querySelector(`[data-lang-panel="${lang}"]`);
-      const showPanel = lang === panelLang || (!["hu", "de"].includes(lang) && panelLang === "de" && !hasExactPanel);
+      // A panel without a sibling in another language (each URL now carries only its own
+      // language) is never hidden.
+      const hasAlternative = !!panel.parentElement?.querySelector(`[data-lang-panel]:not([data-lang-panel="${panelLang}"])`);
+      const showPanel = !hasAlternative || lang === panelLang || (!["hu", "de"].includes(lang) && panelLang === "de" && !hasExactPanel);
       panel.hidden = !showPanel;
       panel.setAttribute("aria-hidden", String(!showPanel));
       // Panels are complete static HTML (including contextual links), so only
       // their visibility changes; rewriting textContent would strip the links.
     });
 
-    document.querySelectorAll("[data-text-hu]").forEach((node) => {
+    // data-text-*/data-aria-* may carry only the page language; a missing value keeps the text.
+    document.querySelectorAll("[data-text-hu], [data-text-de]").forEach((node) => {
       const source = lang === "hu" ? node.dataset.textHu : node.dataset.textDe || node.dataset.textHu;
       const value = lang === "hu" || lang === "de" ? source : translatePhrase(node.dataset.textDe || source, lang);
       if (value && node.textContent !== value) node.textContent = value;
     });
 
-    document.querySelectorAll("[data-aria-hu]").forEach((node) => {
+    document.querySelectorAll("[data-aria-hu], [data-aria-de]").forEach((node) => {
       const source = lang === "hu" ? node.dataset.ariaHu : node.dataset.ariaDe || node.dataset.ariaHu;
       const value = lang === "hu" || lang === "de" ? source : translatePhrase(node.dataset.ariaDe || source, lang);
       if (value) node.setAttribute("aria-label", value);
@@ -1623,7 +1636,7 @@
       node.setAttribute("aria-label", value);
     });
 
-    document.querySelectorAll("[aria-label]:not([data-aria-hu])").forEach((node) => translateAttribute(node, "aria-label", lang));
+    document.querySelectorAll("[aria-label]:not([data-aria-hu]):not([data-aria-de])").forEach((node) => translateAttribute(node, "aria-label", lang));
     document.querySelectorAll("img[alt]").forEach((node) => translateAttribute(node, "alt", lang));
     renderLanguageSelector();
     bindLanguageSelectorTriggers();
@@ -2491,7 +2504,9 @@
           root.appendChild(hint);
         }
         hint.dataset.paintHintMode = paintMode;
+        // Only the current language: the page must not carry hidden texts in other languages.
         const markup = Object.entries(activePalette.hint)
+          .filter(([lang]) => lang === currentLang() || (!activePalette.hint[currentLang()] && lang === fallbackLanguage))
           .map(
             ([lang, text]) =>
               `<span data-lang-panel="${lang}"${lang === currentLang() ? "" : " hidden"}>${text}</span>`
@@ -4452,8 +4467,7 @@
 
     const existing = nav.querySelector("[data-cleaning-link]") || nav.querySelector('a[href="cleaning-services-sopron.html"]');
     if (existing) {
-      existing.dataset.textHu = "Takarítás";
-      existing.dataset.textDe = "Reinigung";
+      setPageLanguageText(existing, "Takarítás", "Reinigung");
       syncTextNodes(currentLang());
       return;
     }
@@ -4461,8 +4475,7 @@
     const link = document.createElement("a");
     link.href = "cleaning-services-sopron.html";
     link.dataset.cleaningLink = "true";
-    link.dataset.textHu = "Takarítás";
-    link.dataset.textDe = "Reinigung";
+    setPageLanguageText(link, "Takarítás", "Reinigung");
     link.textContent = currentLang() === "hu" ? "Takarítás" : "Reinigung";
 
     const handymanLink = nav.querySelector('a[href="handyman-services-sopron.html"]');
