@@ -33,6 +33,13 @@ Ezek a szabályok minden munkamenetre érvényesek ebben a repóban.
 - **A német adatkezelési szöveg** megmaradt: `docs/datenschutzhinweise-de-forras.md` (közzététel előtt egyeztetni kell a magyar változattal).
 - **Szabály új oldalhoz:** csak az oldal nyelvén írj szöveget. Kell egy `.lang-fallback` link a pároldalra, közvetlenül a `#langBtn` / `.language-selector` **elé**. A `seo-audit.mjs` mindkettőt ellenőrzi minden oldalon, az `og:locale`-val együtt.
 
+## Folyamatban lévő feladat: a képgalériák átnézése
+
+- **Branch:** `kepgaleriak-atnezese` (a `main`-ből). Merge a `main`-be csak az én engedélyemmel.
+- **Terv és mind a 85 kép értékelése:** `docs/kepgaleriak-terv.md`.
+- **Állapot (2026-12-01):** felmérés kész, a terv **jóváhagyásra vár**; a weboldalhoz még nem nyúltunk.
+- **Szabály:** új képet nem töltünk le és nem találunk ki; csak a meglévő, Sopronhoz illő képek használhatók.
+
 ## Későbbi feladatok
 
 - **Impressum-oldalak, tablet: a nyitott mobilmenü alja levágódik.** Az `impresszum.html` és a `hu/impresszum.html` oldalon magas képernyőn (pl. 820×1180) a menübeli telefongomb (`.nav-mobile-tools`) nem látszik és nem koppintható. Ok: a `.header` `backdrop-filter: blur(16px)` stílusa miatt a `position: fixed` `.nav` panel a fejléchez igazodik, nem a képernyőhöz. Nyitott menünél a `html`/`body` `overflow: hidden` (`styles.css`, `html.nav-menu-open, body.nav-menu-open`), és rövid oldalon a body (kb. 917 px) alacsonyabb a képernyőnél, ezért a panel a body aljánál levágódik. A hiba az 1. javítási kör előtt is megvolt.
