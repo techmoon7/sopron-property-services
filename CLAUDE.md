@@ -30,8 +30,8 @@ Ezek a szabályok minden munkamenetre érvényesek ebben a repóban.
 
 - **Branch:** `nyelvek-szetvalasztasa` (a `main`-ből). Merge a `main`-be csak az én engedélyemmel.
 - **Terv:** `docs/nyelvek-szetvalasztasa-terv.md` (minta: a budapest-property-services repó PR #6).
-- **Állapot (2026-12-01):** a terv jóváhagyva (a tulajdonos mindhárom lépést egyben engedélyezte, merge csak hibátlan ellenőrzés után). **1. lépés kész és ellenőrizve:** takarítás oldalpár, `script.js` (3 módosítás), CSS, audit, német adatkezelési forrás mentve (`docs/datenschutzhinweise-de-forras.md`).
-- **Következő lépés:** 2. lépés (a maradék 6 szolgáltatásoldalpár), majd 3. lépés (impresszumok, adatkezelési tájékoztató, főoldalak).
+- **Állapot (2026-12-01):** a terv jóváhagyva (a tulajdonos mindhárom lépést egyben engedélyezte, merge csak hibátlan ellenőrzés után). **1. lépés kész és ellenőrizve:** takarítás oldalpár, `script.js` (3 módosítás), CSS, audit, német adatkezelési forrás mentve (`docs/datenschutzhinweise-de-forras.md`). **2. lépés kész és ellenőrizve:** a maradék 6 szolgáltatásoldalpár.
+- **Következő lépés:** 3. lépés (impresszumok, adatkezelési tájékoztató, főoldalak, audit minden oldalra), utána PR és merge, ha minden ellenőrzés hibátlan.
 - **Fontos:** a `hu/adatkezelesi-tajekoztato.html` német szövege már mentve van a `docs/datenschutzhinweise-de-forras.md` fájlban (terv, 7. pont); csak utána szabad törölni a paneleket.
 
 ## Későbbi feladatok
