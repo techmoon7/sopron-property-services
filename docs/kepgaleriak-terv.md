@@ -1,6 +1,6 @@
 # Képgalériák átnézése – felmérés és terv
 
-Állapot: **terv, jóváhagyásra vár** (2026-12-01). Branch: `kepgaleriak-atnezese` (a `main` `c766678` commitjából). A weboldalhoz még nem nyúltam. Merge a `main`-be csak a tulajdonos engedélyével.
+Állapot: **kész** (2026-12-01): jóváhagyva a lent rögzített döntésekkel, megvalósítva és ellenőrizve. Branch: `kepgaleriak-atnezese` (a `main` `c766678` commitjából). A weboldalhoz még nem nyúltam. Merge a `main`-be csak a tulajdonos engedélyével.
 
 ## Mit néztem meg és hogyan
 
@@ -93,6 +93,14 @@ A **munkapélda-kártyák** („Anschauliche Arbeitsbeispiele”) saját címe �
 3. **Munkapélda-kártyák:** a kártyákon olyan helyjelölők is vannak, mint „Hof und Eingang in Sopron” vagy „Mietwohnung in Sopron”. Ezek azt sugallhatják, hogy a képek soproni munkák. Maradjanak, vagy legyen belőlük pl. „Typisch: Hof und Eingang” / „Jellemző: udvar és bejárat”? (Alapértelmezés: maradnak, mert a szakasz fejléce már tisztázza.)
 4. **„Wege und Pflaster reinigen” kártya:** csere a `courtyard-garden-3` képre, vagy a kártya törlése? (Alapértelmezés: csere.)
 5. **A kieső képfájlok:** törlődjenek-e a repóból (a webp-változatokkal együtt, a `docs/IMAGE_ASSET_REGISTER.md` és a `scripts/image-manifest.json` frissítésével), hogy ne kerüljenek ki a weboldalra? (Alapértelmezés: törlés, mert a git-történetben megmaradnak.)
+
+## Döntések (a tulajdonostól, 2026-12-01)
+
+1. A szövegek a javaslat szerint, egy eltéréssel: a fázis-címkék mellé **nem** kerül „(Beispiel)” / „(példa)”, és külön megjegyzés-sor sincs. A galéria fejléce galériánként saját cím, a bevezető **egyszer** mondja ki, hogy a képek különböző helyszínekről származó példák. Fázis-címkék: „Ausgangslage / Arbeitsschritt / Ergebnis” és „Kiindulás / Munkafázis / Eredmény”. A takarítás csúszkán marad az „Vorher (simuliert)” / „Előtte (szimulált)”.
+2. A pótlások a javaslat szerint, a főoldal új fő képével (`apartment-wall-refresh`) együtt. A fő kép „fesd át a falat” effektjének festhető területe az új kép falára lett igazítva, a konnektorok kizárva.
+3. A munkapélda-kártyák helyjelölői általánosak, „Sopron” nélkül (pl. „Hof und Eingang” / „Udvar és bejárat”).
+4. „Wege und Pflaster reinigen”: képcsere (`courtyard-garden-3`).
+5. A kieső képfájlok törölve, a nyilvántartásokkal együtt.
 
 ## 5. Ellenőrzés (a jóváhagyás után)
 
