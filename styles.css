@@ -4682,3 +4682,25 @@ html:not(.sps-reveal) .header[data-nav-enhanced="true"]:not([data-nav-events-bou
   background: none;
   white-space: nowrap;
 }
+
+/* No-JS language switch: a plain link to the paired page in the other language. Hidden
+   while the enhanced header works; shown (instead of the script-only language button)
+   only in the header fallback state above. */
+.header .header-actions .lang-fallback,
+.header .actions .lang-fallback {
+  display: none;
+}
+
+html:not(.sps-reveal) .header[data-nav-enhanced="true"]:not([data-nav-events-bound]) .header-actions .lang-fallback,
+html:not(.sps-reveal) .header[data-nav-enhanced="true"]:not([data-nav-events-bound]) .actions .lang-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+/* Only where the replacement link exists (it precedes the button in the markup). */
+html:not(.sps-reveal) .header[data-nav-enhanced="true"]:not([data-nav-events-bound]) .lang-fallback ~ #langBtn,
+html:not(.sps-reveal) .header[data-nav-enhanced="true"]:not([data-nav-events-bound]) .lang-fallback ~ .language-selector {
+  display: none;
+}

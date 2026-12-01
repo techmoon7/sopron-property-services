@@ -452,6 +452,45 @@ for (const rule of cssRules(mainCss)) {
   if (sitemapUrls.some((url) => /\/404(\.html)?$/.test(url))) fail("sitemap.xml: 404 page must not be listed");
 }
 
+// Language separation (docs/nyelvek-szetvalasztasa-terv.md): a page carries only its own
+// language – no other-language data-lang-panel, data-text-* or data-aria-* – and offers a
+// no-JS link (.lang-fallback) to its paired page, placed right before the script-only
+// language button. og:locale names the page language on every page.
+{
+  const separatedKeys = new Set(["cleaning"]);
+  for (const page of pages) {
+    const html = read(page.file);
+    const ogLocale = attr(html.match(/<meta\s+property=["']og:locale["'][^>]*>/i)?.[0] || "", "content");
+    if (ogLocale !== { de: "de_DE", hu: "hu_HU" }[page.lang]) fail(`${page.file}: og:locale must be ${page.lang === "de" ? "de_DE" : "hu_HU"}, found "${ogLocale}"`);
+    if (!separatedKeys.has(page.key)) continue;
+    const other = page.lang === "hu" ? "de" : "hu";
+    const panels = (html.match(new RegExp(`data-lang-panel=["']${other}["']`, "g")) || []).length;
+    if (panels) fail(`${page.file}: ${panels} other-language (${other}) data-lang-panel element(s) left`);
+    const attrs = (html.match(new RegExp(`\\sdata-(?:text|aria)-${other}=`, "g")) || []).length;
+    if (attrs) fail(`${page.file}: ${attrs} other-language data-text-${other} / data-aria-${other} attribute(s) left`);
+    // A page without a translation (the privacy notice) links to the other-language homepage.
+    const pair = routes[page.key][other] || routes.home[other];
+    const fallbackLinks = tags(html, /<a\b[^>]*class=["'][^"']*\blang-fallback\b[^"']*["'][^>]*>/gi);
+    if (fallbackLinks.length !== 1) fail(`${page.file}: expected exactly one no-JS language link (.lang-fallback), found ${fallbackLinks.length}`);
+    else {
+      const rawTarget = internalFileForHref(page.file, attr(fallbackLinks[0], "href")) || "";
+      const target = ["", ".", "./"].includes(rawTarget) ? "index.html" : rawTarget.endsWith("/") ? `${rawTarget}index.html` : rawTarget;
+      const pairFile = pair === "/" ? "index.html" : pair === "/hu/" ? "hu/index.html" : pair.replace(/^\//, "");
+      if (target !== pairFile) fail(`${page.file}: no-JS language link must point to ${pairFile}, points to ${target}`);
+      if (attr(fallbackLinks[0], "hreflang") !== other) fail(`${page.file}: no-JS language link must carry hreflang="${other}"`);
+      if (attr(fallbackLinks[0], "lang") !== other) fail(`${page.file}: no-JS language link must carry lang="${other}"`);
+      const after = html.slice(html.indexOf(fallbackLinks[0]) + fallbackLinks[0].length);
+      if (!/^[^<]*<\/a>\s*(<button class="lang" id="langBtn"|<div class="language-selector")/.test(after)) fail(`${page.file}: the no-JS language link must stand right before #langBtn / .language-selector`);
+    }
+  }
+  // The JS must not rebuild other-language texts on separated pages.
+  if (!/const setPageLanguageText = /.test(scriptJs)) fail("script.js: setPageLanguageText helper missing (JS-built links would get both languages)");
+  if (/dataset\.textHu = [^;]+;\s*\n\s*[a-z]+\.dataset\.textDe = /i.test(scriptJs)) fail("script.js: a JS-built element still gets both data-text-hu and data-text-de");
+  if (!/\.filter\(\(\[lang\]\) => lang === currentLang\(\)/.test(scriptJs)) fail("script.js: the paint hint must be rendered in the current language only");
+  if (!/hasAlternative/.test(scriptJs)) fail("script.js: applyPageLanguage must never hide a single own-language panel");
+  if (!/html:not\(\.sps-reveal\)[^{]*\.lang-fallback ~ #langBtn/.test(mainCss)) fail("styles.css: the language button must be hidden only behind a .lang-fallback link in the fallback view");
+}
+
 // Deploy file list: every root-level .html page must be copied by the Pages workflow
 // (a page missing from the explicit cp list is silently not deployed), and hu/ as a whole.
 {
