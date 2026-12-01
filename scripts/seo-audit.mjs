@@ -489,6 +489,73 @@ for (const rule of cssRules(mainCss)) {
   if (!/html:not\(\.sps-reveal\)[^{]*\.lang-fallback ~ #langBtn/.test(mainCss)) fail("styles.css: the language button must be hidden only behind a .lang-fallback link in the fallback view");
 }
 
+// Image galleries (docs/kepgaleriak-terv.md): images that do not fit a Sopron / Central
+// European property-care business were removed for good; every image the galleries use must
+// exist; the counters on the homepage cards must match the galleries; gallery headings,
+// phase labels and location tags must not promise one real job in Sopron.
+{
+  const removedImages = [
+    "airbnb-bedroom", "courtyard-garden-2", "finished-room-1", "finished-room-2", "gallery-airbnb-after-4",
+    "gallery-drywall-after-1", "gallery-drywall-process-3", "gallery-drywall-process-5", "gallery-handyman-before-2",
+    "gallery-office-before-2", "garden-maintenance-hero-garden", "garden-maintenance-residential-hedge", "office-before-touchup-matched",
+  ];
+  const sources = [...htmlFiles.map((file) => [file, read(file)]), ["script.js", scriptJs], ["styles.css", mainCss], ["styles-base.css", baseCss]];
+  for (const name of removedImages) {
+    for (const [file, text] of sources) {
+      if (text.includes(`assets/${name}.`) || text.includes(`assets/${name}-`)) fail(`${file}: references removed image assets/${name}`);
+    }
+    if (fs.existsSync(path.join(root, "assets", `${name}.jpg`))) fail(`assets/${name}.jpg: removed image file is still present`);
+  }
+  for (const match of scriptJs.matchAll(/"(assets\/[^"?]+\.(?:jpg|webp))"/g)) {
+    if (!fs.existsSync(path.join(root, match[1]))) fail(`script.js: missing image ${match[1]}`);
+  }
+
+  // Gallery data from script.js: services[] and projects[] (projects may reuse services[n].photos).
+  const block = (start, end) => scriptJs.slice(scriptJs.indexOf(start), scriptJs.indexOf(end, scriptJs.indexOf(start)));
+  const entries = (text) => text.split(/\n    \{\n      key: "/).slice(1);
+  const photoStats = (text) => ({
+    photos: (text.match(/\["assets\/[^"]+", "(?:before|process|after)"/g) || []).length,
+    process: (text.match(/\["assets\/[^"]+", "process"/g) || []).length,
+  });
+  const services = entries(block("const services = [", "\n  ];")).map(photoStats);
+  const projects = entries(block("const projects = [", "const phaseCounts")).map((entry) => {
+    const reuse = entry.match(/photos: services\[(\d)\]\.photos/);
+    return reuse ? services[Number(reuse[1])] : photoStats(entry);
+  });
+  if (services.length !== 4 || projects.length !== 6) fail(`script.js: expected 4 service and 6 project galleries, found ${services.length} / ${projects.length}`);
+  for (const [i, gallery] of [...services, ...projects].entries()) {
+    if (gallery.photos < 8) fail(`script.js: gallery ${i} has only ${gallery.photos} photos (minimum 8)`);
+  }
+  for (const [file, labels] of [["index.html", { count: (n) => `Galerie mit ${n} Fotos`, photos: "Fotos", process: "Arbeitsschritt" }], ["hu/index.html", { count: (n) => `${n} képes galéria`, photos: "fotó", process: "Munkafázis" }]]) {
+    const html = read(file);
+    for (const card of html.split('<article class="video-card').slice(1)) {
+      const index = Number(card.match(/data-project-gallery="(\d)"/)?.[1]);
+      const shown = card.match(/<span class="video-type">([^<]*)<\/span>/)?.[1];
+      if (shown !== labels.count(projects[index]?.photos)) fail(`${file}: gallery card ${index} says "${shown}", the gallery has ${projects[index]?.photos} photos`);
+    }
+    for (const card of html.split('<article class="project project-card').slice(1)) {
+      const index = Number(card.match(/data-project="(\d)"/)?.[1]);
+      const photos = card.match(new RegExp(`<b>(\\d+)</b><small>${labels.photos}</small>`))?.[1];
+      const process = card.match(new RegExp(`<b>(\\d+)</b><small>${labels.process}</small>`))?.[1];
+      if (Number(photos) !== projects[index]?.photos || Number(process) !== projects[index]?.process) {
+        fail(`${file}: project card ${index} shows ${photos} photos / ${process} steps, the gallery has ${projects[index]?.photos} / ${projects[index]?.process}`);
+      }
+      for (const tag of card.match(/<div class="case-topline">[\s\S]*?<\/div>/)?.[0].match(/<span>[^<]*<\/span>/g) || []) {
+        if (/Sopron/i.test(tag)) fail(`${file}: project card ${index} location tag still names Sopron: ${tag}`);
+      }
+    }
+    for (const stale of ["<span>Vorher</span><span>Arbeitsschritt</span><span>Fertig</span>", "<span>Előtte</span><span>Munkafolyamat</span><span>Kész állapot</span>", "ausschließlich für diese Leistung zusammengestellt", "csak ehhez a munkatípushoz válogatva"]) {
+      if (html.includes(stale)) fail(`${file}: outdated gallery wording: ${stale}`);
+    }
+  }
+  if (/"Visueller Arbeitsablauf"|"Képes munkafolyamat"/.test(scriptJs)) fail("script.js: the gallery heading must be the gallery-specific galleryTitle");
+  if (!/before: \{ hu: "Kiindulás", de: "Ausgangslage" \}/.test(scriptJs) || !/after: \{ hu: "Eredmény", de: "Ergebnis" \}/.test(scriptJs)) fail("script.js: phase labels must be Ausgangslage / Arbeitsschritt / Ergebnis (Kiindulás / Munkafázis / Eredmény)");
+  for (const match of scriptJs.matchAll(/location: \{ hu: "([^"]*)", de: "([^"]*)" \}/g)) {
+    if (/Sopron/i.test(match[1] + match[2])) fail(`script.js: project location still names Sopron: ${match[0]}`);
+  }
+  if ((scriptJs.match(/galleryTitle: /g) || []).length < 10) fail("script.js: every service and project gallery needs a galleryTitle");
+}
+
 // Deploy file list: every root-level .html page must be copied by the Pages workflow
 // (a page missing from the explicit cp list is silently not deployed), and hu/ as a whole.
 {

@@ -20,18 +20,13 @@ This register documents the image assets replaced or edited during this phase. T
 | Local file | Usage | Source basis | Licence / usage basis | AI-assisted? | Edit summary | Old size | New size |
 |---|---|---|---|---|---|---:|---:|
 | `assets/painting-before-matched.jpg` | Homepage and modal painting before image | Existing repository asset `assets/apartment-wall-refresh.jpg` | Existing project asset; original source not documented | No | Replaced the artificial wall-mark edit with a real renovation-room photo showing patching and preparation. | 276,854 B | 197,396 B |
-| `assets/finished-room-1.jpg` | Homepage hero, painting after image, gallery | Existing repository asset | Existing project asset; original source not documented | No | Mild contrast, colour and sharpness optimization for clearer finished state. | 208,500 B | 280,478 B |
 | `assets/drywall-before-matched.jpg` | Homepage and modal drywall before image | Existing repository asset `assets/painting-wall-repairs-spackle-smoothing.jpg` | Existing project asset; original source not documented | No | Replaced the artificial wall-mark edit with a real close-up wall repair and smoothing photo. | 193,581 B | 153,151 B |
-| `assets/finished-room-2.jpg` | Drywall after image and gallery | Existing repository asset | Existing project asset; original source not documented | No | Mild contrast, colour and sharpness optimization for clearer finished state. | 147,763 B | 197,962 B |
 | `assets/courtyard-before-entrance.jpg` | Homepage and modal garden before image | Existing repository asset | Existing project asset; original source not documented | No | Replaced the artificial garden before image with a more credible overgrown Sopron courtyard image. | Existing | Existing |
 | `assets/courtyard-garden-1.jpg` | Garden after image, homepage service imagery, gallery | Existing repository asset | Existing project asset; original source not documented | No | Mild contrast, colour and sharpness optimization for clearer maintained-garden result. | 311,705 B | 401,576 B |
 | `assets/airbnb-before-turnover-matched.jpg` | Homepage and modal Airbnb before image | Existing repository asset `assets/cleaning-services-move-out-room.jpg` | Existing project asset; original source not documented | No | Replaced the too-subtle same-room edit with a real empty move-out room photo for a clearer turnover story. | 256,529 B | 130,087 B |
 | `assets/airbnb-living-room.jpg` | Airbnb after image, foreign-owner support imagery, gallery | Existing repository asset | Existing project asset; original source not documented | No | Mild contrast, colour and sharpness optimization for clearer guest-ready state. | 194,985 B | 265,440 B |
-| `assets/office-before-touchup-matched.jpg` | Homepage and modal office before image | Existing repository asset `assets/office-process-wall-touchup.jpg` | Existing project asset; original source not documented | No | Replaced the artificial scuff edit with a real office wall touch-up process photo. | 244,799 B | 178,938 B |
 | `assets/office-finished-1.jpg` | Office after image, foreign-owner support imagery, gallery | Existing repository asset | Existing project asset; original source not documented | No | Mild contrast, colour and sharpness optimization for clearer finished office state. | 173,263 B | 237,322 B |
 | `assets/handyman-before-matched.jpg` | Homepage and modal handyman before image | Existing repository asset `assets/handyman-services-hero-drilling.jpg` | Existing project asset; original source not documented | No | Replaced the artificial bedroom defect edit with a real wall drilling/fixing photo. | 221,900 B | 266,064 B |
-| `assets/airbnb-bedroom.jpg` | Handyman after image, Airbnb gallery | Existing repository asset | Existing project asset; original source not documented | No | Mild contrast, colour and sharpness optimization for clearer handover-ready state. | 169,410 B | 228,000 B |
-| `assets/garden-maintenance-hero-garden.jpg` | Garden Maintenance EN/HU hero and social image | Existing repository asset derived from `assets/courtyard-garden-3.jpg` | Existing project asset; original source not documented | No | Replaced foreign-looking modern house with Sopron-style apartment courtyard greenery. | 547,883 B | 504,689 B |
 | `assets/property-maintenance-drywall-sanding.jpg` | Homepage drywall service card and service-page support imagery | Existing repository asset | Existing project asset; original source not documented | No | Optimized contrast, colour and sharpness for local homepage usage. | 129,734 B | 166,605 B |
 | `assets/handyman-services-wall-fixtures.jpg` | Homepage handyman service card and handyman service imagery | Existing repository asset | Existing project asset; original source not documented | No | Optimized contrast, colour and sharpness for local homepage usage. | 87,245 B | 119,911 B |
 
@@ -39,12 +34,8 @@ This register documents the image assets replaced or edited during this phase. T
 
 | Pair | Before asset | After asset | Recovery decision |
 |---|---|---|---|
-| Painting / wall repair | `assets/painting-before-matched.jpg` | `assets/finished-room-1.jpg` | Real renovation-room before photo with patched walls; after remains a clean Sopron apartment-style finish. |
-| Drywall / ceiling | `assets/drywall-before-matched.jpg` | `assets/finished-room-2.jpg` | Real wall smoothing before detail; after shows a clean paint-ready room. |
 | Garden / outdoor | `assets/courtyard-before-entrance.jpg` | `assets/courtyard-garden-1.jpg` | Replaced the artificial garden before image with a more credible overgrown Sopron courtyard before image. |
 | Airbnb / tenant turnover | `assets/airbnb-before-turnover-matched.jpg` | `assets/airbnb-living-room.jpg` | Real empty move-out room before; after shows a furnished, guest-ready apartment interior. |
-| Office touch-up | `assets/office-before-touchup-matched.jpg` | `assets/office-finished-1.jpg` | Real wall touch-up process before; after shows a tidy office/representative room. |
-| Handyman / small fixes | `assets/handyman-before-matched.jpg` | `assets/airbnb-bedroom.jpg` | Real wall drilling/fixing before; after shows a tidy prepared apartment room. |
 
 ## 2026-08-08 Before / After Visual Recovery V2
 
@@ -56,11 +47,7 @@ This pass replaced weak or nearly identical before states with stronger same-sce
 
 | Local file | Component/page | Source platform / source URL / creator | Usage basis | AI-assisted? | What changed | Final dimensions | Final file size |
 |---|---|---|---|---|---|---:|---:|
-| `assets/painting-before-matched.jpg` | Homepage EN/HU transformation card, work example card, project modal and full comparison | Existing repository asset `assets/finished-room-1.jpg`; original source URL and creator not present in repository | Existing project asset, edited locally for same-scene illustrative comparison | No | Added visible wall cracks, uneven old paint, repair patches, protective floor/furniture covering and masking tape while preserving the same Sopron apartment room geometry. | 1600x1067 | 269,657 B |
-| `assets/drywall-before-matched.jpg` | Homepage EN/HU work example card, project modal and full comparison | Existing repository asset `assets/finished-room-2.jpg`; original source URL and creator not present in repository | Existing project asset, edited locally for same-scene illustrative comparison | No | Added unfinished drywall seams, repair patches, cracks and protective covering while preserving the same room, window, radiator and floor alignment. | 1600x1067 | 198,051 B |
 | `assets/airbnb-before-turnover-matched.jpg` | Homepage EN/HU transformation card, situation card, work example card, project modal and full comparison | Existing repository asset `assets/airbnb-living-room.jpg`; original source URL and creator not present in repository | Existing project asset, edited locally for same-scene illustrative comparison | No | Added guest-left soft furnishings, used cups, a small bin and wall marks while preserving the same living room composition. | 1600x1067 | 249,191 B |
-| `assets/office-before-touchup-matched.jpg` | Homepage EN/HU situation card, work example card, project modal and full comparison | Existing repository asset `assets/office-finished-1.jpg`; original source URL and creator not present in repository | Existing project asset, edited locally for same-scene illustrative comparison | No | Added central wall marks, desk/table clutter, papers and a less visitor-ready office impression while preserving the same office geometry. | 1600x1067 | 223,903 B |
-| `assets/handyman-before-matched.jpg` | Homepage EN/HU situation card, work example card, project modal and full comparison | Existing repository asset `assets/airbnb-bedroom.jpg`; original source URL and creator not present in repository | Existing project asset, edited locally for same-scene illustrative comparison | No | Added a loose curtain rail, mounting holes, small wall marks and a less prepared handover state while preserving the same bedroom composition. | 1600x1067 | 213,252 B |
 
 ## 2026-08-08 Pair Review
 
@@ -91,7 +78,6 @@ The before/after sliders on the home page (6 project cards, the modal comparison
 
 | Local file | Replaces | Pexels photo | Photographer | Licence |
 |---|---|---|---|---|
-| `assets/airbnb-bedroom.jpg` | previous image (shared with Budapest) | [7635919](https://www.pexels.com/photo/a-white-linen-on-the-bed-near-the-glass-window-with-a-view-7635919/) | Andrea Davis | Pexels License |
 | `assets/airbnb-before-turnover-matched.jpg` | previous image (shared with Budapest) | [37073368](https://www.pexels.com/photo/cozy-and-unmade-bed-with-striped-sheet-37073368/) | Griselda Belba | Pexels License |
 | `assets/airbnb-living-room.jpg` | previous image (shared with Budapest) | [19899076](https://www.pexels.com/photo/modern-interior-design-of-living-room-19899076/) | Lisa Anna | Pexels License |
 | `assets/apartment-wall-refresh.jpg` | previous image (shared with Budapest) | [7166569](https://www.pexels.com/photo/spacious-room-with-curtains-under-shiny-lamps-7166569/) | Max Vakhtbovych | Pexels License |
@@ -106,27 +92,21 @@ The before/after sliders on the home page (6 project cards, the modal comparison
 | `assets/courtyard-before-overgrown-lawn.jpg` | previous image (shared with Budapest) | [12949420](https://www.pexels.com/photo/brown-grass-field-12949420/) | Feyza Tuğba | Pexels License |
 | `assets/courtyard-before-overgrown-wall.jpg` | previous image (shared with Budapest) | [1084361](https://www.pexels.com/photo/green-grass-field-pathway-1084361/) | Brett Sayles | Pexels License |
 | `assets/courtyard-garden-1.jpg` | previous image (shared with Budapest) | [20588914](https://www.pexels.com/photo/cobblestone-alley-in-town-20588914/) | Thomas P | Pexels License |
-| `assets/courtyard-garden-2.jpg` | previous image (shared with Budapest) | [4946746](https://www.pexels.com/photo/arched-passage-in-old-building-4946746/) | Maria Orlova | Pexels License |
 | `assets/courtyard-garden-3.jpg` | previous image (shared with Budapest) | [4947117](https://www.pexels.com/photo/house-decorated-with-potted-flowers-and-plants-4947117/) | Maria Orlova | Pexels License |
 | `assets/courtyard-process-green-waste.jpg` | previous image (shared with Budapest) | [6363970](https://www.pexels.com/photo/close-up-of-wheelbarrow-6363970/) | Magda Ehlers | Pexels License |
 | `assets/courtyard-process-hedge-trimming.jpg` | previous image (shared with Budapest) | [38936350](https://www.pexels.com/photo/gardener-pruning-hedge-with-shears-outdoors-38936350/) | Magda Ehlers | Pexels License |
 | `assets/courtyard-process-mowing.jpg` | previous image (shared with Budapest) | [4162016](https://www.pexels.com/photo/red-and-black-push-lawn-mower-on-green-grass-4162016/) | Magda Ehlers | Pexels License |
 | `assets/courtyard-process-shrub-pruning.jpg` | previous image (shared with Budapest) | [12142540](https://www.pexels.com/photo/a-person-using-pruning-shears-12142540/) | Tamara Elnova | Pexels License |
 | `assets/drywall-before-matched.jpg` | previous image (shared with Budapest) | [7937303](https://www.pexels.com/photo/interior-of-unfinished-building-with-white-paint-7937303/) | Pavel Danilyuk | Pexels License |
-| `assets/finished-room-1.jpg` | previous image (shared with Budapest) | [3958956](https://www.pexels.com/photo/white-wooden-door-closet-3958956/) | Curtis Adams | Pexels License |
-| `assets/finished-room-2.jpg` | previous image (shared with Budapest) | [7865621](https://www.pexels.com/photo/empty-interior-with-white-walls-and-wooden-floor-7865621/) | Gustavo Galeano Maz | Pexels License |
 | `assets/garden-maintenance-hedge-trimming.jpg` | previous image (shared with Budapest) | [38936348](https://www.pexels.com/photo/gardener-trimming-hedge-with-pruning-shears-38936348/) | Magda Ehlers | Pexels License |
-| `assets/garden-maintenance-hero-garden.jpg` | previous image (shared with Budapest) | [34056718](https://www.pexels.com/photo/modern-apartment-exterior-with-lush-garden-34056718/) | Thang Nguyen | Pexels License |
 | `assets/garden-maintenance-lawn-trimming.jpg` | previous image (shared with Budapest) | [6728925](https://www.pexels.com/photo/a-person-cutting-grass-with-a-lawn-mower-6728925/) | Magic K | Pexels License |
 | `assets/garden-maintenance-leaf-cleanup.jpg` | previous image (shared with Budapest) | [9735037](https://www.pexels.com/photo/close-up-shot-of-a-red-rake-on-a-concrete-floor-9735037/) | Natalya Sh | Pexels License |
 | `assets/garden-maintenance-residential-front-garden.jpg` | previous image (shared with Budapest) | [7854134](https://www.pexels.com/photo/hands-cutting-the-plant-using-a-pruner-7854134/) | Kampus Production | Pexels License |
-| `assets/garden-maintenance-residential-hedge.jpg` | previous image (shared with Budapest) | [32520873](https://www.pexels.com/photo/worker-in-yellow-protective-gear-using-pressure-washer-32520873/) | Mikail Firat | Pexels License |
 | `assets/handyman-before-matched.jpg` | previous image (shared with Budapest) | [9908376](https://www.pexels.com/photo/renovation-of-an-apartmetn-flat-9908376/) | Pietro Greco | Pexels License |
 | `assets/handyman-services-drywall-drill.jpg` | previous image (shared with Budapest) | [4981794](https://www.pexels.com/photo/a-man-using-power-tool-4981794/) | Antoni Shkraba | Pexels License |
 | `assets/handyman-services-furniture-assembly.jpg` | previous image (shared with Budapest) | [5217124](https://www.pexels.com/photo/unrecognizable-man-hands-assembling-baby-cot-5217124/) | Yan Krukau | Pexels License |
 | `assets/handyman-services-hero-drilling.jpg` | previous image (shared with Budapest) | [9778302](https://www.pexels.com/photo/person-in-yellow-and-blue-knit-gloves-holding-black-and-gray-bottle-9778302/) | Mieke Boogert | Pexels License |
 | `assets/handyman-services-wall-fixtures.jpg` | previous image (shared with Budapest) | [8947560](https://www.pexels.com/photo/photo-of-a-person-hanging-an-empty-picture-frame-8947560/) | Kaboompics (kaboompics.com) | Pexels License |
-| `assets/office-before-touchup-matched.jpg` | previous image (shared with Budapest) | [37241151](https://www.pexels.com/photo/empty-modern-office-space-with-fluorescent-lighting-37241151/) | DΛVΞ GΛRCIΛ | Pexels License |
 | `assets/office-finished-1.jpg` | previous image (shared with Budapest) | [7534168](https://www.pexels.com/photo/interior-of-spacious-modern-office-7534168/) | Max Vakhtbovych | Pexels License |
 | `assets/office-finished-2.jpg` | previous image (shared with Budapest) | [7173673](https://www.pexels.com/photo/interior-of-modern-apartment-with-table-and-chair-7173673/) | Max Vakhtbovych | Pexels License |
 | `assets/office-finished-3.jpg` | previous image (shared with Budapest) | [20390772](https://www.pexels.com/photo/furniture-in-a-minimalist-conference-room-20390772/) | Paul Seling | Pexels License |
@@ -151,13 +131,9 @@ The before/after sliders on the home page (6 project cards, the modal comparison
 | `assets/gallery-drywall-before-2.jpg` | hotlinked Pexels ID 5606879 | [7937304](https://www.pexels.com/photo/a-room-under-construction-7937304/) | Pavel Danilyuk | Pexels License |
 | `assets/gallery-drywall-process-1.jpg` | hotlinked Pexels ID 3990359 | [15798786](https://www.pexels.com/photo/ladder-in-building-undergoing-refurbishment-15798786/) | Francesco Ungaro | Pexels License |
 | `assets/gallery-drywall-process-2.jpg` | hotlinked Pexels ID 6474313 | [6473980](https://www.pexels.com/photo/drilling-hole-on-the-wall-6473980/) | Tima Miroshnichenko | Pexels License |
-| `assets/gallery-drywall-process-3.jpg` | hotlinked Pexels ID 6474202 | [6473968](https://www.pexels.com/photo/close-up-shot-of-a-person-using-a-hand-drill-6473968/) | Tima Miroshnichenko | Pexels License |
 | `assets/gallery-drywall-process-4.jpg` | hotlinked Pexels ID 6474343 | [27728635](https://www.pexels.com/photo/drywall-plasterboard-wallboard-27728635/) | Pablo Fernandez | Pexels License |
-| `assets/gallery-drywall-process-5.jpg` | hotlinked Pexels ID 6474300 | [8469943](https://www.pexels.com/photo/unfinished-wall-plugs-and-switch-on-a-white-wall-8469943/) | Thirdman | Pexels License |
 | `assets/gallery-drywall-process-6.jpg` | hotlinked Pexels ID 6474129 | [5493673](https://www.pexels.com/photo/a-construction-worker-working-at-site-5493673/) | Antoni Shkraba | Pexels License |
-| `assets/gallery-drywall-after-1.jpg` | hotlinked Pexels ID 9826455 | [16333971](https://www.pexels.com/photo/sunlight-on-wooden-floor-in-empty-room-16333971/) | NITIN CHAUHAN | Pexels License |
 | `assets/gallery-handyman-before-1.jpg` | hotlinked Pexels ID 13909112 | [8454347](https://www.pexels.com/photo/photo-of-an-untidy-and-messy-white-wooden-closet-8454347/) | Ron Lach | Pexels License |
-| `assets/gallery-handyman-before-2.jpg` | hotlinked Pexels ID 13588248 | [4756490](https://www.pexels.com/photo/interior-of-a-building-during-renovations-4756490/) | Monica Silvestre | Pexels License |
 | `assets/gallery-handyman-process-1.jpg` | hotlinked Pexels ID 23224978 | [31755424](https://www.pexels.com/photo/close-up-of-hands-assembling-wooden-furniture-31755424/) | Sóc Năng Động | Pexels License |
 | `assets/gallery-handyman-process-2.jpg` | hotlinked Pexels ID 4981802 | [1249611](https://www.pexels.com/photo/person-using-dewalt-cordless-impact-driver-on-brown-board-1249611/) | Bidvine | Pexels License |
 | `assets/gallery-handyman-after-1.jpg` | hotlinked Pexels ID 19109111 | [19955736](https://www.pexels.com/photo/white-shelves-with-potted-plants-on-a-wall-19955736/) | Alex Tyson | Pexels License |
@@ -170,11 +146,29 @@ The before/after sliders on the home page (6 project cards, the modal comparison
 | `assets/gallery-airbnb-after-1.jpg` | hotlinked Pexels ID 6764827 | [6580396](https://www.pexels.com/photo/modern-design-of-an-apartment-flat-6580396/) | Max Vakhtbovych | Pexels License |
 | `assets/gallery-airbnb-after-2.jpg` | hotlinked Pexels ID 8135495 | [12289355](https://www.pexels.com/photo/bedroom-interior-design-12289355/) | dada _design | Pexels License |
 | `assets/gallery-airbnb-after-3.jpg` | hotlinked Pexels ID 19899060 | [6782468](https://www.pexels.com/photo/apartment-interior-with-bed-near-curtains-on-windows-6782468/) | Max Vakhtbovych | Pexels License |
-| `assets/gallery-airbnb-after-4.jpg` | hotlinked Pexels ID 271624 | [30554297](https://www.pexels.com/photo/modern-dubai-living-room-with-cozy-interiors-30554297/) | AJ Ahamad | Pexels License |
 | `assets/gallery-office-before-1.jpg` | hotlinked Pexels ID 5483236 | [19837082](https://www.pexels.com/photo/empty-room-interior-19837082/) | Molnár Tamás Photography | Pexels License |
-| `assets/gallery-office-before-2.jpg` | hotlinked Pexels ID 8477444 | [35539060](https://www.pexels.com/photo/spacious-modern-office-with-natural-light-35539060/) | Peter Vang | Pexels License |
 | `assets/gallery-office-process-1.jpg` | hotlinked Pexels ID 5511098 | [5691503](https://www.pexels.com/photo/anonymous-man-installing-window-in-room-5691503/) | Ksenia Chernaya | Pexels License |
 | `assets/gallery-office-after-1.jpg` | hotlinked Pexels ID 7534216 | [7511754](https://www.pexels.com/photo/table-with-plants-in-boardroom-7511754/) | Max Vakhtbovych | Pexels License |
 | `assets/gallery-office-after-2.jpg` | hotlinked Pexels ID 36631699 | [6794968](https://www.pexels.com/photo/chairs-and-table-in-stylish-office-6794968/) | Max Vakhtbovych | Pexels License |
 | `assets/gallery-office-after-3.jpg` | hotlinked Pexels ID 1181406 | [7750129](https://www.pexels.com/photo/white-desks-and-swivel-chairs-in-the-office-7750129/) | Max Vakhtbovych | Pexels License |
 | `assets/paint-showcase-galaxy-night-mural.webp` | previous image (shared with Budapest) | [2838545](https://www.pexels.com/photo/contemporary-art-2838545/) | Ann H | Pexels License |
+
+## 2026-12-01 – Képgalériák átnézése: eltávolított képek
+
+A képeket egyenként átnéztük (`docs/kepgaleriak-terv.md`). Az alábbiak nem illettek egy soproni / közép-európai ingatlankarbantartó céghez, vagy ismétlődtek; a fájlok (a webp-változatokkal együtt), a `scripts/image-manifest.json` bejegyzései és a fenti táblázatok megfelelő sorai törölve. Forrásaik a git-történetben megmaradtak. Új kép nem került be; a pótlás meglévő képekből történt.
+
+| Törölt fájl | Ok | Pótlás (meglévő kép) |
+|---|---|---|
+| `assets/airbnb-bedroom.jpg` | felhőkarcolós nagyvárosi kilátás | Airbnb kis kártya: gallery-airbnb-after-3; Átadás munkapélda: gallery-handyman-after-5 |
+| `assets/courtyard-garden-2.jpg` | banánpálmás, mediterrán udvar | – |
+| `assets/finished-room-1.jpg` | amerikai szoba (mennyezeti ventilátor, toló-emelő ablak, amerikai konnektor) | főoldali fő kép: apartment-wall-refresh; festés kártyák: cleaning-services-move-out-room |
+| `assets/finished-room-2.jpg` | amerikai folyosó (amerikai konnektorok, ajtók) | gipszkarton kártyák: property-maintenance-drywall-sanding |
+| `assets/gallery-airbnb-after-4.jpg` | felhőkarcolók az ablakban (forrás: „modern Dubai living room”) | – |
+| `assets/gallery-drywall-after-1.jpg` | amerikai ház (padlószegély-fűtőtest, toló-emelő ablak) | gipszkarton-galéria „kész”: apartment-wall-refresh |
+| `assets/gallery-drywall-process-3.jpg` | ugyanaz a jelenet, mint a gallery-drywall-process-2 | – |
+| `assets/gallery-drywall-process-5.jpg` | szinte üres fehér fal, ellentmondásos fázis | – |
+| `assets/gallery-handyman-before-2.jpg` | amerikai faszerkezetes ház bontása | ezermester-galéria „kiindulás”: handyman-before-matched |
+| `assets/gallery-office-before-2.jpg` | amerikai irodabelső (padlórács, amerikai konnektor) | – |
+| `assets/garden-maintenance-hero-garden.jpg` | trópusi lakópark (frangipáni, pálma) | kertoldal fő kép és megosztási kép: courtyard-garden-1; főoldali kert kártyák: courtyard-garden-3 |
+| `assets/garden-maintenance-residential-hedge.jpg` | ipari magasnyomású mosás, nem kert | „Wege und Pflaster reinigen” kártya: courtyard-garden-3 |
+| `assets/office-before-touchup-matched.jpg` | amerikai irodaszint, erős zöld színtorzulás | „Büro vor einem Besuch” kártya és iroda projektadat: gallery-office-before-1 |
