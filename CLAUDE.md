@@ -26,6 +26,14 @@ Ezek a szabályok minden munkamenetre érvényesek ebben a repóban.
 - A cég Sopronban és környékén dolgozik, szolgáltatási területtel, utcai cím nélkül.
 - Google-profil link: [később adom meg]
 
+## Folyamatban lévő feladat: a nyelvek szétválasztása
+
+- **Branch:** `nyelvek-szetvalasztasa` (a `main`-ből). Merge a `main`-be csak az én engedélyemmel.
+- **Terv:** `docs/nyelvek-szetvalasztasa-terv.md` (minta: a budapest-property-services repó PR #6).
+- **Állapot (2026-12-01):** a terv elkészült, **jóváhagyásra vár**. Még egyik oldal sincs átalakítva.
+- **Következő lépés:** a jóváhagyás után az 1. lépés (takarítás oldalpár), utána megállás a jóváhagyásig.
+- **Fontos:** a `hu/adatkezelesi-tajekoztato.html` német paneljeit a törlés előtt menteni kell a `docs/datenschutzhinweise-de-forras.md` fájlba (terv, 7. pont).
+
 ## Későbbi feladatok
 
 - **Impressum-oldalak, tablet: a nyitott mobilmenü alja levágódik.** Az `impresszum.html` és a `hu/impresszum.html` oldalon magas képernyőn (pl. 820×1180) a menübeli telefongomb (`.nav-mobile-tools`) nem látszik és nem koppintható. Ok: a `.header` `backdrop-filter: blur(16px)` stílusa miatt a `position: fixed` `.nav` panel a fejléchez igazodik, nem a képernyőhöz. Nyitott menünél a `html`/`body` `overflow: hidden` (`styles.css`, `html.nav-menu-open, body.nav-menu-open`), és rövid oldalon a body (kb. 917 px) alacsonyabb a képernyőnél, ezért a panel a body aljánál levágódik. A hiba az 1. javítási kör előtt is megvolt.
