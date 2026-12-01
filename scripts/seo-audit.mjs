@@ -457,7 +457,7 @@ for (const rule of cssRules(mainCss)) {
 // no-JS link (.lang-fallback) to its paired page, placed right before the script-only
 // language button. og:locale names the page language on every page.
 {
-  const separatedKeys = new Set(["cleaning"]);
+  const separatedKeys = new Set(["cleaning", "maintenance", "handyman", "painting", "gardde", "airbnb", "foreignOwners"]);
   for (const page of pages) {
     const html = read(page.file);
     const ogLocale = attr(html.match(/<meta\s+property=["']og:locale["'][^>]*>/i)?.[0] || "", "content");
