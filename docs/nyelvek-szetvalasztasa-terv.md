@@ -1,6 +1,6 @@
 # Nyelvek szétválasztása – terv
 
-Állapot: **jóváhagyva** (2026-12-01; a tulajdonos mindhárom lépést egyben engedélyezte). Branch: `nyelvek-szetvalasztasa` (a `main` `5398fd8` commitjából). Merge a `main`-be csak a tulajdonos kifejezett engedélyével.
+Állapot: **kész** (2026-12-01): mindhárom lépés elkészült és ellenőrizve; a tulajdonos a lépéseket egyben engedélyezte. Branch: `nyelvek-szetvalasztasa` (a `main` `5398fd8` commitjából). Merge a `main`-be csak a tulajdonos kifejezett engedélyével.
 
 Minta: a budapest-property-services repó azonos feladata (PR #6, `docs/nyelvek-szetvalasztasa-terv.md`). Ahol lehet, ugyanazt a megoldást követjük; az eltéréseket alább jelezzük.
 
@@ -126,6 +126,20 @@ Minden teszt egy óránál rövidebb részekre bontva.
 - JS nélküli képernyőképnél a görgetést a tesztvezérlő végzi, és felvétel előtt végig kell görgetni (lusta képek).
 - A belső linkek száma csökkenhet: a törölt, sosem látható panelekben is voltak linkek.
 
+## Tapasztalatok (Sopron)
+
+- **Csak behúzást tartalmazó sorok:** ahol egy törölt panel egyedül állt a sorában, a sor behúzása is törlődött (az újsor marad). Ez is tiszta törlés, a megjelenés nem változik, és így a `git diff --check` sem jelez (Budapesten ezek a sorok bennmaradtak).
+- **A főoldalakon a festés-tipp** a statikus HTML-ben is két nyelven volt; a másik nyelvű fele törlődött. JS-sel a `script.js` szótárából csak az aktuális nyelvű felirat készül.
+- **A főoldali nyelvváltó** nem `#langBtn`, hanem `.language-selector`, JS nélkül „DE” / „Deutsch” (mobil / asztal) felirattal; a tartalék nézetben ennek a helyén áll a „Magyar” / „Deutsch” link. Az összevető szkriptnek ezt is el kell fogadnia kivételként.
+- **A belső hivatkozások száma** 1530-ról 1473-ra csökkent (a törölt, sosem látható panelekben lévő linkek).
+
+## Ellenőrzés eredménye (3. lépés, végső állapot)
+
+- Képernyőképek: 20 oldal × 4 eszköz (390×844, 844×390, 820×1180, 1366×900), JS-sel és JS nélkül = 160 felvétel. JS-sel mind pixelre és szövegre azonos; JS nélkül az egyetlen eltérés a fejléc nyelvváltó-területe (a gomb / választó helyett a `.lang-fallback` link), a magasság mindenhol változatlan.
+- Rejtett másik nyelv: 0 a HTML-ben és a JS futása után is (a 404 szándékosan kétnyelvű).
+- Nyelvváltó: 19 oldal × (JS asztal + JS mobil + JS nélkül asztal + mobil) = 76 eset, mind a pároldalra visz, JS-sel a horgonnyal együtt.
+- `seo-audit.mjs` (negatív teszttel), `quote-form-tests.mjs`, a `pages.yml` build-lépése és a teljes linkbejárás (214 URL) hibátlan.
+
 ## Állapot
 
-Az aktuális állapot a CLAUDE.md „Folyamatban lévő feladat” részében van.
+Lezárva; az összefoglaló a CLAUDE.md „Lezárt feladat” részében van.

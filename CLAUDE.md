@@ -26,13 +26,12 @@ Ezek a szabályok minden munkamenetre érvényesek ebben a repóban.
 - A cég Sopronban és környékén dolgozik, szolgáltatási területtel, utcai cím nélkül.
 - Google-profil link: [később adom meg]
 
-## Folyamatban lévő feladat: a nyelvek szétválasztása
+## Lezárt feladat: a nyelvek szétválasztása
 
-- **Branch:** `nyelvek-szetvalasztasa` (a `main`-ből). Merge a `main`-be csak az én engedélyemmel.
-- **Terv:** `docs/nyelvek-szetvalasztasa-terv.md` (minta: a budapest-property-services repó PR #6).
-- **Állapot (2026-12-01):** a terv jóváhagyva (a tulajdonos mindhárom lépést egyben engedélyezte, merge csak hibátlan ellenőrzés után). **1. lépés kész és ellenőrizve:** takarítás oldalpár, `script.js` (3 módosítás), CSS, audit, német adatkezelési forrás mentve (`docs/datenschutzhinweise-de-forras.md`). **2. lépés kész és ellenőrizve:** a maradék 6 szolgáltatásoldalpár.
-- **Következő lépés:** 3. lépés (impresszumok, adatkezelési tájékoztató, főoldalak, audit minden oldalra), utána PR és merge, ha minden ellenőrzés hibátlan.
-- **Fontos:** a `hu/adatkezelesi-tajekoztato.html` német szövege már mentve van a `docs/datenschutzhinweise-de-forras.md` fájlban (terv, 7. pont); csak utána szabad törölni a paneleket.
+- **Állapot:** kész, mind a 3 lépés ellenőrizve (2026-12-01). Terv, ellenőrzés és tapasztalatok: `docs/nyelvek-szetvalasztasa-terv.md`.
+- **Eredmény:** minden URL csak a saját nyelvét tartalmazza (nincs rejtett másik nyelvű `data-lang-panel`, `data-text-*` vagy `data-aria-*`). A nyelvváltó JS-sel a menüből, JS nélkül a `.lang-fallback` linkkel visz a pároldalra (az adatkezelési tájékoztatóról a német főoldalra). A `404.html` szándékosan kétnyelvű (egy fájl szolgál ki minden hiányzó címet).
+- **A német adatkezelési szöveg** megmaradt: `docs/datenschutzhinweise-de-forras.md` (közzététel előtt egyeztetni kell a magyar változattal).
+- **Szabály új oldalhoz:** csak az oldal nyelvén írj szöveget. Kell egy `.lang-fallback` link a pároldalra, közvetlenül a `#langBtn` / `.language-selector` **elé**. A `seo-audit.mjs` mindkettőt ellenőrzi minden oldalon, az `og:locale`-val együtt.
 
 ## Későbbi feladatok
 
