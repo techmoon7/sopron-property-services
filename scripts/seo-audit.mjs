@@ -457,12 +457,10 @@ for (const rule of cssRules(mainCss)) {
 // no-JS link (.lang-fallback) to its paired page, placed right before the script-only
 // language button. og:locale names the page language on every page.
 {
-  const separatedKeys = new Set(["cleaning", "maintenance", "handyman", "painting", "gardde", "airbnb", "foreignOwners"]);
   for (const page of pages) {
     const html = read(page.file);
     const ogLocale = attr(html.match(/<meta\s+property=["']og:locale["'][^>]*>/i)?.[0] || "", "content");
     if (ogLocale !== { de: "de_DE", hu: "hu_HU" }[page.lang]) fail(`${page.file}: og:locale must be ${page.lang === "de" ? "de_DE" : "hu_HU"}, found "${ogLocale}"`);
-    if (!separatedKeys.has(page.key)) continue;
     const other = page.lang === "hu" ? "de" : "hu";
     const panels = (html.match(new RegExp(`data-lang-panel=["']${other}["']`, "g")) || []).length;
     if (panels) fail(`${page.file}: ${panels} other-language (${other}) data-lang-panel element(s) left`);
