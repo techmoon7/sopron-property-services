@@ -1,6 +1,6 @@
 # Nyelvek szétválasztása – terv
 
-Állapot: **terv, jóváhagyásra vár** (2026-12-01). Branch: `nyelvek-szetvalasztasa` (a `main` `5398fd8` commitjából). Merge a `main`-be csak a tulajdonos kifejezett engedélyével.
+Állapot: **jóváhagyva** (2026-12-01; a tulajdonos mindhárom lépést egyben engedélyezte). Branch: `nyelvek-szetvalasztasa` (a `main` `5398fd8` commitjából). Merge a `main`-be csak a tulajdonos kifejezett engedélyével.
 
 Minta: a budapest-property-services repó azonos feladata (PR #6, `docs/nyelvek-szetvalasztasa-terv.md`). Ahol lehet, ugyanazt a megoldást követjük; az eltéréseket alább jelezzük.
 
