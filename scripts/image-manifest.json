@@ -1,15 +1,4 @@
 {
-  "airbnb-bedroom.jpg": {
-    "height": 1067,
-    "sha256": "7b8bc14c3fe6131a6ddfb6c5000f9d921c2ab0541ab1fd37c84adc8073ea8145",
-    "variants": [
-      "airbnb-bedroom-480w.webp",
-      "airbnb-bedroom-800w.webp",
-      "airbnb-bedroom-1200w.webp",
-      "airbnb-bedroom-1600w.webp"
-    ],
-    "width": 1600
-  },
   "airbnb-before-turnover-matched.jpg": {
     "height": 1067,
     "sha256": "9fd725f80d8f3a64589269197ac323af942ebbfe9bb990f9c40909fece64ff04",
@@ -163,17 +152,6 @@
     ],
     "width": 1600
   },
-  "courtyard-garden-2.jpg": {
-    "height": 900,
-    "sha256": "6be242f0b4733cc94bd95189096db2c4dbae80d740b5eb3013f5ae0d10ddaf9f",
-    "variants": [
-      "courtyard-garden-2-480w.webp",
-      "courtyard-garden-2-800w.webp",
-      "courtyard-garden-2-1200w.webp",
-      "courtyard-garden-2-1600w.webp"
-    ],
-    "width": 1600
-  },
   "courtyard-garden-3.jpg": {
     "height": 1067,
     "sha256": "1f54405335ebb6f1d642a7eedb33199b38527c3abab074fd3719089eac35b85c",
@@ -240,28 +218,6 @@
     ],
     "width": 1600
   },
-  "finished-room-1.jpg": {
-    "height": 1067,
-    "sha256": "ec7dd0ddcc84761802e1e79ef5253a0220191d11746da4b4442df8c9398a2a40",
-    "variants": [
-      "finished-room-1-480w.webp",
-      "finished-room-1-800w.webp",
-      "finished-room-1-1200w.webp",
-      "finished-room-1-1600w.webp"
-    ],
-    "width": 1600
-  },
-  "finished-room-2.jpg": {
-    "height": 1067,
-    "sha256": "e63739cc96e8c1ed75de9b8b04468fb984c7e50d9564b7828b05fdf8a789dd28",
-    "variants": [
-      "finished-room-2-480w.webp",
-      "finished-room-2-800w.webp",
-      "finished-room-2-1200w.webp",
-      "finished-room-2-1600w.webp"
-    ],
-    "width": 1600
-  },
   "gallery-airbnb-after-1.jpg": {
     "height": 1068,
     "sha256": "8fce4accc100f201c6254adb51a6e89dd750e1a63d2da831f4290706a54da0fe",
@@ -295,17 +251,6 @@
     ],
     "width": 1600
   },
-  "gallery-airbnb-after-4.jpg": {
-    "height": 1067,
-    "sha256": "0f955db54574b6a2f7de7653a6c2dc78a052865093d713f5f7f3ff5743cedf88",
-    "variants": [
-      "gallery-airbnb-after-4-480w.webp",
-      "gallery-airbnb-after-4-800w.webp",
-      "gallery-airbnb-after-4-1200w.webp",
-      "gallery-airbnb-after-4-1600w.webp"
-    ],
-    "width": 1600
-  },
   "gallery-airbnb-before-1.jpg": {
     "height": 1600,
     "sha256": "e8c26ae912472a2ef68c9eb444e0211b057c75fceaa891a6f8c7ba8ba1b2ae6e",
@@ -325,16 +270,6 @@
       "gallery-airbnb-process-1-1067w.webp"
     ],
     "width": 1067
-  },
-  "gallery-drywall-after-1.jpg": {
-    "height": 1600,
-    "sha256": "394dbc862c264fdfd607313dbee2d8ca3fd8cd405d953a5b1832bab85f8f6f0b",
-    "variants": [
-      "gallery-drywall-after-1-480w.webp",
-      "gallery-drywall-after-1-800w.webp",
-      "gallery-drywall-after-1-1199w.webp"
-    ],
-    "width": 1199
   },
   "gallery-drywall-before-1.jpg": {
     "height": 1067,
@@ -377,17 +312,6 @@
     ],
     "width": 1067
   },
-  "gallery-drywall-process-3.jpg": {
-    "height": 1067,
-    "sha256": "b439b864a5311fffdcc8866b79628889db83180c997d09f0d93588875847e468",
-    "variants": [
-      "gallery-drywall-process-3-480w.webp",
-      "gallery-drywall-process-3-800w.webp",
-      "gallery-drywall-process-3-1200w.webp",
-      "gallery-drywall-process-3-1600w.webp"
-    ],
-    "width": 1600
-  },
   "gallery-drywall-process-4.jpg": {
     "height": 1200,
     "sha256": "e01aff7a1aa3d6978bde41d3fec1d6c810e62dd93ff7c0c9f735a39d5127e97a",
@@ -398,16 +322,6 @@
       "gallery-drywall-process-4-1600w.webp"
     ],
     "width": 1600
-  },
-  "gallery-drywall-process-5.jpg": {
-    "height": 1600,
-    "sha256": "2b5b5704bd5349d299a07d2058072c69d3e3942e59ce61ecd0bd132f42a4a7fc",
-    "variants": [
-      "gallery-drywall-process-5-480w.webp",
-      "gallery-drywall-process-5-800w.webp",
-      "gallery-drywall-process-5-1067w.webp"
-    ],
-    "width": 1067
   },
   "gallery-drywall-process-6.jpg": {
     "height": 1600,
@@ -484,16 +398,6 @@
     ],
     "width": 1067
   },
-  "gallery-handyman-before-2.jpg": {
-    "height": 1600,
-    "sha256": "f434fd3e55f0626d40bd53a6470e8cfa488a37d03af367e138c7d34b1d6f88ff",
-    "variants": [
-      "gallery-handyman-before-2-480w.webp",
-      "gallery-handyman-before-2-800w.webp",
-      "gallery-handyman-before-2-1199w.webp"
-    ],
-    "width": 1199
-  },
   "gallery-handyman-process-1.jpg": {
     "height": 1068,
     "sha256": "2594d6d221fbb834bb6f63e978b06aa1c3452cfcb36a87445159e8426c2f4040",
@@ -558,17 +462,6 @@
       "gallery-office-before-1-1067w.webp"
     ],
     "width": 1067
-  },
-  "gallery-office-before-2.jpg": {
-    "height": 900,
-    "sha256": "50bdd21726b79e03ad9d6dd050715d5f90bad5b4f654ff3dbcdcafa95a8459cc",
-    "variants": [
-      "gallery-office-before-2-480w.webp",
-      "gallery-office-before-2-800w.webp",
-      "gallery-office-before-2-1200w.webp",
-      "gallery-office-before-2-1600w.webp"
-    ],
-    "width": 1600
   },
   "gallery-office-process-1.jpg": {
     "height": 1068,
@@ -656,17 +549,6 @@
     ],
     "width": 1600
   },
-  "garden-maintenance-hero-garden.jpg": {
-    "height": 1067,
-    "sha256": "c655f42bff06fb97d02daf0bfbde2e47edb6c67f1702fa87feb902b222e5cb37",
-    "variants": [
-      "garden-maintenance-hero-garden-480w.webp",
-      "garden-maintenance-hero-garden-800w.webp",
-      "garden-maintenance-hero-garden-1200w.webp",
-      "garden-maintenance-hero-garden-1600w.webp"
-    ],
-    "width": 1600
-  },
   "garden-maintenance-lawn-trimming.jpg": {
     "height": 1067,
     "sha256": "f61595df7f813a7b7e8ad8c38314cd007cd2556aa0d0da55e2463bbe268ccc89",
@@ -696,17 +578,6 @@
       "garden-maintenance-residential-front-garden-800w.webp",
       "garden-maintenance-residential-front-garden-1200w.webp",
       "garden-maintenance-residential-front-garden-1600w.webp"
-    ],
-    "width": 1600
-  },
-  "garden-maintenance-residential-hedge.jpg": {
-    "height": 1483,
-    "sha256": "867ecc05351888d5168f98105887b57ad62557e2870ab63bf77b1b470afc55fe",
-    "variants": [
-      "garden-maintenance-residential-hedge-480w.webp",
-      "garden-maintenance-residential-hedge-800w.webp",
-      "garden-maintenance-residential-hedge-1200w.webp",
-      "garden-maintenance-residential-hedge-1600w.webp"
     ],
     "width": 1600
   },
@@ -761,17 +632,6 @@
       "handyman-services-wall-fixtures-800w.webp",
       "handyman-services-wall-fixtures-1200w.webp",
       "handyman-services-wall-fixtures-1600w.webp"
-    ],
-    "width": 1600
-  },
-  "office-before-touchup-matched.jpg": {
-    "height": 1067,
-    "sha256": "4ec7fdb679ff4e17a0b800d75ec093395169d9cdd32baf0099b5794d923e3918",
-    "variants": [
-      "office-before-touchup-matched-480w.webp",
-      "office-before-touchup-matched-800w.webp",
-      "office-before-touchup-matched-1200w.webp",
-      "office-before-touchup-matched-1600w.webp"
     ],
     "width": 1600
   },

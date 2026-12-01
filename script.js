@@ -5181,9 +5181,9 @@
 
 
   const phaseLabel = {
-    before: { hu: "Előtte", de: "Vorher" },
-    process: { hu: "Munkafolyamat", de: "Arbeitsschritt" },
-    after: { hu: "Kész állapot", de: "Fertig" },
+    before: { hu: "Kiindulás", de: "Ausgangslage" },
+    process: { hu: "Munkafázis", de: "Arbeitsschritt" },
+    after: { hu: "Eredmény", de: "Ergebnis" },
   };
 
   const phaseText = (phase) => tx(phaseLabel[phase] || phaseLabel.process);
@@ -5268,8 +5268,9 @@
   const services = [
     {
       key: "painting",
-      cover: "assets/finished-room-1.jpg",
+      cover: "assets/cleaning-services-move-out-room.jpg",
       title: { hu: "Festés, falfrissítés", de: "Anstrich und Wandauffrischung" },
+      galleryTitle: { hu: "Példák: faljavítás és festés", de: "Beispiele: Wandreparatur und Anstrich" },
       text: {
         hu:
           "Megkopott, foltos vagy foltozott falak rendbetétele vendég- vagy bérlőváltás, fotózás vagy irodai látogatás előtt. Nem hangzatos ígéret a cél, hanem tiszta fal, egységes hatás és nyugodt szívvel átadható helyiség.",
@@ -5283,16 +5284,15 @@
         ["assets/gallery-painting-process-2.jpg", "process", { hu: "Festékek és eszközök egy felújítás alatti lakásban", de: "Farben und Werkzeug in einer Wohnung während der Renovierung" }],
         ["assets/gallery-painting-process-3.jpg", "process", { hu: "Festőtálcák és hengerek letakart padlón", de: "Farbwannen und Rollen auf abgedecktem Boden" }],
         ["assets/gallery-painting-process-4.jpg", "process", { hu: "Javítófestés ecsettel a konnektorok körül", de: "Ausbessern mit dem Pinsel rund um die Steckdosen" }],
-        ["assets/finished-room-1.jpg", "after", { hu: "Világos, üres szoba frissen festett falakkal és parkettával", de: "Heller, leerer Raum mit frisch gestrichenen Wänden und Parkett" }],
-        ["assets/finished-room-2.jpg", "after", { hu: "Hosszú, frissen festett folyosó fapadlóval", de: "Langer, frisch gestrichener Flur mit Holzboden" }],
+        ["assets/cleaning-services-move-out-room.jpg", "after", { hu: "Üres, rendezett szoba parkettával és erkélyajtóval", de: "Leerer, aufgeräumter Raum mit Parkett und Balkontür" }],
         ["assets/airbnb-living-room.jpg", "after", { hu: "Rendezett, világos nappali kanapéval és étkezőasztallal", de: "Aufgeräumtes, helles Wohnzimmer mit Sofa und Esstisch" }],
-        ["assets/airbnb-bedroom.jpg", "after", { hu: "Világos, frissen bevetett hálószoba nagy ablakkal", de: "Helles, frisch bezogenes Schlafzimmer mit großem Fenster" }],
       ],
     },
     {
       key: "drywall",
       cover: "assets/property-maintenance-drywall-sanding.jpg",
       title: { hu: "Gipszkarton, álmennyezet", de: "Trockenbau und abgehängte Decken" },
+      galleryTitle: { hu: "Példák: gipszkarton és glettelés", de: "Beispiele: Trockenbau und Spachteln" },
       text: {
         hu:
           "Sérült vagy befejezetlen gipszkarton, hézagolás, glettelés, csiszolás és festésre kész felület. A jó javítás nem lóg ki: beleolvad a helyiség egészébe.",
@@ -5305,17 +5305,16 @@
         ["assets/gallery-drywall-before-2.jpg", "before", { hu: "Nyers falak és ajtónyílások egy építés alatt álló lakásban", de: "Rohe Wände und Türöffnungen in einer Wohnung im Rohbau" }],
         ["assets/gallery-drywall-process-1.jpg", "process", { hu: "Létra és anyagok egy felújítás alatti szobában", de: "Leiter und Material in einem Raum während der Sanierung" }],
         ["assets/gallery-drywall-process-2.jpg", "process", { hu: "Gipszkartonlap csavarozása lézeres vezetéssel", de: "Eine Gipskartonplatte wird mit Laserführung verschraubt" }],
-        ["assets/gallery-drywall-process-3.jpg", "process", { hu: "Csavarbehajtó gipszkarton falon, közelről", de: "Schraubgerät an einer Gipskartonwand aus der Nähe" }],
         ["assets/gallery-drywall-process-4.jpg", "process", { hu: "Egymásra rakott gipszkartonlapok", de: "Gestapelte Gipskartonplatten" }],
-        ["assets/gallery-drywall-process-5.jpg", "process", { hu: "Elkészült, sima fal konnektorokkal", de: "Fertige, glatte Wand mit Steckdosen" }],
         ["assets/gallery-drywall-process-6.jpg", "process", { hu: "Gipszkarton fal glettelése", de: "Eine Gipskartonwand wird verspachtelt" }],
-        ["assets/gallery-drywall-after-1.jpg", "after", { hu: "Napfényes, kész szoba fapadlóval", de: "Sonniger, fertiger Raum mit Holzboden" }],
+        ["assets/apartment-wall-refresh.jpg", "after", { hu: "Sima, festett fal konnektorokkal egy üres szobában", de: "Glatte, gestrichene Wand mit Steckdosen in einem leeren Raum" }],
       ],
     },
     {
       key: "garden",
       cover: "assets/courtyard-garden-1.jpg",
       title: { hu: "Kert és udvar rendbetétele", de: "Garten und Außenbereich in Ordnung bringen" },
+      galleryTitle: { hu: "Példák rendezett kültérre", de: "Beispiele für gepflegte Außenbereiche" },
       text: {
         hu:
           "Magas fű, benőtt udvar, gazos bejárat vagy terasz rendbetétele hétköznapi soproni környezetben. Kiadó lakásnál, Airbnb-nél és irodánál már a kapuban eldől az első benyomás.",
@@ -5331,7 +5330,6 @@
         ["assets/courtyard-process-shrub-pruning.jpg", "process", { hu: "Cserje metszése metszőollóval", de: "Ein Strauch wird mit der Gartenschere zurückgeschnitten" }],
         ["assets/courtyard-process-green-waste.jpg", "process", { hu: "Talicska levágott növényekkel", de: "Schubkarre mit Grünschnitt" }],
         ["assets/courtyard-garden-1.jpg", "after", { hu: "Macskaköves belső udvar cserepes növényekkel", de: "Gepflasterter Innenhof mit Topfpflanzen" }],
-        ["assets/courtyard-garden-2.jpg", "after", { hu: "Boltíves átjáró rendezett belső udvarral és növényekkel", de: "Torbogen mit gepflegtem Innenhof und Pflanzen" }],
         ["assets/courtyard-garden-3.jpg", "after", { hu: "Világos udvar virágzó cserepes növényekkel", de: "Heller Hof mit blühenden Topfpflanzen" }],
       ],
     },
@@ -5339,6 +5337,7 @@
       key: "handyman",
       cover: "assets/handyman-services-wall-fixtures.jpg",
       title: { hu: "Apró javítások, szerelés", de: "Kleinreparaturen und Montagen" },
+      galleryTitle: { hu: "Példák: apró javítások és szerelések", de: "Beispiele: Kleinreparaturen und Montagen" },
       text: {
         hu:
           "Polc, karnis, akadó ajtó, szegélyléc, rögzítés és az átadás előtt felbukkanó apróságok – egyetlen listán. Egyenként semmiségnek tűnnek, együtt viszont sokat rontanak a tulajdonos, a bérlő vagy a vendég élményén.",
@@ -5347,7 +5346,7 @@
       },
       photos: [
         ["assets/gallery-handyman-before-1.jpg", "before", { hu: "Rendetlen, nyitott beépített szekrény", de: "Unordentlicher, offener Einbauschrank" }],
-        ["assets/gallery-handyman-before-2.jpg", "before", { hu: "Bontás alatt álló belső tér", de: "Innenraum während der Rückbauarbeiten" }],
+        ["assets/handyman-before-matched.jpg", "before", { hu: "Üres szoba dobozokkal és létrával, átadás előtt", de: "Leerer Raum mit Kartons und Leiter vor der Übergabe" }],
         ["assets/gallery-handyman-process-1.jpg", "process", { hu: "Fa ülőke összeszerelése", de: "Ein Holzhocker wird zusammengebaut" }],
         ["assets/gallery-handyman-process-2.jpg", "process", { hu: "Csavarozás akkus csavarbehajtóval", de: "Verschrauben mit dem Akku-Schlagschrauber" }],
         ["assets/handyman-services-wall-fixtures.jpg", "after", { hu: "Képkeret elhelyezése a falon", de: "Ein Bilderrahmen wird an der Wand ausgerichtet" }],
@@ -5365,11 +5364,12 @@
     {
       key: "paint",
       type: { hu: "Festés / faljavítás", de: "Maler-/Wandreparatur" },
-      cover: "assets/finished-room-1.jpg",
+      cover: "assets/cleaning-services-move-out-room.jpg",
       comparison: false,
       before: "assets/painting-before-matched.jpg",
-      after: "assets/finished-room-1.jpg",
+      after: "assets/cleaning-services-move-out-room.jpg",
       title: { hu: "A megkopott falból újra egyenletes, tiszta felület", de: "Aus müden Wänden wird wieder eine saubere Fläche" },
+      galleryTitle: services[0].galleryTitle,
       summary: {
         hu:
           "Bérlőváltás vagy vendégérkezés előtt minden falhiba szembeötlő. Az a cél, hogy a szoba gyorsan újra rendezett és megmutatható legyen.",
@@ -5389,11 +5389,12 @@
     {
       key: "drywall",
       type: { hu: "Gipszkarton / mennyezet", de: "Trockenbau / Decke" },
-      cover: "assets/finished-room-2.jpg",
+      cover: "assets/property-maintenance-drywall-sanding.jpg",
       comparison: false,
       before: "assets/drywall-before-matched.jpg",
-      after: "assets/finished-room-2.jpg",
+      after: "assets/apartment-wall-refresh.jpg",
       title: { hu: "A befejezetlen gipszkartonból festhető felület", de: "Vom unfertigen Gipskarton zur streichfertigen Fläche" },
+      galleryTitle: services[1].galleryTitle,
       summary: {
         hu:
           "A kilátszó hézagoktól, élektől és csiszolatlan foltoktól a helyiség befejezetlennek hat. Itt nem trükk kell, hanem precíz, tiszta előkészítés.",
@@ -5413,11 +5414,12 @@
     {
       key: "garden",
       type: { hu: "Kert / udvar", de: "Garten / Außenbereich" },
-      cover: "assets/garden-maintenance-hero-garden.jpg",
+      cover: "assets/courtyard-garden-3.jpg",
       comparison: false,
       before: "assets/courtyard-before-entrance.jpg",
       after: "assets/courtyard-garden-1.jpg",
       title: { hu: "Az elburjánzott udvarból barátságos bejárat", de: "Vom verwilderten Hof zum einladenden Eingang" },
+      galleryTitle: services[2].galleryTitle,
       summary: {
         hu:
           "A kert, az udvar vagy a bejárat sokszor az első, amiből az érdeklődő megítéli az ingatlant.",
@@ -5438,7 +5440,7 @@
 
   Object.assign(projects[0], {
     category: "painting",
-    location: { hu: "Kiadó lakás Sopronban", de: "Mietwohnung in Sopron" },
+    location: { hu: "Kiadó lakás", de: "Mietwohnung" },
     timeline: { hu: "egyeztetett ütemezés", de: "Terminvereinbarung vereinbart" },
     client: { hu: "bérlőváltás előtt", de: "vor Mieterübergabe" },
     problem: {
@@ -5494,7 +5496,7 @@
 
   Object.assign(projects[2], {
     category: "garden",
-    location: { hu: "Soproni udvar és bejárat", de: "Hof und Eingang in Sopron" },
+    location: { hu: "Udvar és bejárat", de: "Hof und Eingang" },
     timeline: { hu: "szezonális rendbetétel", de: "Saisonale Aufräumarbeiten" },
     client: { hu: "felkészítés kiadásra / Airbnb-re", de: "Vorbereitung für Vermietung / Airbnb" },
     problem: {
@@ -5530,7 +5532,8 @@
       before: "assets/airbnb-before-turnover-matched.jpg",
       after: "assets/airbnb-living-room.jpg",
       title: { hu: "A lakás felfrissítése vendégérkezés előtt", de: "Die Wohnung vor der Anreise auffrischen" },
-      location: { hu: "Airbnb-lakás Sopronban", de: "Airbnb-Wohnung in Sopron" },
+      galleryTitle: { hu: "Példák: lakások vendégérkezés előtt", de: "Beispiele: Wohnungen vor der Gästeankunft" },
+      location: { hu: "Airbnb-lakás", de: "Airbnb-Wohnung" },
       timeline: { hu: "vendégérkezéshez igazítva", de: "abgestimmt auf die Anreise der Gäste" },
       client: { hu: "vendégváltás előtt", de: "vor Gästewechsel" },
       summary: {
@@ -5572,15 +5575,14 @@
       ],
       photos: [
         ["assets/gallery-airbnb-before-1.jpg", "before", { hu: "Rendetlen szoba a vendégek távozása után", de: "Unordentliches Zimmer nach der Abreise der Gäste" }],
+        ["assets/airbnb-before-turnover-matched.jpg", "before", { hu: "Gyűrött ágynemű a vendégváltás előtt", de: "Zerwühlte Bettwäsche vor dem Gästewechsel" }],
         ["assets/gallery-airbnb-process-1.jpg", "process", { hu: "Fapadló felmosása", de: "Ein Holzboden wird gewischt" }],
+        ["assets/cleaning-services-floor-sweeping.jpg", "process", { hu: "Porszívózás egy mintás szőnyegen", de: "Staubsaugen auf einem gemusterten Teppich" }],
+        ["assets/cleaning-services-apartment-counter.jpg", "process", { hu: "A konyhapult letörlése", de: "Die Arbeitsplatte wird abgewischt" }],
         ["assets/gallery-airbnb-after-1.jpg", "after", { hu: "Vendégfogadásra kész nappali zöld kanapéval", de: "Gästebereites Wohnzimmer mit grünem Sofa" }],
         ["assets/gallery-airbnb-after-2.jpg", "after", { hu: "Rendezett hálószoba bevetett ággyal", de: "Aufgeräumtes Schlafzimmer mit gemachtem Bett" }],
         ["assets/gallery-airbnb-after-3.jpg", "after", { hu: "Hálószoba kárpitozott ággyal és függönyökkel", de: "Schlafzimmer mit Polsterbett und Vorhängen" }],
         ["assets/airbnb-living-room.jpg", "after", { hu: "Rendezett, világos nappali kanapéval és étkezőasztallal", de: "Aufgeräumtes, helles Wohnzimmer mit Sofa und Esstisch" }],
-        ["assets/finished-room-2.jpg", "after", { hu: "Hosszú, frissen festett folyosó fapadlóval", de: "Langer, frisch gestrichener Flur mit Holzboden" }],
-        ["assets/finished-room-1.jpg", "after", { hu: "Világos, üres szoba frissen festett falakkal és parkettával", de: "Heller, leerer Raum mit frisch gestrichenen Wänden und Parkett" }],
-        ["assets/airbnb-bedroom.jpg", "after", { hu: "Világos, frissen bevetett hálószoba nagy ablakkal", de: "Helles, frisch bezogenes Schlafzimmer mit großem Fenster" }],
-        ["assets/gallery-airbnb-after-4.jpg", "after", { hu: "Kényelmes nappali párnákkal és pléddel", de: "Gemütliches Wohnzimmer mit Kissen und Decke" }],
       ],
     },
     {
@@ -5589,10 +5591,11 @@
       type: { hu: "Iroda / reprezentatív tér", de: "Büro-/Repräsentationsraum" },
       cover: "assets/office-finished-1.jpg",
       comparison: false,
-      before: "assets/office-before-touchup-matched.jpg",
+      before: "assets/gallery-office-before-1.jpg",
       after: "assets/office-finished-1.jpg",
       title: { hu: "Gyors irodai felfrissítés vendégfogadás előtt", de: "Schnelle Auffrischung im Büro vor einem Besuch" },
-      location: { hu: "Soproni iroda", de: "Büro in Sopron" },
+      galleryTitle: { hu: "Példák: irodák vendégfogadás előtt", de: "Beispiele: Büroräume vor einem Besuch" },
+      location: { hu: "Iroda", de: "Büro" },
       timeline: { hu: "rövid, célzott munka", de: "kurzer, gezielter Einsatz" },
       client: { hu: "nemzetközi környezet", de: "internationales Umfeld" },
       summary: {
@@ -5634,7 +5637,6 @@
       ],
       photos: [
         ["assets/gallery-office-before-1.jpg", "before", { hu: "Üres irodahelyiség nagy ablakokkal", de: "Leerer Büroraum mit großen Fenstern" }],
-        ["assets/gallery-office-before-2.jpg", "before", { hu: "Üres irodatér berendezés előtt", de: "Leere Bürofläche vor der Einrichtung" }],
         ["assets/office-process-wall-touchup.jpg", "process", { hu: "Javítófestés ecsettel egy bézs falon", de: "Ausbessern mit dem Pinsel an einer beigen Wand" }],
         ["assets/gallery-office-process-1.jpg", "process", { hu: "Ablakkeret szerelése", de: "Montage eines Fensterrahmens" }],
         ["assets/office-finished-1.jpg", "after", { hu: "Modern iroda tárgyalóasztallal és üvegfalakkal", de: "Modernes Büro mit Besprechungstisch und Glaswänden" }],
@@ -5649,12 +5651,13 @@
       key: "handover-small-fixes",
       category: "handyman",
       type: { hu: "Apró javítások / átadás", de: "Kleine Reparaturen / Übergabe" },
-      cover: "assets/airbnb-bedroom.jpg",
+      cover: "assets/gallery-handyman-after-5.jpg",
       comparison: false,
       before: "assets/handyman-before-matched.jpg",
-      after: "assets/airbnb-bedroom.jpg",
+      after: "assets/gallery-handyman-after-5.jpg",
       title: { hu: "Sok apró hibából rendezett átadás", de: "Aus vielen Kleinigkeiten wird eine ordentliche Übergabe" },
-      location: { hu: "Soproni bérlemény", de: "Mietobjekt in Sopron" },
+      galleryTitle: services[3].galleryTitle,
+      location: { hu: "Bérlemény", de: "Mietobjekt" },
       timeline: { hu: "javítás átadás előtt", de: "Reparaturen vor der Übergabe" },
       client: { hu: "tulajdonos / kezelő", de: "Eigentümer/Manager" },
       summary: {
@@ -6158,7 +6161,7 @@
           const imageIndex = Number(btn.dataset.slideTo);
           if (carousel.dataset.carouselAction === "gallery") {
             const project = projects[Number(carousel.dataset.projectIndex)];
-            openGallery(project.images, imageIndex, tx(project.title));
+            openGallery(project.images, imageIndex, tx(project.galleryTitle));
             return;
           }
           showCarousel(id, imageIndex);
@@ -6168,7 +6171,7 @@
         btn.addEventListener("click", () => {
           const project = projects[Number(carousel.dataset.projectIndex)];
           if (carousel.dataset.carouselAction === "gallery") {
-            openGallery(project.images, Number(btn.dataset.slide), tx(project.title));
+            openGallery(project.images, Number(btn.dataset.slide), tx(project.galleryTitle));
             return;
           }
           openProject(Number(carousel.dataset.projectIndex));
@@ -6261,9 +6264,9 @@
           </div>
         </div>
         <aside class="gallery-info">
-          <small class="eyebrow">${title}</small>
-          <h2 id="galleryModalTitle">${state.lang === "hu" ? "Képes munkafolyamat" : "Visueller Arbeitsablauf"}</h2>
-          <p>${state.lang === "hu" ? "Lapozzon a képek között, húzza oldalra mobilon, vagy nagyítsa ki a részleteket. A képek illusztratív példák; a konkrét feladatot mindig a helyszín saját fotói alapján egyeztetjük." : "Blättern Sie mit den Pfeilen, wischen Sie auf dem Handy oder zoomen Sie für Details. Die Bilder sind illustrative Beispiele; der konkrete Umfang wird immer anhand der Fotos der jeweiligen Immobilie festgelegt."}</p>
+          <small class="eyebrow">${state.lang === "hu" ? "Képgaléria" : "Bildergalerie"}</small>
+          <h2 id="galleryModalTitle">${title}</h2>
+          <p>${state.lang === "hu" ? "A képek különböző helyszínekről származó példák, nem egyetlen munka lépései. Lapozzon a képek között, húzza oldalra mobilon, vagy nagyítsa ki a részleteket; a konkrét feladatot mindig a helyszín saját fotói alapján egyeztetjük." : "Die Bilder sind Beispiele aus verschiedenen Objekten, keine Schritte eines einzelnen Auftrags. Blättern Sie mit den Pfeilen, wischen Sie auf dem Handy oder zoomen Sie für Details; der konkrete Umfang wird immer anhand der Fotos der jeweiligen Immobilie festgelegt."}</p>
           <div class="thumb-grid" id="thumbs">${photos.map((p, i) => `<button type="button" data-thumb="${i}" aria-label="${photoCaption(p)}"><img src="${img(p[0], 420)}" alt="" loading="lazy" decoding="async"><span class="thumb-zoom" aria-hidden="true"></span></button>`).join("")}</div>
         </aside>
       </div>`;
@@ -6519,7 +6522,7 @@
         const detail = problemDetails[Number(btn.dataset.situationGallery)];
         const galleryProject = detail ? projects[detail.projectIndex] : null;
         if (!galleryProject) return;
-        openGallery(projectLightboxImages(galleryProject), 0, tx(galleryProject.title));
+        openGallery(projectLightboxImages(galleryProject), 0, tx(galleryProject.galleryTitle));
       });
     });
     document.querySelectorAll("[data-project-filter]").forEach((btn) => {
@@ -6539,7 +6542,7 @@
     document.querySelectorAll("[data-service]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const item = services[Number(btn.dataset.service)];
-        openGallery(item.photos, 0, tx(item.title));
+        openGallery(item.photos, 0, tx(item.galleryTitle));
       });
     });
     document.querySelectorAll("[data-project]").forEach((btn) => {
@@ -6548,7 +6551,7 @@
     document.querySelectorAll("[data-project-gallery]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const project = projects[Number(btn.dataset.projectGallery)];
-        openGallery(projectLightboxImages(project), 0, tx(project.title));
+        openGallery(projectLightboxImages(project), 0, tx(project.galleryTitle));
       });
     });
     document.querySelectorAll("[data-close]").forEach((btn) => {
