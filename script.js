@@ -5142,6 +5142,83 @@
     routeLanguage,
   };
 
+  // ---------------------------------------------------------------------
+  // Seasonal snowfall: 1 December – 6 February (the visitor's local date, every
+  // year, no code change needed), on every page load. About 4.7 s of snow in
+  // three depth layers – far: small, faint, slow dots; middle: larger dots; near:
+  // SVG crystals, sharp, faster and slowly turning – then a 1 s fade, after which
+  // the layer is removed from the DOM. Each flake is one element with one animation
+  // along a wavy path (styles.css). Purely decorative: aria-hidden and
+  // pointer-events: none (styles.css), so it never blocks a click or a touch.
+  // Only transform/opacity are animated (CSS, on the compositor); JS runs once at
+  // the start. Not shown with prefers-reduced-motion, on the 404 page or without JS.
+  // ---------------------------------------------------------------------
+  const snowSeasonActive = (date) => {
+    const month = date.getMonth();
+    const day = date.getDate();
+    return (month === 11 && day >= 1) || month === 0 || (month === 1 && day <= 6);
+  };
+
+  const initSeasonalSnow = () => {
+    if (document.body?.dataset.page === "not-found") return;
+    if (!snowSeasonActive(new Date())) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
+
+    const viewportWidth = window.innerWidth;
+    const flakeCount = viewportWidth < 700 ? 36 : viewportWidth < 1100 ? 54 : 72;
+    const lerp = (from, to, t) => from + (to - from) * t;
+    const random = (from, to) => from + Math.random() * (to - from);
+    const layer = document.createElement("div");
+    layer.className = "sps-snow";
+    layer.setAttribute("aria-hidden", "true");
+    const fragment = document.createDocumentFragment();
+    for (let i = 0; i < flakeCount; i += 1) {
+      // depth 0 = far away (small, faint, slow) … 1 = close (crystal, sharp, faster).
+      // Fixed mix per 10 flakes: 4 far dots, 3 middle dots, 3 crystals.
+      const slot = i % 10;
+      const crystal = slot >= 7;
+      const depth = crystal ? random(0.7, 1) : slot < 4 ? random(0, 0.3) : random(0.3, 0.7);
+      const size = crystal ? lerp(15, 32, (depth - 0.7) / 0.3) : lerp(2.5, 7.5, depth / 0.7);
+      const fallTime = lerp(10, 4.4, depth);
+      const flake = document.createElement("span");
+      flake.className = crystal ? "sps-snow-flake sps-snow-crystal" : "sps-snow-flake";
+      const style = flake.style;
+      style.setProperty("--x", `${random(-2, 100).toFixed(2)}vw`);
+      style.setProperty("--size", `${size.toFixed(1)}px`);
+      style.setProperty("--opacity", lerp(0.45, 0.95, depth).toFixed(2));
+      style.setProperty("--fall-time", `${fallTime.toFixed(2)}s`);
+      // A negative delay starts every flake mid-way, so the screen is full at once.
+      style.setProperty("--fall-delay", `${(-random(0, fallTime)).toFixed(2)}s`);
+      // One of three wavy paths (1, 1.5 or 2 sways per fall), with its own width and side.
+      style.setProperty("--path", `sps-snow-path-${1 + Math.floor(Math.random() * 3)}`);
+      style.setProperty("--sway", `${Math.round(lerp(10, 42, depth) * (Math.random() < 0.5 ? -1 : 1))}px`);
+      // Crystals turn slowly (half to more than one turn per fall), dots do not turn.
+      style.setProperty("--spin", crystal ? `${Math.round(random(180, 420) * (Math.random() < 0.5 ? -1 : 1))}deg` : "0deg");
+      fragment.appendChild(flake);
+    }
+    layer.appendChild(fragment);
+    document.body.appendChild(layer);
+
+    let removed = false;
+    const removeLayer = () => {
+      if (removed) return;
+      removed = true;
+      layer.remove();
+    };
+    window.setTimeout(() => {
+      layer.classList.add("sps-snow-fading");
+      layer.addEventListener("transitionend", removeLayer, { once: true });
+      window.setTimeout(removeLayer, 1300);
+    }, 4700);
+  };
+
+  const scheduleSeasonalSnow = () => {
+    const start = () => window.setTimeout(initSeasonalSnow, 150);
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+  };
+  scheduleSeasonalSnow();
+
   if (["property-maintenance", "handyman-services", "painting-wall-repairs", "garden-maintenance", "cleaning-services", "airbnb-property-maintenance", "property-management-foreign-owners", "impresszum", "privacy"].includes(document.body?.dataset.page)) {
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", initStandalonePage, { once: true });

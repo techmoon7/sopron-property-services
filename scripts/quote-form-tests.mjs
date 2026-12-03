@@ -308,6 +308,42 @@ while ((hf = huFieldRe.exec(coreSource))) {
 }
 assert.deepEqual(badHuFields, [], `German-looking text found in a "hu:" field: ${JSON.stringify(badHuFields)}`);
 
+// Seasonal snowfall (script.js, initSeasonalSnow): only 1 December – 6 February on the
+// visitor's local date, on every page load (no storage limit), never with reduced
+// motion, never on the 404 page; the layer is decorative and removed again.
+const snowSeasonSource = scriptSource.match(/const snowSeasonActive = \(date\) => \{[\s\S]*?\n {2}\};/)?.[0];
+assert.ok(snowSeasonSource, "script.js must define snowSeasonActive(date)");
+const snowSeasonActive = new Function(`${snowSeasonSource}\nreturn snowSeasonActive;`)();
+[
+  [2026, 10, 30, 23, 59, false],
+  [2026, 11, 1, 0, 0, true],
+  [2026, 11, 24, 18, 0, true],
+  [2026, 11, 31, 23, 59, true],
+  [2027, 0, 1, 0, 0, true],
+  [2027, 0, 7, 0, 0, true],
+  [2027, 0, 31, 23, 59, true],
+  [2027, 1, 1, 0, 0, true],
+  [2027, 1, 6, 23, 59, true],
+  [2027, 1, 7, 0, 0, false],
+  [2027, 2, 15, 12, 0, false],
+  [2027, 6, 1, 12, 0, false],
+  [2027, 10, 30, 12, 0, false],
+  [2027, 11, 1, 0, 0, true],
+  [2028, 1, 6, 12, 0, true],
+  [2028, 1, 29, 12, 0, false],
+].forEach(([year, month, day, hour, minute, expected]) => {
+  const date = new Date(year, month, day, hour, minute);
+  assert.equal(snowSeasonActive(date), expected, `snowfall on ${date.toDateString()} ${hour}:${minute} should be ${expected ? "on" : "off"}`);
+});
+const snowInit = scriptSource.match(/const initSeasonalSnow = \(\) => \{([\s\S]*?)\n {2}\};/)?.[1] || "";
+assert.match(snowInit, /dataset\.page === "not-found"\) return;/, "no snowfall on the 404 page");
+assert.match(snowInit, /if \(!snowSeasonActive\(new Date\(\)\)\) return;/, "snowfall only inside the season");
+assert.match(snowInit, /prefers-reduced-motion: reduce\)"\)\?\.matches\) return;/, "no snowfall with prefers-reduced-motion");
+assert.doesNotMatch(snowInit, /Storage/, "snowfall shows on every page load: no storage-based limit");
+assert.match(snowInit, /layer\.setAttribute\("aria-hidden", "true"\)/, "the snow layer is decorative");
+assert.match(snowInit, /layer\.remove\(\)/, "the snow layer is removed from the DOM afterwards");
+assert.match(scriptSource, /scheduleSeasonalSnow\(\);\s*\n\s*if \(\["property-maintenance"/, "snowfall runs on the home page and on every subpage");
+
 let opening = false;
 const guardedSubmit = () => {
   if (opening) return false;
