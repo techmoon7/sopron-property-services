@@ -342,6 +342,20 @@ assert.match(snowInit, /prefers-reduced-motion: reduce\)"\)\?\.matches\) return;
 assert.doesNotMatch(snowInit, /Storage/, "snowfall shows on every page load: no storage-based limit");
 assert.match(snowInit, /layer\.setAttribute\("aria-hidden", "true"\)/, "the snow layer is decorative");
 assert.match(snowInit, /layer\.remove\(\)/, "the snow layer is removed from the DOM afterwards");
+assert.match(scriptSource, /const SNOW_DURATION_MS = 59000;/, "about 59 s of snow plus the 1 s fade: about 60 s in all");
+assert.match(snowInit, /let remaining = SNOW_DURATION_MS;/, "the snow clock starts from SNOW_DURATION_MS");
+assert.doesNotMatch(snowInit, /\}, 4700\);/, "the old 4.7 s timer is gone");
+assert.match(stylesSource, /\.sps-snow-flake \{[^}]*animation-iteration-count: infinite;/, "every flake keeps falling from the top until the fade");
+assert.match(snowInit, /document\.addEventListener\("visibilitychange", onVisibilityChange\)/, "a hidden tab pauses the snowfall");
+assert.match(snowInit, /document\.removeEventListener\("visibilitychange", onVisibilityChange\)/, "the visibilitychange listener is removed with the layer");
+assert.match(snowInit, /if \(document\.hidden\) \{\s*layer\.classList\.add\("sps-snow-paused"\);[\s\S]*?window\.clearTimeout\(timer\);[\s\S]*?remaining -= performance\.now\(\) - startedAt;/, "a hidden tab pauses the animation and the clock");
+assert.match(snowInit, /layer\.classList\.remove\("sps-snow-paused"\);\s*if \(!timer\) runClock\(\);/, "the snowfall and the clock resume when the tab is visible again");
+assert.match(snowInit, /const glintCount = Math\.round\(crystals\.length \* 0\.17\);/, "about a fifth of the crystals glint");
+for (const [width, flakes, crystals, glints] of [[390, 36, 9, 2], [820, 54, 15, 3], [1366, 72, 21, 4]]) {
+  const crystalCount = Array.from({ length: flakes }, (_, i) => i % 10 >= 7).filter(Boolean).length;
+  assert.equal(crystalCount, crystals, `${width}px: ${crystals} crystals`);
+  assert.equal(Math.round(crystalCount * 0.17), glints, `${width}px: ${glints} glinting crystals`);
+}
 assert.match(scriptSource, /scheduleSeasonalSnow\(\);\s*\n\s*if \(\["property-maintenance"/, "snowfall runs on the home page and on every subpage");
 
 let opening = false;

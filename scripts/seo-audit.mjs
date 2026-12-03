@@ -581,20 +581,27 @@ if (!/\.service-hero-visual \{\n {2}display: flex;\n {2}flex-direction: column;\
 }
 
 // Seasonal snowfall (script.js, initSeasonalSnow): the layer is fixed, neither the layer
-// nor any flake takes a click or a touch, only transform/opacity are animated, and it is
-// hidden for prefers-reduced-motion. The 404 page does not load script.js.
+// nor any flake or glint takes a click or a touch, only transform/opacity are animated
+// (no filter), a hidden tab pauses flakes and glints, and it is hidden for
+// prefers-reduced-motion. The 404 page does not load script.js.
 {
   const css = read("styles.css");
   const rule = (selector) => css.match(new RegExp(`\\n${selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} \\{([^}]*)\\}`))?.[1] || "";
   const layer = rule(".sps-snow");
   if (!/position: fixed;/.test(layer) || !/pointer-events: none;/.test(layer)) fail("styles.css: the .sps-snow layer must be position: fixed with pointer-events: none");
-  for (const selector of [".sps-snow-flake"]) {
+  for (const selector of [".sps-snow-flake", ".sps-snow-glint"]) {
     if (!/pointer-events: none;/.test(rule(selector))) fail(`styles.css: ${selector} must not take pointer events`);
   }
   for (const name of ["sps-snow-path-1", "sps-snow-path-2", "sps-snow-path-3"]) {
     const frames = css.match(new RegExp(`@keyframes ${name} \\{([\\s\\S]*?)\\n\\}`))?.[1] || "";
     if (!frames || /(?:^|[\s{;])(?!transform)[a-z-]+:/.test(frames.replace(/transform:/g, ""))) fail(`styles.css: @keyframes ${name} must animate transform only`);
   }
+  const glintFrames = css.match(/@keyframes sps-snow-glint \{([\s\S]*?)\n\}/)?.[1] || "";
+  if (!glintFrames || /(?:^|[\s{;])(?!transform|opacity)[a-z-]+:/.test(glintFrames.replace(/(?:transform|opacity):/g, ""))) fail("styles.css: @keyframes sps-snow-glint must animate transform and opacity only");
+  for (const [, name, frames] of css.matchAll(/@keyframes (sps-snow[\w-]*) \{([\s\S]*?)\n\}/g)) {
+    if (/filter/.test(frames)) fail(`styles.css: @keyframes ${name} must not animate a filter`);
+  }
+  if (!/\.sps-snow-paused \.sps-snow-flake,\s*\.sps-snow-paused \.sps-snow-glint \{\s*animation-play-state: paused;/.test(css)) fail("styles.css: a hidden tab (.sps-snow-paused) must pause flakes and glints");
   if (!/@media \(prefers-reduced-motion: reduce\) \{\s*\.sps-snow \{\s*display: none;/.test(css)) fail("styles.css: hide the snowfall for prefers-reduced-motion");
   if (/<script[^>]*\ssrc="[^"]*script\.js/.test(read("404.html"))) fail("404.html: must not load script.js (no snowfall there)");
 }
