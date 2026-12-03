@@ -5144,20 +5144,26 @@
 
   // ---------------------------------------------------------------------
   // Seasonal snowfall: 1 December – 6 February (the visitor's local date, every
-  // year, no code change needed), on every page load. About 4.7 s of snow in
-  // three depth layers – far: small, faint, slow dots; middle: larger dots; near:
-  // SVG crystals, sharp, faster and slowly turning – then a 1 s fade, after which
-  // the layer is removed from the DOM. Each flake is one element with one animation
-  // along a wavy path (styles.css). Purely decorative: aria-hidden and
-  // pointer-events: none (styles.css), so it never blocks a click or a touch.
-  // Only transform/opacity are animated (CSS, on the compositor); JS runs once at
-  // the start. Not shown with prefers-reduced-motion, on the 404 page or without JS.
+  // year, no code change needed), on every page load. About 59 s of snow at a steady
+  // density in three depth layers – far: small, faint, slow dots; middle: larger dots;
+  // near: SVG crystals, sharp, faster and slowly turning; every flake keeps falling
+  // from the top again – then a 1 s fade, after which the layer is removed from the
+  // DOM. About a fifth of the crystals now and then flash with a small four-pointed
+  // glint. Each flake is one element with one animation along a wavy path
+  // (styles.css). While the tab is hidden the animation and the 59 s clock pause
+  // (visibilitychange). Purely decorative: aria-hidden and pointer-events: none
+  // (styles.css), so it never blocks a click or a touch. Only transform/opacity are
+  // animated (CSS, on the compositor); JS runs only at the start, on tab switches and
+  // at the end. Not shown with prefers-reduced-motion, on the 404 page or without JS.
   // ---------------------------------------------------------------------
   const snowSeasonActive = (date) => {
     const month = date.getMonth();
     const day = date.getDate();
     return (month === 11 && day >= 1) || month === 0 || (month === 1 && day <= 6);
   };
+
+  // About 59 s of snow, then the 1 s fade: about 60 s in all (visible time only).
+  const SNOW_DURATION_MS = 59000;
 
   const initSeasonalSnow = () => {
     if (document.body?.dataset.page === "not-found") return;
@@ -5168,6 +5174,7 @@
     const flakeCount = viewportWidth < 700 ? 36 : viewportWidth < 1100 ? 54 : 72;
     const lerp = (from, to, t) => from + (to - from) * t;
     const random = (from, to) => from + Math.random() * (to - from);
+    const crystals = [];
     const layer = document.createElement("div");
     layer.className = "sps-snow";
     layer.setAttribute("aria-hidden", "true");
@@ -5195,21 +5202,65 @@
       // Crystals turn slowly (half to more than one turn per fall), dots do not turn.
       style.setProperty("--spin", crystal ? `${Math.round(random(180, 420) * (Math.random() < 0.5 ? -1 : 1))}deg` : "0deg");
       fragment.appendChild(flake);
+      if (crystal) crystals.push(flake);
+    }
+    // Diamond-like glints on about a fifth of the crystals (desktop 4 of 21, tablet 3 of
+    // 15, phone 2 of 9): a short flash at a different, random rhythm for each one.
+    const glintCount = Math.round(crystals.length * 0.17);
+    for (let i = 0; i < glintCount; i += 1) {
+      const [crystal] = crystals.splice(Math.floor(Math.random() * crystals.length), 1);
+      const glint = document.createElement("span");
+      glint.className = "sps-snow-glint";
+      const glintCycle = random(4.5, 8);
+      glint.style.setProperty("--glint-cycle", `${glintCycle.toFixed(2)}s`);
+      glint.style.setProperty("--glint-delay", `${(-random(0, glintCycle)).toFixed(2)}s`);
+      crystal.appendChild(glint);
     }
     layer.appendChild(fragment);
     document.body.appendChild(layer);
 
     let removed = false;
+    let fading = false;
+    let timer = 0;
+    let remaining = SNOW_DURATION_MS;
+    let startedAt = 0;
     const removeLayer = () => {
       if (removed) return;
       removed = true;
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       layer.remove();
     };
-    window.setTimeout(() => {
+    const startFade = () => {
+      timer = 0;
+      fading = true;
       layer.classList.add("sps-snow-fading");
       layer.addEventListener("transitionend", removeLayer, { once: true });
       window.setTimeout(removeLayer, 1300);
-    }, 4700);
+    };
+    const runClock = () => {
+      startedAt = performance.now();
+      timer = window.setTimeout(startFade, Math.max(0, remaining));
+    };
+    // A hidden tab pauses the flakes, the glints and the clock, so the visitor still
+    // gets the full time once they come back.
+    function onVisibilityChange() {
+      if (removed || fading) return;
+      if (document.hidden) {
+        layer.classList.add("sps-snow-paused");
+        if (timer) {
+          window.clearTimeout(timer);
+          timer = 0;
+          remaining -= performance.now() - startedAt;
+        }
+      } else {
+        layer.classList.remove("sps-snow-paused");
+        if (!timer) runClock();
+      }
+    }
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    if (document.hidden) layer.classList.add("sps-snow-paused");
+    else runClock();
   };
 
   const scheduleSeasonalSnow = () => {

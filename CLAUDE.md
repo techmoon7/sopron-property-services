@@ -52,20 +52,23 @@ Ezek a szabályok minden munkamenetre érvényesek ebben a repóban.
 
 ## Szezonális effekt: hulló hópelyhek
 
-- **Mikor:** december 1. és február 6. között (a látogató helyi dátuma szerint, minden évben magától), **minden oldalbetöltéskor és újratöltéskor**. Kb. 4,7 másodperc hóesés, utána 1 másodperc alatt elhalványul, és a réteg kikerül a DOM-ból.
+- **Mikor:** december 1. és február 6. között (a látogató helyi dátuma szerint, minden évben magától), **minden oldalbetöltéskor és újratöltéskor**.
+- **Időtartam:** kb. 59 másodperc hóesés végig ugyanolyan sűrűn (a pelyhek folyamatosan újraindulnak felülről), utána 1 másodperc alatt elhalványul, és a réteg kikerül a DOM-ból. Összesen kb. 60 másodperc (2026-12-03, a korábbi 5,7 mp helyett; Budapesten 5,7 mp maradt).
+- **Rejtett fül:** ha a látogató másik fülre vált, a pelyhek, a csillanások és a 60 mp-es óra is megáll (`visibilitychange`, `.sps-snow-paused`), visszatéréskor onnan folytatódik. Háttérben megnyitott lapon csak a lap megjelenésekor indul.
 - **Hol:** minden oldalon, mindkét nyelven, a 404 kivételével (az nem tölti be a `script.js`-t).
 - **Kinézet:**
   - asztalon 72, tableten 54, mobilon (700 px alatt) 36 pehely, három mélységi rétegben;
   - távoli: kicsi, halvány, lassú pötty; középső: nagyobb pötty; közeli: 15–32 px-es SVG-kristály, éles, gyorsabb, lassan forog;
   - minden pehely egyetlen elem egyetlen animációval: hullámzó pályán esik (három pályaváltozat), a kristályok közben lassan forognak;
-  - a fehér pelyhek jeges kékesszürke kontúrt és puha fényt kapnak, hogy a krémszínű háttéren, a képeken és a sötétzöld paneleken is látszódjanak.
+  - a fehér pelyhek jeges kékesszürke kontúrt és puha fényt kapnak, hogy a krémszínű háttéren, a képeken és a sötétzöld paneleken is látszódjanak;
+  - **csillogó kristályok:** a kristályok kb. 17%-a (asztalon 4, tableten 3, mobilon 2) 4,5–8 másodpercenként, véletlen ritmusban egy kb. fél másodperces, kis négyágú fénycsillaggal villan fel (`.sps-snow-glint`, a kristály gyermekeleme, vele együtt forog).
 - **Nem jelenik meg:** `prefers-reduced-motion` mellett és JS nélkül. Böngészőtárolót nem használ.
-- **Nem zavar:** a réteg és minden pehely `aria-hidden` / `pointer-events: none`, így nem fog el kattintást vagy érintést. Csak `transform` és `opacity` animáció fut (a GPU-n), JS csak az induláskor.
-- **Kód:** a `budapest-property-services` PR #8–#9 változata, `sps-` előtaggal.
-  - `script.js`: `snowSeasonActive`, `initSeasonalSnow`, `scheduleSeasonalSnow`.
-  - `styles.css`: `.sps-snow`, `.sps-snow-flake`, `.sps-snow-crystal`, `@keyframes sps-snow-path-1…3`.
-  - Kikapcsolás: a `scheduleSeasonalSnow();` hívás törlése, vagy a dátumhatár módosítása a `snowSeasonActive`-ben.
-- **Tesztek:** a `quote-form-tests.mjs` dátumokkal ellenőrzi az időszakot és a feltételeket; a `seo-audit.mjs` a réteg és a pelyhek `pointer-events`-jét, a csak-`transform` kulcskockákat és a reduced-motion szabályt.
+- **Nem zavar:** a réteg, minden pehely és minden csillanás `aria-hidden` / `pointer-events: none`, így nem fog el kattintást vagy érintést. Csak `transform` és `opacity` animáció fut (a GPU-n), animált szűrő (`filter`) nincs. JS csak az induláskor, fülváltáskor és a végén fut.
+- **Kód:** a `budapest-property-services` PR #8–#9 változata, `sps-` előtaggal, a 60 mp-es időtartammal, a fülváltásos szünettel és a csillanással kiegészítve.
+  - `script.js`: `snowSeasonActive`, `SNOW_DURATION_MS` (59000), `initSeasonalSnow`, `scheduleSeasonalSnow`.
+  - `styles.css`: `.sps-snow`, `.sps-snow-flake`, `.sps-snow-crystal`, `.sps-snow-glint`, `.sps-snow-paused`, `@keyframes sps-snow-path-1…3`, `@keyframes sps-snow-glint`.
+  - Kikapcsolás: a `scheduleSeasonalSnow();` hívás törlése, vagy a dátumhatár módosítása a `snowSeasonActive`-ben. Időtartam: a `SNOW_DURATION_MS`.
+- **Tesztek:** a `quote-form-tests.mjs` dátumokkal ellenőrzi az időszakot és a feltételeket, valamint a 60 mp-et, a `visibilitychange` szünetet és a csillogó kristályok számát; a `seo-audit.mjs` a réteg, a pelyhek és a csillanások `pointer-events`-jét, a csak-`transform`/`opacity` kulcskockákat (szűrő nélkül), a szüneteltető szabályt és a reduced-motion szabályt.
 
 ## Későbbi feladatok
 
