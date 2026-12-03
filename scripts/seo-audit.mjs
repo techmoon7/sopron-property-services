@@ -580,6 +580,25 @@ if (!/\.service-hero-visual \{\n {2}display: flex;\n {2}flex-direction: column;\
   if (!/cp -R hu _site\/hu/.test(workflow)) fail(".github/workflows/pages.yml: hu/ is not copied");
 }
 
+// Seasonal snowfall (script.js, initSeasonalSnow): the layer is fixed, neither the layer
+// nor any flake takes a click or a touch, only transform/opacity are animated, and it is
+// hidden for prefers-reduced-motion. The 404 page does not load script.js.
+{
+  const css = read("styles.css");
+  const rule = (selector) => css.match(new RegExp(`\\n${selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} \\{([^}]*)\\}`))?.[1] || "";
+  const layer = rule(".sps-snow");
+  if (!/position: fixed;/.test(layer) || !/pointer-events: none;/.test(layer)) fail("styles.css: the .sps-snow layer must be position: fixed with pointer-events: none");
+  for (const selector of [".sps-snow-flake"]) {
+    if (!/pointer-events: none;/.test(rule(selector))) fail(`styles.css: ${selector} must not take pointer events`);
+  }
+  for (const name of ["sps-snow-path-1", "sps-snow-path-2", "sps-snow-path-3"]) {
+    const frames = css.match(new RegExp(`@keyframes ${name} \\{([\\s\\S]*?)\\n\\}`))?.[1] || "";
+    if (!frames || /(?:^|[\s{;])(?!transform)[a-z-]+:/.test(frames.replace(/transform:/g, ""))) fail(`styles.css: @keyframes ${name} must animate transform only`);
+  }
+  if (!/@media \(prefers-reduced-motion: reduce\) \{\s*\.sps-snow \{\s*display: none;/.test(css)) fail("styles.css: hide the snowfall for prefers-reduced-motion");
+  if (/<script[^>]*\ssrc="[^"]*script\.js/.test(read("404.html"))) fail("404.html: must not load script.js (no snowfall there)");
+}
+
 const robots = read("robots.txt");
 if (!/Sitemap:\s*https:\/\/sopronpropertyservices\.hu\/sitemap\.xml/i.test(robots)) fail("robots.txt: missing sitemap directive");
 if (/Disallow:\s*\/hu/i.test(robots)) fail("robots.txt: /hu is blocked");
