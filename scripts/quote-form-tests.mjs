@@ -393,6 +393,13 @@ assert.match(
   /html\.nav-menu-open \.header\[data-nav-enhanced="true"\]\.nav-open \.nav,\s*\n\s*body\.nav-menu-open \.header\[data-nav-enhanced="true"\]\.nav-open \.nav \{\s*\n\s*opacity: 1 !important;\s*\n\s*pointer-events: auto !important;/,
   "the mobile nav must still become visible/interactive once actually opened"
 );
+// In the mobile panel the dropdown is a grid item: without z-index: auto its desktop
+// z-index: 70 lifts the links over the sticky "close menu" bar when the panel scrolls.
+assert.match(
+  stylesSource,
+  /\.header\[data-nav-enhanced="true"\] \.nav-dropdown-menu \{\s*\n\s*position: static;\s*\n\s*z-index: auto;/,
+  "the mobile dropdown must not stack above the sticky mobile-nav-chrome bar"
+);
 // backdrop-filter on the header makes it the containing block of the fixed .nav panel;
 // on short pages (impressum) the open panel was then cut off at the bottom of the body.
 assert.match(

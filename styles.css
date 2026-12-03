@@ -3141,8 +3141,12 @@ body.nav-menu-open .mobile-cta {
     transform: translateY(2px) rotate(225deg);
   }
 
+  /* In the mobile panel the dropdown is a plain grid item, so the desktop z-index: 70
+     would still apply and lift its links over the sticky "close menu" bar (z-index: 3)
+     when the panel is scrolled. Inline in the panel it needs no stacking of its own. */
   .header[data-nav-enhanced="true"] .nav-dropdown-menu {
     position: static;
+    z-index: auto;
     width: 100%;
     min-width: 0;
     max-height: none;

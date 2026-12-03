@@ -47,7 +47,8 @@ Ezek a szabályok minden munkamenetre érvényesek ebben a repóban.
   - A takarítás-csúszka két fele egy `.cleaning-compare-media` dobozban van, ezért minden méretben fedik egymást. A csúszka használata nem nyitja meg a galériát; JS nélkül a vezérlő rejtve marad.
   - A munkapélda-kártyák fázissora újra formázott (`class="phases"`).
   - Az impresszum oldalain a nyitott mobilmenü alja nem vágódik le: nyitott menünél a fejlécen nincs `backdrop-filter`.
-- **Szabály:** az osztálynevek kódok, nem szövegek: fordításkor ne változtasd őket. A `seo-audit.mjs` és a `quote-form-tests.mjs` ellenőrzi a fázissor osztályát, a fő kép kitöltését, a csúszka közös dobozát és galéria-kivételét, valamint a menüs `backdrop-filter` szabályt.
+  - Görgetett mobilmenüben az almenü nem takarja el a ragadós „Menü schließen / Menü bezárása” sávot: mobilon a `.nav-dropdown-menu` `z-index: auto` (2026-12-03, PR #6).
+- **Szabály:** az osztálynevek kódok, nem szövegek: fordításkor ne változtasd őket. A `seo-audit.mjs` és a `quote-form-tests.mjs` ellenőrzi a fázissor osztályát, a fő kép kitöltését, a csúszka közös dobozát és galéria-kivételét, valamint a menüs `backdrop-filter` és a mobil almenü `z-index: auto` szabályát.
 
 ## Szezonális effekt: hulló hópelyhek
 
@@ -68,6 +69,4 @@ Ezek a szabályok minden munkamenetre érvényesek ebben a repóban.
 
 ## Későbbi feladatok
 
-Feljegyzett, még nem javított hibák. Mindegyikhez előbb terv kell.
-
-- **Mobilmenü, görgetett állapot: az almenü eltakarja a „Menü schließen” sávot.** Ha a nyitott mobilmenüt le kell görgetni (pl. 390×844-en minden oldalon, 768×1024-en a főoldalakon), a „Leistungen / Szolgáltatások” almenü linkjei a ragadós „Menü schließen / Menü bezárása” sáv (`.mobile-nav-chrome`) fölé csúsznak, és a gombja nem koppintható. A fejléc ✕ gombja működik. Ok: a `.nav-dropdown-menu` `z-index: 70` értéke nagyobb a sáv `z-index: 3` értékénél. A hiba a 2026-12-03-i javítás előtt is megvolt.
+Feljegyzett, még nem javított hibák. Mindegyikhez előbb terv kell. Jelenleg nincs nyitott tétel.
