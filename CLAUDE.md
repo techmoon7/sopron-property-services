@@ -39,8 +39,18 @@ Ezek a szabályok minden munkamenetre érvényesek ebben a repóban.
 - **Eredmény:** 13 nem Sopronhoz illő vagy ismétlődő kép törölve (fájlok, `scripts/image-manifest.json`, `docs/IMAGE_ASSET_REGISTER.md`); pótlás csak meglévő képekből. A galériák fejléce galériánként saját cím, a bevezető egyszer jelzi, hogy a képek különböző helyszínekről származó példák; fázis-címkék: Ausgangslage / Arbeitsschritt / Ergebnis (Kiindulás / Munkafázis / Eredmény); a munkapélda-kártyák helyjelölői „Sopron” nélkül.
 - **Szabály:** új képet nem töltünk le és nem találunk ki. Új galériaképnél a `seo-audit.mjs` ellenőrzi a törölt képeket, a képszámlálókat, a fázis-címkéket és a helyjelölőket.
 
+## Lezárt feladat: a korábban feljegyzett hibák javítása
+
+- **Állapot:** kész és ellenőrizve (2026-12-03). Terv, okok és ellenőrzés: `docs/hibajavitasok-terv.md`. A fő kép és a takarítás-csúszka javítása a `budapest-property-services` PR #7-jét követi.
+- **Eredmény:**
+  - A szolgáltatásoldalak fő képe mind a 14 oldalon kitölti a keretét (nincs üres sáv a panel fölött).
+  - A takarítás-csúszka két fele egy `.cleaning-compare-media` dobozban van, ezért minden méretben fedik egymást. A csúszka használata nem nyitja meg a galériát; JS nélkül a vezérlő rejtve marad.
+  - A munkapélda-kártyák fázissora újra formázott (`class="phases"`).
+  - Az impresszum oldalain a nyitott mobilmenü alja nem vágódik le: nyitott menünél a fejlécen nincs `backdrop-filter`.
+- **Szabály:** az osztálynevek kódok, nem szövegek: fordításkor ne változtasd őket. A `seo-audit.mjs` és a `quote-form-tests.mjs` ellenőrzi a fázissor osztályát, a fő kép kitöltését, a csúszka közös dobozát és galéria-kivételét, valamint a menüs `backdrop-filter` szabályt.
+
 ## Későbbi feladatok
 
-- **Impressum-oldalak, tablet: a nyitott mobilmenü alja levágódik.** Az `impresszum.html` és a `hu/impresszum.html` oldalon magas képernyőn (pl. 820×1180) a menübeli telefongomb (`.nav-mobile-tools`) nem látszik és nem koppintható. Ok: a `.header` `backdrop-filter: blur(16px)` stílusa miatt a `position: fixed` `.nav` panel a fejléchez igazodik, nem a képernyőhöz. Nyitott menünél a `html`/`body` `overflow: hidden` (`styles.css`, `html.nav-menu-open, body.nav-menu-open`), és rövid oldalon a body (kb. 917 px) alacsonyabb a képernyőnél, ezért a panel a body aljánál levágódik. A hiba az 1. javítási kör előtt is megvolt.
-- **Munkapélda-kártyák fázissora egybeírva.** A főoldal 6 munkapélda-kártyáján a fázissor („Ausgangslage Arbeitsschritt Ergebnis” / „Kiindulás Munkafázis Eredmény”) szóközök nélkül, formázatlanul jelenik meg. Ok: a német átállításkor a `class="phases"` osztálynevet is lefordították (`class="Phasen"`, mindkét főoldalon), így a `.phases` CSS-szabályok nem érvényesek. A hiba a képgaléria-kör előtt is megvolt.
-- **Kertoldal fő képe nem tölti ki a keretet.** A `garden-maintenance-sopron.html` / `hu/kertfenntartas-sopron.html` fő képe alatt asztali nézetben üres, színátmenetes sáv marad a „Darauf achten wir” panel fölött. Ez a régi képpel is így volt; az új, laposabb (16:9) `courtyard-garden-1` miatt a sáv kissé szélesebb. Lehetséges javítás: a keret képének `object-fit: cover` kitöltése (előbb terv kell).
+Feljegyzett, még nem javított hibák. Mindegyikhez előbb terv kell.
+
+- **Mobilmenü, görgetett állapot: az almenü eltakarja a „Menü schließen” sávot.** Ha a nyitott mobilmenüt le kell görgetni (pl. 390×844-en minden oldalon, 768×1024-en a főoldalakon), a „Leistungen / Szolgáltatások” almenü linkjei a ragadós „Menü schließen / Menü bezárása” sáv (`.mobile-nav-chrome`) fölé csúsznak, és a gombja nem koppintható. A fejléc ✕ gombja működik. Ok: a `.nav-dropdown-menu` `z-index: 70` értéke nagyobb a sáv `z-index: 3` értékénél. A hiba a 2026-12-03-i javítás előtt is megvolt.

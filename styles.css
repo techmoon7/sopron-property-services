@@ -958,6 +958,20 @@ details[open] .disclosure-link {
   user-select: none;
 }
 
+/* The frame only has a min-height, so height: 100% cannot resolve on the image and it
+   kept its own aspect ratio, leaving an empty band above the panel on wide screens.
+   As a column flex item the image grows into the full frame height instead; portrait
+   images that are taller than the frame keep their full height as before. */
+.service-hero-visual {
+  display: flex;
+  flex-direction: column;
+}
+
+.service-hero-visual > img {
+  flex: 1 1 auto;
+  height: auto;
+}
+
 .service-hero-panel {
   position: absolute;
   left: 24px;
@@ -1416,20 +1430,6 @@ details[open] .disclosure-link {
     border-radius: 26px;
   }
 
-  .cleaning-compare-controls {
-    flex-wrap: wrap;
-    padding: 10px 14px;
-  }
-
-  .cleaning-compare-control-label {
-    max-width: 100%;
-    flex-basis: 100%;
-  }
-
-  .cleaning-compare-tag {
-    top: 92px;
-  }
-
   .service-hero-panel {
     position: relative;
     left: auto;
@@ -1872,18 +1872,35 @@ details[open] .disclosure-link {
   }
 }
 
+/* Cleaning page hero: before/after slider. One photo is shown twice; the left part is
+   "dirtied" with a CSS filter (labelled as simulated). Both images, the divider, the tags
+   and the control sit in .cleaning-compare-media, so the two halves always cover exactly
+   the same box: the whole frame on wide screens, the image area above the panel on phones. */
 .cleaning-compare {
   --cleaning-compare-pos: 50%;
 }
 
-.cleaning-compare-after {
+/* z-index 1: above the frame's ::before highlight (z-index 1, painted first), as the
+   images were before, so the tags and the control label keep their contrast. */
+.cleaning-compare-media {
   position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  aspect-ratio: 1600 / 1068;
+  overflow: hidden;
+}
+
+.cleaning-compare-media > .cleaning-compare-after,
+.cleaning-compare-before {
+  position: absolute;
+  inset: 0;
+}
+
+.cleaning-compare-after {
   z-index: 1;
 }
 
 .cleaning-compare-before {
-  position: absolute;
-  inset: 0;
   z-index: 2;
   overflow: hidden;
   clip-path: inset(0 calc(100% - var(--cleaning-compare-pos)) 0 0);
@@ -1891,10 +1908,6 @@ details[open] .disclosure-link {
 }
 
 .cleaning-compare-before img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
   filter: saturate(0.42) brightness(0.78) contrast(0.95) sepia(0.14);
 }
 
@@ -1973,6 +1986,12 @@ details[open] .disclosure-link {
   background: linear-gradient(180deg, rgba(18, 44, 33, 0.72), transparent);
 }
 
+/* Without JS (or if script.js fails) the slider stays a still 50/50 image: hide the
+   range control that would not do anything. */
+.cleaning-compare:not(.cleaning-compare-ready) .cleaning-compare-controls {
+  display: none;
+}
+
 .cleaning-compare-control-label {
   flex: 0 0 auto;
   max-width: 40%;
@@ -1991,8 +2010,26 @@ details[open] .disclosure-link {
   cursor: ew-resize;
 }
 
-.cleaning-compare .service-hero-panel {
-  z-index: 7;
+/* After the base rules on purpose: earlier in the file they were overridden. */
+@media (max-width: 760px) {
+  .cleaning-compare-controls {
+    flex-wrap: wrap;
+    padding: 10px 14px;
+  }
+
+  .cleaning-compare-control-label {
+    max-width: 100%;
+    flex-basis: 100%;
+  }
+
+  /* The image is short on phones: keep the tags clear of the wrapped controls and the
+     divider handle in the middle. */
+  .cleaning-compare-tag {
+    top: auto;
+    bottom: 12px;
+    padding: 5px 12px;
+    font-size: 11px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3004,6 +3041,17 @@ body.nav-menu-open .mobile-cta {
     pointer-events: auto !important;
     transform: translateY(0) !important;
     visibility: visible !important;
+  }
+
+  /* backdrop-filter makes the header the containing block of the fixed .nav panel, so
+     on a page shorter than the screen (impressum) the panel was cut off at the bottom
+     of the body (overflow: hidden while the menu is open) and the phone button could
+     not be reached. Without the blur while the menu is open the panel is fixed to the
+     screen again; the header is opaque instead (the menu covers the page anyway). */
+  html.nav-menu-open .header[data-nav-enhanced="true"] {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: #fffbf4;
   }
 
   .mobile-nav-chrome {

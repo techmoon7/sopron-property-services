@@ -357,6 +357,13 @@ assert.match(
   /html\.nav-menu-open \.header\[data-nav-enhanced="true"\]\.nav-open \.nav,\s*\n\s*body\.nav-menu-open \.header\[data-nav-enhanced="true"\]\.nav-open \.nav \{\s*\n\s*opacity: 1 !important;\s*\n\s*pointer-events: auto !important;/,
   "the mobile nav must still become visible/interactive once actually opened"
 );
+// backdrop-filter on the header makes it the containing block of the fixed .nav panel;
+// on short pages (impressum) the open panel was then cut off at the bottom of the body.
+assert.match(
+  stylesSource,
+  /html\.nav-menu-open \.header\[data-nav-enhanced="true"\] \{\s*\n\s*-webkit-backdrop-filter: none;\s*\n\s*backdrop-filter: none;/,
+  "the header must drop its backdrop-filter while the mobile menu is open"
+);
 
 // Regression test for the emergency-fix follow-up bug: the first fix above
 // removed the dropdown's forced-visible styling to stop it leaking through
@@ -413,7 +420,28 @@ assert.match(mobileNavOpenDropdownMenuRule, /visibility:\s*visible;/, "the dropd
   assert.doesNotMatch(html, /data-paint-reveal/, `${file}: cleaning hero must not use the paint-reveal effect`);
   assert.match(html, /class="service-hero-visual cleaning-compare"/, `${file}: cleaning hero must use the comparison slider`);
   assert.match(html, /data-cleaning-compare-input/, `${file}: cleaning hero must expose the comparison range input`);
+  // Both halves, the divider, the tags and the control share one box, so the two images
+  // always cover exactly the same area (desktop: whole frame; phone: area above the panel).
+  assert.match(
+    html,
+    /<div class="cleaning-compare-media">\s*<img class="cleaning-compare-after"[^>]*>\s*<div class="cleaning-compare-before"[\s\S]*?<div class="cleaning-compare-controls">[\s\S]*?<\/div>\s*<\/div>\s*<div class="service-hero-panel">/,
+    `${file}: both slider images and the control must share the .cleaning-compare-media box`
+  );
 });
+assert.match(stylesSource, /\.cleaning-compare-media > \.cleaning-compare-after,\s*\n\.cleaning-compare-before \{\s*\n\s*position: absolute;\s*\n\s*inset: 0;/, "both slider images must fill the shared media box");
+assert.match(stylesSource, /\.cleaning-compare:not\(\.cleaning-compare-ready\) \.cleaning-compare-controls \{\s*\n\s*display: none;/, "without JS the slider control that would do nothing must be hidden");
+assert.match(scriptSource, /root\.classList\.add\("cleaning-compare-ready"\);/, "the cleaning slider control is shown only once script.js has bound it");
+assert.match(
+  scriptSource,
+  /const fromCompareControl = \(event\) => !!event\.target\.closest\?\.\("\.cleaning-compare-controls"\);/,
+  "using the cleaning slider control must not open the cleaning image gallery"
+);
+assert.match(scriptSource, /if \(!\["Enter", " "\]\.includes\(event\.key\) \|\| fromCompareControl\(event\)\) return;/, "Enter / Space on the slider control must not open the gallery");
+// Mobile slider rules must come after the base rules, otherwise the base rules win.
+assert.ok(
+  stylesSource.lastIndexOf("@media (max-width: 760px) {\n  .cleaning-compare-controls {") > stylesSource.indexOf(".cleaning-compare-control-label {\n  flex: 0 0 auto;"),
+  "the mobile cleaning slider rules must follow the base rules in styles.css"
+);
 assert.match(scriptSource, /const bindCleaningCompare = \(\) => \{/);
 assert.match(scriptSource, /bindCleaningImageGallery\(\);\s*\n\s*bindCleaningCompare\(\);/);
 assert.doesNotMatch(
