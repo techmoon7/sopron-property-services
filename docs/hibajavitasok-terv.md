@@ -48,6 +48,13 @@
 - **Falfestés (Airbnb, festés):** a vászon a megnőtt képet fedi, nincs JS-hiba, a festés nem nyit nagyítást.
 - **Képernyőképek:** mobil, tablet és asztal, JS-sel és nélküle, a régi és az új változat egymás mellett.
 
-## Ellenőrzés közben talált, nem javított hiba
+## Ellenőrzés közben talált hiba – javítva (2026-12-03, külön PR)
 
-- **Mobilmenü, görgetett állapot:** a görgetett mobilmenüben a „Leistungen / Szolgáltatások” almenü linkjei a ragadós „Menü schließen / Menü bezárása” sáv fölé csúsznak, és azt eltakarják. Ok: a `.nav-dropdown-menu` `z-index: 70`, a `.mobile-nav-chrome` `z-index: 3`. A régi változatban is így volt; a fejléc ✕ gombja bezárja a menüt. Felvéve a `CLAUDE.md` „Későbbi feladatok” részébe.
+- **Hiba:** a görgetett mobilmenüben a „Leistungen / Szolgáltatások” almenü linkjei a ragadós „Menü schließen / Menü bezárása” sáv (`.mobile-nav-chrome`, `z-index: 3`) fölé csúsztak, és a sáv gombja nem volt koppintható. A régi változatban is így volt.
+- **Ok:** az almenü asztali `z-index: 70` értéke mobilon is érvényes maradt. Ott az almenü a panel rácsának eleme, és a rácselemekre a `z-index` akkor is hat, ha nincs pozicionálva.
+- **Javítás (`styles.css`, az 1120 px alatti rész):** a mobilos `.nav-dropdown-menu` szabályba `z-index: auto` került. Az asztali lebegő almenü nem változott. A `quote-form-tests.mjs` ellenőrzi.
+- **Ellenőrzés:**
+  - 19 oldalon, 4 méreten (390×844, 768×1024, 820×1180, 1024×1366), nyitott és csukott almenüvel, 20 px-es görgetési lépésenként vizsgáltam a sáv címét és gombját (152 eset). Eddig 21 eset volt hibás, most 0. A sáv gombjára koppintás minden esetben bezárja a menüt.
+  - Mobilon és tableten az almenü linkjei koppinthatók és navigálnak, az almenü ki-be csukható, a telefongomb és a nyelvválasztó elérhető.
+  - Asztalon a lebegő almenü (`z-index: 70`) a tartalom fölött nyílik, minden linkje kattintható.
+  - JS nélkül a menü sima linklista, nem változott.
