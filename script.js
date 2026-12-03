@@ -4439,6 +4439,8 @@
     };
     applyPosition();
     input.addEventListener("input", applyPosition);
+    // The range control is only shown once it works (hidden without JS).
+    root.classList.add("cleaning-compare-ready");
   };
 
   const bindCleaningImageGallery = () => {
@@ -4452,9 +4454,15 @@
       target.dataset.cleaningGalleryItem = "true";
       const control = makeImageButton(target, image);
 
-      target.addEventListener("click", () => openCleaningGallery(index, control));
+      // The cleaning hero doubles as the before/after slider: using its range control
+      // must move the slider, not open the gallery.
+      const fromCompareControl = (event) => !!event.target.closest?.(".cleaning-compare-controls");
+      target.addEventListener("click", (event) => {
+        if (fromCompareControl(event)) return;
+        openCleaningGallery(index, control);
+      });
       target.addEventListener("keydown", (event) => {
-        if (!["Enter", " "].includes(event.key)) return;
+        if (!["Enter", " "].includes(event.key) || fromCompareControl(event)) return;
         event.preventDefault();
         openCleaningGallery(index, control);
       });

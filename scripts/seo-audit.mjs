@@ -556,6 +556,20 @@ for (const rule of cssRules(mainCss)) {
   if ((scriptJs.match(/galleryTitle: /g) || []).length < 10) fail("script.js: every service and project gallery needs a galleryTitle");
 }
 
+// Later fixes (docs/hibajavitasok-terv.md): class names are code, not text. The phase row
+// of the project cards lost its styling when "phases" was translated to "Phasen".
+for (const file of ["index.html", "hu/index.html"]) {
+  const html = read(file);
+  if (/class="[^"]*\bPhasen\b/.test(html)) fail(`${file}: translated class name "Phasen" (must be "phases")`);
+  const cards = html.split('<article class="project project-card').slice(1);
+  const rows = cards.filter((card) => /<div class="phases">\s*<span>/.test(card.slice(0, card.indexOf("</article>")))).length;
+  if (cards.length !== 6 || rows !== 6) fail(`${file}: every project card needs a <div class="phases"> phase row (${rows} of ${cards.length})`);
+}
+// Service-page hero image fills its frame (no empty band above the panel on wide screens).
+if (!/\.service-hero-visual \{\n {2}display: flex;\n {2}flex-direction: column;\n\}/.test(mainCss) || !/\.service-hero-visual > img \{\n {2}flex: 1 1 auto;\n {2}height: auto;/.test(mainCss)) {
+  fail("styles.css: the service hero image must fill its frame (column flex, image flex: 1 1 auto)");
+}
+
 // Deploy file list: every root-level .html page must be copied by the Pages workflow
 // (a page missing from the explicit cp list is silently not deployed), and hu/ as a whole.
 {
